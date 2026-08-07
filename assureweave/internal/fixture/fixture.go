@@ -19,11 +19,16 @@ const DummyImage = "sha256:00000000000000000000000000000000000000000000000000000
 type Doc = map[string]any
 
 // BaseContract returns the canonical minimal four-obligation contract used
-// across tests and as the corpus base. Digest fields that depend on real
-// content are placeholders unless filled by the caller.
+// across tests and as the corpus base. Every content-dependent digest is
+// computed from the generated example inputs, so an unmutated base contract
+// passes its own oracles against the real example project.
 func BaseContract(imageDigest string) Doc {
 	if imageDigest == "" {
 		imageDigest = DummyImage
+	}
+	transformDigest, err := TransformDigest([]byte(ExampleInputJSON))
+	if err != nil {
+		panic("fixture: example input is not canonicalizable: " + err.Error())
 	}
 	return Doc{
 		"schema_version": "1.0",
@@ -65,9 +70,8 @@ func BaseContract(imageDigest string) Doc {
 				"id": "OB-TRANSFORM", "type": "behavior", "criticality": "critical",
 				"requirement_ids": []any{"REQ-TRANSFORM"}, "depends_on": []any{},
 				"artifact_stage": "source", "inputs_from": []any{}, "produces_artifact": "",
-				"command": Doc{"argv": []any{"/bin/awtool", "jsoncanon", "/src/data/input.json", "/out/app.json"}, "env": Doc{}, "timeout_seconds": int64(60), "max_output_bytes": int64(1 << 20), "cpus": int64(1), "memory_bytes": int64(256 << 20), "pids": int64(16), "tmpfs_bytes": int64(1 << 20)},
-				"oracle": Doc{"type": "file_digest", "path": "app.json", "sha256_any_of": []any{
-					"0000000000000000000000000000000000000000000000000000000000000000"}},
+				"command":                Doc{"argv": []any{"/bin/awtool", "jsoncanon", "/src/data/input.json", "/out/app.json"}, "env": Doc{}, "timeout_seconds": int64(60), "max_output_bytes": int64(1 << 20), "cpus": int64(1), "memory_bytes": int64(256 << 20), "pids": int64(16), "tmpfs_bytes": int64(1 << 20)},
+				"oracle":                 Doc{"type": "file_digest", "path": "app.json", "sha256_any_of": []any{transformDigest}},
 				"expected_evidence_type": "native_execution", "cacheable": false,
 				"freshness": Doc{"max_age_seconds": int64(0)},
 			},

@@ -321,7 +321,7 @@ func (g *Global) cmdVerify(ctx context.Context, args []string) error {
 		return &CmdError{Code: ExitInfra, Stage: "execute", Message: rerr.Error(), Recovery: "run 'assureweave doctor'"}
 	}
 
-	id := policy.Identity{SourceDigest: ll.SourceDigest, GraphDigest: ll.Plan.GraphDigest, ImageDigest: x.Image, At: g.At}
+	id := policy.Identity{SourceDigest: ll.SourceDigest, GraphDigest: ll.Plan.GraphDigest, ImageDigest: x.Image, At: g.At, NormalizedAt: packEpoch()}
 	// Source-stage verify verdict: every selected obligation must pass.
 	allPass := true
 	counts := map[string]int64{}
@@ -487,6 +487,7 @@ func (g *Global) cmdPack(ctx context.Context, args []string) error {
 	id := policy.Identity{
 		SourceDigest: ll.SourceDigest, GraphDigest: ll.Plan.GraphDigest,
 		ImageDigest: x.Image, ArtifactSubject: artifactDigest, At: g.At,
+		NormalizedAt: packEpoch(),
 	}
 	verdict := policy.Evaluate(ll.Plan, evidence, id)
 

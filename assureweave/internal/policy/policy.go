@@ -46,10 +46,23 @@ type Evidence struct {
 	Contradicts     []string `json:"contradicts"`
 	Redactions      int64    `json:"redactions"`
 	SkipReason      string   `json:"skip_reason,omitempty"`
+	// Clock records which time domain StartedAt/EndedAt belong to:
+	// "observed" (real wall clock) or "normalized" (SOURCE_DATE_EPOCH, used
+	// so reproducible packs are byte-identical). Age-based freshness must be
+	// evaluated against an instant in the same domain; mixing a frozen
+	// evidence clock with a live evaluation clock would report every record
+	// as stale.
+	Clock string `json:"clock"`
 	// CacheHit marks a record reused from a digest-verified committed prior
 	// run (resume). It is a local annotation, never part of canonical bytes.
 	CacheHit bool `json:"-"`
 }
+
+// Clock domains for evidence timestamps.
+const (
+	ClockObserved   = "observed"
+	ClockNormalized = "normalized"
+)
 
 // RawRef points at an immutable raw blob by content digest.
 type RawRef struct {
@@ -82,6 +95,7 @@ func (e *Evidence) Value() map[string]any {
 		"adapter_type": e.AdapterType, "adapter_version": e.AdapterVersion,
 		"original_digest": e.OriginalDigest, "loss_map_digest": e.LossMapDigest,
 		"contradicts": contra, "redactions": e.Redactions, "skip_reason": e.SkipReason,
+		"clock": e.Clock,
 	}
 }
 
@@ -112,7 +126,12 @@ type Identity struct {
 	GraphDigest     string
 	ImageDigest     string
 	ArtifactSubject string // final packaged artifact digest ("" before pack)
-	At              time.Time
+	// At is the real evaluation instant, used for evidence recorded on the
+	// observed clock. NormalizedAt is the frozen instant (SOURCE_DATE_EPOCH
+	// or the capsule creation stamp) used for evidence recorded on the
+	// normalized clock, so freshness is always measured within one domain.
+	At           time.Time
+	NormalizedAt time.Time
 }
 
 // EffectiveState applies type, staleness, freshness and contradiction rules
@@ -157,7 +176,17 @@ func EffectiveState(ob *ceir.Obligation, ev *Evidence, id Identity) (state strin
 		if err != nil {
 			return ceir.StateInvalid, "evidence end timestamp unparsable"
 		}
-		if id.At.Sub(ended) > time.Duration(maxAge)*time.Second {
+		evalAt := id.At
+		if ev.Clock == ClockNormalized {
+			// Reproducible mode: compare within the frozen domain. Digest
+			// staleness above still binds this record to the exact source,
+			// graph, image and artifact, so identity drift is never masked.
+			evalAt = id.NormalizedAt
+			if evalAt.IsZero() {
+				return ceir.StateInvalid, "normalized-clock evidence has no normalized evaluation instant"
+			}
+		}
+		if evalAt.Sub(ended) > time.Duration(maxAge)*time.Second {
 			return ceir.StateStale, fmt.Sprintf("evidence older than freshness limit %ds", maxAge)
 		}
 	}
@@ -393,6 +422,7 @@ func DecodeEvidence(data []byte) (*Evidence, error) {
 	ev.LossMapDigest = get("loss_map_digest")
 	ev.Redactions = getI("redactions")
 	ev.SkipReason = get("skip_reason")
+	ev.Clock = get("clock")
 	if v, ok := obj.Get("raw_refs"); ok {
 		if arr, ok := v.([]canon.Value); ok {
 			for _, item := range arr {

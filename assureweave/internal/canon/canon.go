@@ -35,10 +35,13 @@ type Limits struct {
 // native result documents: 16 MiB, nesting 32, strings 1 MiB.
 func ContractLimits() Limits {
 	return Limits{
-		MaxBytes:   16 << 20,
-		MaxDepth:   32,
-		MaxKeys:    200000,
-		MaxItems:   200000,
+		MaxBytes: 16 << 20,
+		MaxDepth: 32,
+		// A maximum contract (10,000 entities, ~30 keys each) must fit; the
+		// 16 MiB byte cap remains the primary bound, and 500,000 keys is
+		// still far below what those bytes could otherwise encode.
+		MaxKeys:    500000,
+		MaxItems:   500000,
 		MaxStrLen:  1 << 20,
 		IntsOnly:   true,
 		MaxNumLen:  32,

@@ -516,6 +516,10 @@ func (x *Executor) skeletonEvidence(ob *ceir.Obligation, sourceDigest, artifactD
 	if ob.ArtifactStage == ceir.StagePackage {
 		subject = artifactDigest
 	}
+	clock := policy.ClockObserved
+	if x.Opts.Epoch != "" {
+		clock = policy.ClockNormalized
+	}
 	envB, _ := canon.MarshalCanonical(map[string]any{"image": x.Image, "engine": "docker"})
 	inB, _ := canon.MarshalCanonical(map[string]any{"argv": ob.Command.Argv, "env": ob.Command.Env})
 	return &policy.Evidence{
@@ -532,6 +536,7 @@ func (x *Executor) skeletonEvidence(ob *ceir.Obligation, sourceDigest, artifactD
 		InputDigest:     canon.SHA256Hex(inB),
 		OracleType:      ob.Oracle.Type,
 		ArtifactSubject: subject,
+		Clock:           clock,
 	}
 }
 

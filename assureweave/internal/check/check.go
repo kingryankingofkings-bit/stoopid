@@ -123,12 +123,19 @@ func Run(capsulePath, externalArtifact string, at time.Time) (*Result, error) {
 		evidence[ev.ObligationID] = ev
 	}
 
+	// A capsule packed in reproducible mode carries normalized timestamps;
+	// its own creation stamp is the instant in that same domain.
+	normalizedAt, perr := time.Parse(time.RFC3339, m.CreatedAt)
+	if perr != nil {
+		return nil, &Error{ClassCorrupt, "capsule created_at unparsable"}
+	}
 	id := policy.Identity{
 		SourceDigest:    m.SourceDigest,
 		GraphDigest:     m.GraphDigest,
 		ImageDigest:     contract.Runner.ImageDigest,
 		ArtifactSubject: artifactDigest,
 		At:              at,
+		NormalizedAt:    normalizedAt,
 	}
 	verdict := policy.Evaluate(plan, evidence, id)
 
