@@ -10,13 +10,13 @@ not waived, so the stricter label is not claimed.
 
 ## Gate results
 
-- Gates run **36**, passed **36**, failed **0**
-- Total wall time **217 s** against the declared 2,700 s budget
+- Gates run **37**, passed **37**, failed **0**
+- Total wall time **229 s** against the declared 2,700 s budget
 
 | Gate | Result | Seconds |
 |---|---|---:|
 | G-02-trace | PASS | 0 |
-| G-03-format | PASS | 0 |
+| G-03-format | PASS | 1 |
 | G-03-lint | PASS | 1 |
 | G-03-sast | PASS | 0 |
 | G-03-typecheck | PASS | 1 |
@@ -25,32 +25,33 @@ not waived, so the stricter label is not claimed.
 | G-04-metamorphic | PASS | 1 |
 | G-04-property | PASS | 1 |
 | G-04-unit | PASS | 4 |
-| G-05-corpus | PASS | 2 |
-| G-06-adversarial | PASS | 19 |
-| G-06-fuzz | PASS | 95 |
-| G-06-mutation | PASS | 10 |
+| G-05-corpus | PASS | 1 |
+| G-06-adversarial | PASS | 22 |
+| G-06-fuzz | PASS | 94 |
+| G-06-mutation | PASS | 13 |
 | G-06-race | PASS | 2 |
 | G-07-no-listener | PASS | 0 |
 | G-07-os-authorization | PASS | 0 |
-| G-07-privacy | PASS | 3 |
+| G-07-privacy | PASS | 4 |
 | G-08-licenses | PASS | 0 |
 | G-08-sbom | PASS | 0 |
 | G-08-secrets | PASS | 0 |
-| G-08-vuln | PASS | 0 |
+| G-08-vuln | PASS | 1 |
 | G-09-corruption | PASS | 3 |
 | G-09-degraded | PASS | 0 |
 | G-09-interrupt | PASS | 16 |
-| G-09-lifecycle | PASS | 8 |
-| G-10-benchmark | PASS | 12 |
-| G-11-a11y | PASS | 2 |
-| G-11-browser | PASS | 1 |
-| G-11-visual | PASS | 1 |
+| G-09-lifecycle | PASS | 9 |
+| G-10-benchmark | PASS | 13 |
+| G-11-a11y | PASS | 1 |
+| G-11-browser | PASS | 2 |
+| G-11-visual | PASS | 2 |
 | G-12-reproducible | PASS | 5 |
 | G-13-install | PASS | 1 |
 | G-14-docs | PASS | 0 |
 | G-14-docs-test | PASS | 1 |
 | G-15-package-audit | PASS | 0 |
 | G-15-packaged-smoke | PASS | 0 |
+| G-16-forgery-regression | PASS | 2 |
 
 ## Central mechanism (G-05)
 
@@ -69,7 +70,7 @@ Corpus digest `8d3e9f23f86704e5`, evaluated 2026-08-07T12:00:00Z.
   - P-03: full 100%, largest drop 88 points under `ci_only`
   - P-04: full 100%, largest drop 75 points under `provenance_only`
 - **EP-05** baseline lift: **2** families gain ≥20 points, 0 regressions — PASS
-  - P-01: full 100% vs strongest baseline `unbound_evidence` 88% = +13 points
+  - P-01: full 100% vs strongest baseline `unbound_evidence` 85% = +15 points
   - P-02: full 100% vs strongest baseline `link_only` 100% = +0 points
   - P-03: full 100% vs strongest baseline `provenance_only` 38% = +63 points
   - P-04: full 100% vs strongest baseline `unbound_evidence` 78% = +23 points
@@ -82,7 +83,7 @@ Per-mode detection by family (percent of invalid cases detected):
 | `ci_only` | 50 | 13 | 13 | 65 |
 | `link_only` | 25 | 100 | 25 | 53 |
 | `provenance_only` | 0 | 0 | 38 | 25 |
-| `unbound_evidence` | 88 | 100 | 38 | 78 |
+| `unbound_evidence` | 85 | 100 | 38 | 78 |
 
 The gap between the `full` row and every other row is the measured
 contribution of the shared primitive. Every mode reads the same recorded
@@ -102,9 +103,9 @@ detection, those rows would be equal.
 
 | Requirement | Measurement | Threshold | Result |
 |---|---|---|---|
-| PR-001 | p50 177 / p95 191 / max 191 ms | p95 < 500 | PASS |
-| PR-002 | live heap 38 MiB | < 256 MiB | PASS |
-| PR-003 | p50 817 / p95 830 / max 833 ms | p95 < 30000 | PASS |
+| PR-001 | p50 181 / p95 202 / max 204 ms | p95 < 500 | PASS |
+| PR-002 | live heap 48 MiB | < 256 MiB | PASS |
+| PR-003 | p50 755 / p95 894 / max 897 ms | p95 < 30000 | PASS |
 
 All samples are published in `validation/raw/benchmark-samples.json`.
 
@@ -112,6 +113,33 @@ All samples are published in `validation/raw/benchmark-samples.json`.
 
 Three clean roots produced byte-identical binary, `awtool`, OCI image
 layout, and source archive.
+
+## Independent validation (G-16)
+
+An independent pass attacked candidate `frozen-599e802cfcf6904c` and
+returned **VERDICT: FALSIFIED** with
+**8 wrong passes**. That candidate is
+**rejected** and retained unmodified at
+`dist/rejected-599e802cfcf6904c`. Full record:
+[validation/g16/G-16-independent-pass.md](g16/G-16-independent-pass.md).
+
+| Defect | Severity | Disposition | Finding |
+|---|---|---|---|
+| DEFECT-1 | critical | disclosed | Capsule verification establishes internal consistency, not authenticity; a bearer who rewrites the whole document consistently is not detectable by any unkeyed self-check. |
+| DEFECT-2 | high | fixed | check ignored the packaged, digest-protected report and so missed a detectable contradiction. |
+| DEFECT-3 | high | partially fixed | A product-issued failing capsule could be promoted to pass by editing one evidence state and resealing. |
+| DEFECT-4 | medium | fixed | The reproducibility gate compared three fresh builds only to each other, never to the distributed binary. |
+| DEFECT-7 | medium | fixed | The distributed binary embedded git VCS metadata and so was not reproducible from the source archive it ships with. |
+| DEFECT-5 | low | fixed | INVENTORY.sha256 recorded itself as the empty-string digest, so the freeze inventory did not authenticate itself. |
+| HAZARD-1 | medium | fixed | The in-place mutation tester rewrote working-tree source files while other work ran. |
+
+The critical finding is not a bug that was fixed; it is a boundary that
+was being overstated. A capsule is an unsigned self-describing document,
+so `check` establishes internal consistency and binding to the bytes the
+capsule carries — not authenticity. Every attack the validator ran is
+now a regression test in `tests/forgery`. The overclaims it
+found were corrected in the README, the tutorial, the threat model,
+`docs/limitations.md`, and the `check` verdict text itself.
 
 ## Known gaps
 
@@ -124,7 +152,13 @@ layout, and source archive.
    unavailable; the vulnerability gate reports the dependency inventory it
    actually verified rather than asserting a scan that did not run.
 
-Neither gap is waived. Both cap the status at Release candidate.
+3. **Capsules are unsigned** (G-16 DEFECT-1). Verification is unkeyed, so
+   a bearer who rewrites an entire capsule consistently cannot be
+   detected from inside it. For a capsule from an untrusted source, use
+   `check --artifact <independently-obtained-bytes>`. Detached signing is
+   future work, not a shipped control.
+
+No gap is waived. All three cap the status at Release candidate.
 
 ## Raw evidence
 

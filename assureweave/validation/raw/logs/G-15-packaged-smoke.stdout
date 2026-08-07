@@ -12,10 +12,10 @@ version json ok: 1.0.0
 == OCI image layout ==
 blobs/
 blobs/sha256/
-blobs/sha256/599d5c158e422aa6cf4908b339afe0fee985b20eef19bf09b2e689ac381a3bc1
-blobs/sha256/9d291320ab4200859f2029b2d2de1c2dbcc4eaef3603feaab66707f0bfb01302
-blobs/sha256/e560b561f557204902a621e7f2a1a8f21f8e8ee0db34e3b3a28437ff903685cb
-oci index valid; manifest digest sha256:e560b561f5572
+blobs/sha256/3631955af3375d06d7c1dbcff4db0e4b90a2036bc2f1b9e47884cf1b32a5a921
+blobs/sha256/3f8ec6d9ffd896ac118a26b0488598f3deea958b8e6a07b65b4106e4dc5b588a
+blobs/sha256/8524f3b2c8a46a7815dc6ecae1adf47c9c17659f1c0c8983d942e6e593fcd5fd
+oci index valid; manifest digest sha256:3f8ec6d9ffd89
 == SBOM ==
 SPDX 3.0.1 valid; 5 file entries
 == example capsule (offline, from packaged bytes) ==

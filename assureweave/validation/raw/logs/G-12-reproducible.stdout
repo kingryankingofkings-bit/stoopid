@@ -1,10 +1,12 @@
 == three-root reproducible build ==
-  binary      : identical across 3 clean roots (43bd21f11b8c13ae87cc052cd368011ec7d45a2ee055a8af399381ba9a7fda06)
+  source under test: committed HEAD (855e8a3)
+  binary      : identical across 3 clean roots (4ed21c6e1dd4c411003edda05ceb961f58fba87660aec96e1bca13f01240921f)
   awtool      : identical across 3 clean roots (3cbecc8c7b61aad72eeaa51961fef0e13451e5316c8b1eab7194f78ca1956b65)
   oci layout  : identical across 3 clean roots (f54c9d2b9734c0348cddcc198e0c1e4697b42e94c1638626e984a84a1a08687e)
-  source tar  : identical across 3 clean roots (fa8304a42059466686db13882ad1063ed8ca8fb9541e6239adebccc9ad91aada)
+  source tar  : identical across 3 clean roots (7cbd40d91a95062ea73d945b8f586df79ca3635b0779410d1a7b0209b54bf245)
 == distributed artifact comparison ==
-  distributed binary: 53d6f7bbc0c027b6429ba8d52c21346493bbd1deb3ac9023f80f7e01bb271efb
-  clean-room build:   43bd21f11b8c13ae87cc052cd368011ec7d45a2ee055a8af399381ba9a7fda06
-FAIL: the distributed binary is not what this source produces
-EP-06 FAILED: unexplained byte difference
+  distributed binary matches the clean-room build (4ed21c6e1dd4c411003edda05ceb961f58fba87660aec96e1bca13f01240921f)
+== provenance of the candidate ==
+  candidate is built from committed source
+EP-06: byte-identical across three clean roots, equal to the distributed
+binary, and built from committed source

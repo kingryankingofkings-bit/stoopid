@@ -1,0 +1,15 @@
+{
+  "command": "tools/docs-check.sh",
+  "duration_seconds": 0,
+  "ended_at": "2026-08-07T15:09:44Z",
+  "exit_status": 0,
+  "gate": "G-14-docs",
+  "pass": true,
+  "schema_version": "1.0",
+  "started_at": "2026-08-07T15:09:44Z",
+  "stderr_path": "validation/raw/logs/G-14-docs.stderr",
+  "stderr_tail": "",
+  "stdout_path": "validation/raw/logs/G-14-docs.stdout",
+  "stdout_tail": "== required documents ==\n== required topics ==\n== forbidden claims ==\n== internal links ==\ndocumentation audit: complete and accurate\n",
+  "working_directory": "/home/user/stoopid/assureweave"
+}

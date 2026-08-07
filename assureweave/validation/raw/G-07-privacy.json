@@ -1,15 +1,15 @@
 {
   "command": "tools/run-e2e.sh ./tests/privacy/...",
-  "duration_seconds": 3,
-  "ended_at": "2026-08-07T14:56:14Z",
+  "duration_seconds": 4,
+  "ended_at": "2026-08-07T15:07:23Z",
   "exit_status": 0,
   "gate": "G-07-privacy",
   "pass": true,
   "schema_version": "1.0",
-  "started_at": "2026-08-07T14:56:11Z",
+  "started_at": "2026-08-07T15:07:19Z",
   "stderr_path": "validation/raw/logs/G-07-privacy.stderr",
   "stderr_tail": "",
   "stdout_path": "validation/raw/logs/G-07-privacy.stdout",
-  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/tests/privacy\t2.813s\n",
+  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/tests/privacy\t2.951s\n",
   "working_directory": "/home/user/stoopid/assureweave"
 }

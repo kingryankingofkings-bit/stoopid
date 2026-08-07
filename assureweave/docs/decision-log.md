@@ -77,3 +77,20 @@ only after updating architecture, manifest, notices, tests and decision log").
   determinism) and against current UTC otherwise. Digest-based staleness (source, contract,
   image, subject) is always wall-clock independent.
 - Threshold impact: none; determinism of release gates is strengthened.
+
+## ADR-007 — Build with `-buildvcs=false`
+
+- The Go toolchain stamps the git revision, commit time, and dirty flag into any binary
+  built inside a repository. A build from a source archive has no `.git` directory and
+  therefore cannot reproduce those bytes, so the shipped binary was not reproducible from
+  the source it ships with.
+- The defect was invisible to the original G-12 gate, which compared three clean roots
+  only to each other; all three lacked `.git` equally and so agreed. It surfaced only once
+  the G-16 independent pass (DEFECT-4) forced the gate to compare the clean-room build
+  against the distributed binary.
+- Decision: build with `-trimpath -buildvcs=false` in both the Makefile and the
+  reproducibility gate. Provenance is carried by the capsule and the frozen inventory,
+  which are the mechanisms designed for it, rather than by opaque bytes inside the binary.
+- Threshold impact: none. EP-06 now holds against a stronger comparison than before:
+  byte-identical across three clean roots, equal to the distributed binary, and built from
+  committed source.

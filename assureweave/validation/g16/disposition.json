@@ -36,7 +36,16 @@
       "severity": "medium",
       "summary": "The reproducibility gate compared three fresh builds only to each other, never to the distributed binary.",
       "disposition": "fixed",
-      "detail": "The gate now compares against dist/assureweave and fails on mismatch."
+      "detail": "The gate now compares against dist/assureweave, names the source it built from, and rejects a candidate built from an uncommitted tree. Its first real comparison failed and exposed a second defect: the Go toolchain stamped VCS metadata into the shipped binary, so the distribution was not reproducible from its own source archive. Fixed with -buildvcs=false (ADR-007).",
+      "follow_on_defect": "DEFECT-7"
+    },
+    {
+      "id": "DEFECT-7",
+      "severity": "medium",
+      "summary": "The distributed binary embedded git VCS metadata and so was not reproducible from the source archive it ships with.",
+      "disposition": "fixed",
+      "detail": "Found by the strengthened DEFECT-4 gate, not by the validator. Build with -trimpath -buildvcs=false in both the Makefile and the reproducibility gate. Provenance is carried by the capsule and the frozen inventory instead. See ADR-007.",
+      "found_by": "the DEFECT-4 remediation itself"
     },
     {
       "id": "DEFECT-5",
