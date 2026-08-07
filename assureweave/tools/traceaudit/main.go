@@ -88,6 +88,20 @@ func main() {
 	out := flag.String("out", "traceability.json", "output path")
 	flag.Parse()
 
+	// Every module path and Make target below is resolved relative to the
+	// working directory, so running from anywhere else turns this audit into
+	// hundreds of meaningless "missing path" errors that say nothing about the
+	// real mistake. Refuse plainly instead: an audit that reports a confusing
+	// failure for a correct tree is worse than one that will not run.
+	for _, marker := range []string{"Makefile", "go.mod"} {
+		if _, err := os.Stat(marker); err != nil {
+			fail("%s not found in the working directory.\n"+
+				"traceaudit resolves module paths and Make targets relative to the\n"+
+				"project directory, so it must be run from assureweave/ (as the\n"+
+				"Makefile does). Current directory: %s", marker, mustCwd())
+		}
+	}
+
 	data, err := os.ReadFile(*manPath)
 	if err != nil {
 		fail("read manifest: %v", err)
@@ -218,13 +232,7 @@ func main() {
 		fail("write %s: %v", *out, err)
 	}
 	fmt.Printf("traceability: %d requirements mapped, %d error(s)\n", len(seen), len(errs))
-	for i, e := range errs {
-		if i >= 20 {
-			fmt.Printf("  ... and %d more\n", len(errs)-20)
-			break
-		}
-		fmt.Println("  " + e)
-	}
+	printErrors(errs)
 	if len(errs) > 0 {
 		os.Exit(1)
 	}
@@ -234,6 +242,11 @@ func loadMakeTargets() map[string]bool {
 	out := map[string]bool{}
 	data, err := os.ReadFile("Makefile")
 	if err != nil {
+		// Unreachable in normal use: main refuses to run outside the project
+		// directory, precisely so this cannot degrade quietly. Before that
+		// check existed, a missing Makefile made every declared target look
+		// absent and every module path look missing, and the tool reported
+		// 391 errors without once saying "you are in the wrong directory".
 		return out
 	}
 	for _, line := range strings.Split(string(data), "\n") {
@@ -255,3 +268,59 @@ func fail(format string, a ...any) {
 
 var _ = exec.Command
 var _ = filepath.Join
+
+// printErrors shows every distinct kind of error, not merely the first twenty.
+//
+// The old flat cap truncated by position, and because errors are appended in
+// category order the last category vanished entirely: a run with 391 errors
+// printed twenty identical "missing path" lines and silently dropped all 18
+// "missing make target" ones. A reader -- including the author of this comment,
+// during the investigation that prompted it -- reasonably concluded the
+// missing-target check had never fired at all.
+func printErrors(errs []string) {
+	const perKind = 8
+	kindOf := func(e string) string {
+		switch {
+		case strings.Contains(e, "maps to missing path"):
+			return "module maps to missing path"
+		case strings.Contains(e, "missing make target"):
+			return "manifest references a missing make target"
+		case strings.Contains(e, "dangling artifact"):
+			return "dangling artifact reference"
+		case strings.Contains(e, "dangling test"):
+			return "dangling test reference"
+		case strings.Contains(e, "unknown module"):
+			return "unknown module"
+		default:
+			return "other"
+		}
+	}
+	order := []string{}
+	byKind := map[string][]string{}
+	for _, e := range errs {
+		k := kindOf(e)
+		if _, seen := byKind[k]; !seen {
+			order = append(order, k)
+		}
+		byKind[k] = append(byKind[k], e)
+	}
+	for _, k := range order {
+		group := byKind[k]
+		fmt.Printf("  %s (%d):\n", k, len(group))
+		for i, e := range group {
+			if i >= perKind {
+				fmt.Printf("    ... and %d more of this kind\n", len(group)-perKind)
+				break
+			}
+			fmt.Println("    " + e)
+		}
+	}
+}
+
+func mustCwd() string {
+	wd, err := os.Getwd()
+	if err != nil {
+		return "unknown"
+	}
+	return wd
+}
