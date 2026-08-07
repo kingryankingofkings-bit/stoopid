@@ -1,0 +1,15 @@
+{
+  "command": "tools/test-release-artifacts.sh 1.0.0",
+  "duration_seconds": 0,
+  "ended_at": "2026-08-07T23:54:34Z",
+  "exit_status": 0,
+  "gate": "G-15-packaged-smoke",
+  "pass": true,
+  "schema_version": "1.0",
+  "started_at": "2026-08-07T23:54:34Z",
+  "stderr_path": "validation/raw/logs/G-15-packaged-smoke.stderr",
+  "stderr_tail": "",
+  "stdout_path": "validation/raw/logs/G-15-packaged-smoke.stdout",
+  "stdout_tail": "== checksum verification ==\nassureweave: OK\nawtool: OK\nexample.awc: OK\nrunner-image.oci.tar: OK\nsbom.spdx.json: OK\nall distributed artifacts match SHA256SUMS\n== static binary ==\nassureweave: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped\nassureweave 1.0.0 (contract schema 1.0, capsule schema 1.0, go1.24.7)\nversion json ok: 1.0.0\n== OCI image layout ==\nblobs/\nblobs/sha256/\nblobs/sha256/33b843c4445523aee1be77c1908df19dd97e0ffd68314818be09d67c3555f1a0\nblobs/sha256/387330455e3471f55263bf4661776a5fbf0fecb10a7073c33b8653038931ec29\nblobs/sha256/4f246e96949e86f1f3a9879eb661d13751c8dc25ce4b84c38549289812faf398\noci index valid; manifest digest sha256:4f246e96949e8\n== SBOM ==\nSPDX 3.0.1 valid; 5 file entries\n== example capsule (offline, from packaged bytes) ==\ncheck: RELEASE PASS (artifact 7a5b2a94c3223b2e)\n  established: this capsule is internally consistent and its evidence\n  binds to the artifact bytes it carries.\n  NOT established: that this capsule is the one its issuer produced. A\n  capsule is unsigned; for one obtained from an untrusted source, compare\n  against independently obtained bytes: check CAPSULE --artifact FILE\npackaged capsule verified offline from distributed bytes\n",
+  "working_directory": "/home/user/stoopid/assureweave"
+}

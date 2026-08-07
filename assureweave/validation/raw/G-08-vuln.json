@@ -1,0 +1,15 @@
+{
+  "command": "tools/vuln.sh",
+  "duration_seconds": 0,
+  "ended_at": "2026-08-07T23:54:17Z",
+  "exit_status": 0,
+  "gate": "G-08-vuln",
+  "pass": true,
+  "schema_version": "1.0",
+  "started_at": "2026-08-07T23:54:17Z",
+  "stderr_path": "validation/raw/logs/G-08-vuln.stderr",
+  "stderr_tail": "",
+  "stdout_path": "validation/raw/logs/G-08-vuln.stdout",
+  "stdout_tail": "== runtime dependency inventory ==\nno third-party runtime modules (standard library only)\nNOTICE: pinned govulncheck is unavailable in this environment (ADR-003).\nThis gate reports the dependency inventory it actually verified; it does\nnot assert a vulnerability scan that did not run.\ngo toolchain: go version go1.24.7 linux/amd64\n",
+  "working_directory": "/home/user/stoopid/assureweave"
+}

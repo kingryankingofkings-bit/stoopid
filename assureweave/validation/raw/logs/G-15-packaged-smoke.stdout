@@ -1,0 +1,28 @@
+== checksum verification ==
+assureweave: OK
+awtool: OK
+example.awc: OK
+runner-image.oci.tar: OK
+sbom.spdx.json: OK
+all distributed artifacts match SHA256SUMS
+== static binary ==
+assureweave: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+assureweave 1.0.0 (contract schema 1.0, capsule schema 1.0, go1.24.7)
+version json ok: 1.0.0
+== OCI image layout ==
+blobs/
+blobs/sha256/
+blobs/sha256/33b843c4445523aee1be77c1908df19dd97e0ffd68314818be09d67c3555f1a0
+blobs/sha256/387330455e3471f55263bf4661776a5fbf0fecb10a7073c33b8653038931ec29
+blobs/sha256/4f246e96949e86f1f3a9879eb661d13751c8dc25ce4b84c38549289812faf398
+oci index valid; manifest digest sha256:4f246e96949e8
+== SBOM ==
+SPDX 3.0.1 valid; 5 file entries
+== example capsule (offline, from packaged bytes) ==
+check: RELEASE PASS (artifact 7a5b2a94c3223b2e)
+  established: this capsule is internally consistent and its evidence
+  binds to the artifact bytes it carries.
+  NOT established: that this capsule is the one its issuer produced. A
+  capsule is unsigned; for one obtained from an untrusted source, compare
+  against independently obtained bytes: check CAPSULE --artifact FILE
+packaged capsule verified offline from distributed bytes

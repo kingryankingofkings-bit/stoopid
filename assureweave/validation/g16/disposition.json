@@ -1,0 +1,194 @@
+{
+  "gate": "G-16",
+  "name": "independent validation pass",
+  "pass_number": 3,
+  "candidate_attacked": "working candidate after the six CI-found defect fixes",
+  "verdict": "NO NEW WRONG PASS",
+  "candidate_disposition": "retained",
+  "wrong_passes_obtained": 0,
+  "record": "validation/g16/G-16-independent-pass-3.md",
+  "retained_failed_candidate": "not applicable: no candidate was falsified in this pass",
+  "scope": {
+    "attacked_directly": "the sandbox permissions safety claim, and the doctor engine check hardened in the same round",
+    "key_finding": "the 0700 workspace argument was an assertion; measured on a real run it holds 0700 the whole way down, so the permissive sandbox modes are unreachable by other host users",
+    "contained": "a docker CLI that reports a version with no daemon fools DOC-ENGINE alone, but DOC-IMAGE exercises the daemon so all_pass stays false",
+    "not_attacked": "the Playwright engine path, which cannot execute in this environment; CI is its only exercise",
+    "not_re_derived": "pass 1's capsule forgery attacks, still never reconstructed by hand"
+  },
+  "defects": [],
+  "regression_suite": "tests/forgery",
+  "overclaims_corrected": [
+    "README and tutorial claimed check 'exits 0 only on a genuine release pass'.",
+    "The threat model claimed TH-05 was controlled while naming a malicious capsule author as in scope.",
+    "limitations.md did not state that a capsule is unsigned."
+  ],
+  "residual": [
+    "DEFECT-1 stands: a capsule is an unsigned document, so a bearer who rewrites it consistently is not detectable. Disclosed as a trust boundary; detached signing remains unbuilt."
+  ],
+  "previous_passes": [
+    {
+      "gate": "G-16",
+      "name": "independent validation pass",
+      "pass_number": 2,
+      "candidate_attacked": "frozen-3666a5aa8cf686bb",
+      "candidate_source_commit": "2bf6eb3",
+      "verdict": "FALSIFIED",
+      "candidate_disposition": "rejected",
+      "wrong_passes_obtained": 2,
+      "record": "validation/g16/G-16-independent-pass-2.md",
+      "retained_failed_candidate": "by reference: rebuilding commit 2bf6eb3 reproduces inventory digest 3666a5aa8cf686bb byte-for-byte (G-12). No directory copy is retained; dist/ is gitignored and was never distributable.",
+      "scope": {
+        "attacked_directly": "G-01 environment and pin-conformance gate; the release report's derived conformance claim",
+        "relied_on_regression": "tests/forgery (G-16-forgery-regression) for the capsule findings of pass 1",
+        "not_re_derived": "the pass-1 capsule forgery attacks were not reconstructed by hand",
+        "not_attacked": "the Playwright multi-engine path, which cannot execute in this environment"
+      },
+      "defects": [
+        {
+          "id": "DEFECT-6",
+          "severity": "high",
+          "summary": "G-01 re-derived its verdict from docs/declared-pins.json without authenticating it against the dossier, so the declaration could be edited to describe the environment rather than the requirement.",
+          "disposition": "Fixed. Every declared value must be pinned by its dossier row; the declared id set must equal the set the dossier requires; every deviation must cite an ADR that exists."
+        },
+        {
+          "id": "W-1",
+          "severity": "high",
+          "summary": "Editing a declared pin value to the version this environment ships turned a deviation into a MATCH; the report's standfirst fell from 7 of 7 deviations to 5 of 7.",
+          "disposition": "Fixed by dossier anchoring of the declared value itself."
+        },
+        {
+          "id": "W-2",
+          "severity": "high",
+          "summary": "Deleting the govulncheck entry erased the absent vulnerability scanner from the tally; the report then claimed conformance over a smaller universe without naming what was removed.",
+          "disposition": "Fixed by requiring the declared id set to equal the dossier's stated required set."
+        },
+        {
+          "id": "DEFECT-7",
+          "severity": "medium",
+          "found_by": "first CI execution on a hosted runner, Docker 28.0.4",
+          "summary": "G-01's capability floor did not check that the engine can load an OCI layout. The runner image is built as an OCI layout and loaded with `docker load`, which only accepts one when the engine uses the containerd image store. A runner on the classic store satisfied every declared line of the floor -- docker reachable, isolation controls present -- and still could not build the product, failing deep inside the build with a bare tmp-path error.",
+          "disposition": "Fixed. requires_oci_layout_load is now declared in the capability floor and checked by G-01, which names the requirement and the daemon.json setting that satisfies it. The workflow enables the containerd image store before the gates run.",
+          "lesson": "A capability floor that verifies a dependency is present but not that it is usable will pass an environment the product cannot run in."
+        },
+        {
+          "id": "DEFECT-8",
+          "severity": "medium",
+          "found_by": "first CI execution that reached G-02, on a fresh checkout",
+          "summary": "G-02 mapped module M-11 to a path `build` that nothing in the Makefile or tools/ ever writes or reads. The directory existed only as leftover state in a working tree that had run a build, and git cannot track an empty directory, so it was absent from every clean checkout. G-02 passed locally and failed in any fresh clone -- meaning the traceability gate had never actually passed in a clean checkout.",
+          "disposition": "Fixed. The phantom path is removed from the M-11 mapping and the stray empty directory deleted. A clean checkout now reports 109 requirements mapped, 0 errors.",
+          "lesson": "A gate that reads the filesystem can pass on leftover state that no clean checkout has. Running the suite on a fresh checkout is what exposes this class; the development environment structurally cannot."
+        }
+      ],
+      "remediation_iterations": [
+        {
+          "id": "R-1",
+          "defeated_by": "editing `declared` while leaving the parallel dossier_expect hint untouched",
+          "lesson": "the indirection was the bypass; the checked field must be the compared field"
+        },
+        {
+          "id": "R-2",
+          "defeated_by": "weakening a list to a single value, removing the comma the list rule keyed on",
+          "lesson": "listness must be decided by the authority, never by attacker-controlled input shape"
+        },
+        {
+          "id": "R-3",
+          "defeated_by": "deleting one of three pins sharing a dossier row",
+          "lesson": "row-level coverage cannot distinguish several pins carried by one row"
+        }
+      ],
+      "attack_battery_after_remediation": {
+        "attempted": 6,
+        "defeated": 6,
+        "wrong_passes": 0,
+        "cases": [
+          "weaken go=1.24.7",
+          "weaken browser-engines=chromium",
+          "weaken axe-core=0.0.1",
+          "delete govulncheck",
+          "add bogus pin",
+          "dangling ADR-999"
+        ]
+      },
+      "label_effect": "None. G-01 still records 7 of 7 pins deviating, so the exact-pin criterion remains unmet; this pass made the number impossible to fake, not smaller.",
+      "regression_suite": "tests/forgery",
+      "overclaims_corrected": [
+        "README and tutorial claimed check 'exits 0 only on a genuine release pass'.",
+        "The threat model claimed TH-05 was controlled while naming a malicious capsule author as in scope.",
+        "limitations.md did not state that a capsule is unsigned."
+      ],
+      "previous_passes": [
+        {
+          "gate": "G-16",
+          "name": "independent validation pass",
+          "candidate_attacked": "frozen-599e802cfcf6904c",
+          "verdict": "FALSIFIED",
+          "candidate_disposition": "rejected",
+          "wrong_passes_obtained": 8,
+          "record": "validation/g16/G-16-independent-pass.md",
+          "retained_failed_candidate": "dist/rejected-599e802cfcf6904c",
+          "defects": [
+            {
+              "id": "DEFECT-1",
+              "severity": "critical",
+              "summary": "Capsule verification establishes internal consistency, not authenticity; a bearer who rewrites the whole document consistently is not detectable by any unkeyed self-check.",
+              "disposition": "disclosed",
+              "detail": "Not fixable inside check. Reclassified as a documented trust boundary; out-of-band comparison via --artifact is the stated defense. Detached signing is future work."
+            },
+            {
+              "id": "DEFECT-2",
+              "severity": "high",
+              "summary": "check ignored the packaged, digest-protected report and so missed a detectable contradiction.",
+              "disposition": "fixed",
+              "detail": "check now cross-checks the packaged report against the re-derived verdict and fails closed on any disagreement.",
+              "regression_test": "tests/forgery/TestMinimalForgeryIsDetected"
+            },
+            {
+              "id": "DEFECT-3",
+              "severity": "high",
+              "summary": "A product-issued failing capsule could be promoted to pass by editing one evidence state and resealing.",
+              "disposition": "partially_fixed",
+              "detail": "Defeated by the DEFECT-2 cross-check for the observed attack; the residual is DEFECT-1 and is disclosed.",
+              "regression_test": "tests/forgery/TestPromotedFailingCapsuleIsDetected"
+            },
+            {
+              "id": "DEFECT-4",
+              "severity": "medium",
+              "summary": "The reproducibility gate compared three fresh builds only to each other, never to the distributed binary.",
+              "disposition": "fixed",
+              "detail": "The gate now compares against dist/assureweave, names the source it built from, and rejects a candidate built from an uncommitted tree. Its first real comparison failed and exposed a second defect: the Go toolchain stamped VCS metadata into the shipped binary, so the distribution was not reproducible from its own source archive. Fixed with -buildvcs=false (ADR-007).",
+              "follow_on_defect": "DEFECT-7"
+            },
+            {
+              "id": "DEFECT-7",
+              "severity": "medium",
+              "summary": "The distributed binary embedded git VCS metadata and so was not reproducible from the source archive it ships with.",
+              "disposition": "fixed",
+              "detail": "Found by the strengthened DEFECT-4 gate, not by the validator. Build with -trimpath -buildvcs=false in both the Makefile and the reproducibility gate. Provenance is carried by the capsule and the frozen inventory instead. See ADR-007.",
+              "found_by": "the DEFECT-4 remediation itself"
+            },
+            {
+              "id": "DEFECT-5",
+              "severity": "low",
+              "summary": "INVENTORY.sha256 recorded itself as the empty-string digest, so the freeze inventory did not authenticate itself.",
+              "disposition": "fixed",
+              "detail": "The inventory excludes itself and the freeze publishes INVENTORY.sha256.digest separately."
+            },
+            {
+              "id": "HAZARD-1",
+              "severity": "medium",
+              "summary": "The in-place mutation tester rewrote working-tree source files while other work ran.",
+              "disposition": "fixed",
+              "detail": "The mutation tester operates on an isolated copy of the tree and never touches the working tree."
+            }
+          ],
+          "overclaims_corrected": [
+            "README and tutorial claimed check 'exits 0 only on a genuine release pass'.",
+            "The threat model claimed TH-05 was controlled while naming a malicious capsule author as in scope.",
+            "limitations.md did not state that a capsule is unsigned."
+          ],
+          "regression_suite": "tests/forgery"
+        }
+      ]
+    }
+  ]
+}

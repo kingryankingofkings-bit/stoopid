@@ -1,0 +1,15 @@
+{
+  "command": "tools/sast.sh",
+  "duration_seconds": 1,
+  "ended_at": "2026-08-07T23:51:04Z",
+  "exit_status": 0,
+  "gate": "G-03-sast",
+  "pass": true,
+  "schema_version": "1.0",
+  "started_at": "2026-08-07T23:51:03Z",
+  "stderr_path": "validation/raw/logs/G-03-sast.stderr",
+  "stderr_tail": "",
+  "stdout_path": "validation/raw/logs/G-03-sast.stdout",
+  "stdout_tail": "go vet: clean\ndangerous-API denylist: clean\n",
+  "working_directory": "/home/user/stoopid/assureweave"
+}

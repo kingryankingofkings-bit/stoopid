@@ -1,0 +1,77 @@
+Third-party notices for AssureWeave
+===================================
+
+Runtime components
+------------------
+
+The distributed AssureWeave binary contains NO third-party runtime modules.
+It is built exclusively against the Go standard library; `go.mod` declares
+no external requirements and `go.sum` is therefore empty by design. This is
+a deliberate supply-chain decision recorded in the architecture: the entire
+runtime dependency surface is the Go standard library and toolchain.
+
+Component:  Go standard library and runtime
+Role:       Compiled into the distributed binary
+License:    BSD 3-Clause ("Go" license)
+Source:     https://go.dev/  (see the toolchain's own LICENSE file)
+Notes:      The exact toolchain version used for a given release is recorded
+            in `assureweave version --json`, in the release SBOM
+            (`dist/sbom.spdx.json`) with scope `build-tool`, and in
+            `validation/raw/environment.json`.
+
+Runner image contents
+---------------------
+
+The obligation runner image is built from in-repo bytes only. Its complete
+filesystem is:
+
+  /bin/awtool   the statically linked, Apache-2.0, in-repo helper binary
+  /etc/passwd   a fixed two-entry file defining the nonroot user
+  /etc/group    a fixed two-entry file
+  /work         an empty directory owned by the nonroot user
+
+No third-party base image, package, or binary is present. This is stricter
+than the originally planned registry-pulled base image; see
+`docs/decision-log.md` ADR-002 for why and how the substitution was made.
+
+Development and test tools (not distributed)
+--------------------------------------------
+
+The following tools are used during development or release verification.
+They are NOT linked into the product, NOT distributed with it, and NOT
+required to run it. Their availability in a given environment is recorded
+per gate under `validation/raw/`.
+
+Component:  gofmt, go vet, go test, go tool nm (Go toolchain commands)
+Role:       Formatting, static analysis, tests, symbol audit
+License:    BSD 3-Clause (part of the Go distribution)
+
+Component:  golangci-lint
+Role:       Aggregated linting (when available in the environment)
+License:    GPL-3.0
+Notes:      Tool-only. Never linked into or distributed with the product.
+            When unavailable, the lint gate records that it ran `go vet` and
+            the in-repo static audits instead, and does not claim to have run
+            the pinned configuration. See ADR-003.
+
+Component:  govulncheck
+Role:       Vulnerability analysis (when available in the environment)
+License:    BSD 3-Clause
+Notes:      Tool-only. When unavailable, the vulnerability gate records the
+            dependency inventory it actually verified and does not assert a
+            scan that did not run. See ADR-003.
+
+Standards referenced
+--------------------
+
+AssureWeave reads and writes documents defined by public specifications. No
+specification text or example is copied into this repository; all fixtures
+are generated. The identifiers below appear in the product as data, and are
+never fetched over a network:
+
+  SARIF 2.1.0                 OASIS
+  in-toto Statement v1        in-toto project
+  SLSA provenance v1          SLSA / OpenSSF
+  SPDX 3.0.1                  Linux Foundation / SPDX project
+  JSON Schema 2020-12         JSON Schema organization
+  OCI Image Format            Open Container Initiative

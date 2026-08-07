@@ -1,0 +1,146 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Runs the AssureWeave release verification program on a runner with open
+# network egress.
+#
+# This exists because the verified build environment used during development
+# cannot reach go.dev, the npm registry, or a container registry, so five
+# declared pins could only ever be recorded as deviations there (ADR-001..004).
+# A GitHub runner can fetch them, so this workflow is the only place the
+# G-01 pin-conformance criterion can actually be satisfied.
+#
+# The gates decide the outcome. Nothing here weakens a threshold, and no step
+# is allowed to fail silently: if a pinned tool cannot be installed, the
+# install step fails loudly rather than letting the suite run degraded and
+# report a pass it did not earn.
+name: verify-release
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: assureweave
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pinned in dossier/12-technical-architecture.md. check-latest ensures the
+      # exact patch is fetched rather than a near approximation cached in the
+      # runner image.
+      - name: Install pinned Go toolchain
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.5'
+          check-latest: true
+
+      - name: Install pinned govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+
+      - name: Install pinned golangci-lint
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/main/install.sh \
+            | sh -s -- -b "$(go env GOPATH)/bin" v2.12.2
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      # The runner image is an OCI layout, and `docker load` only accepts one
+      # when the engine uses the containerd image store. The hosted runner
+      # ships Docker on the classic store, which satisfies every other line of
+      # G-01's capability floor and still cannot load the image -- the first
+      # run died mid-build on Docker 28.0.4 with a bare tmp-path error. G-01
+      # now declares and checks this requirement; this step satisfies it.
+      - name: Enable the containerd image store
+        run: |
+          sudo mkdir -p /etc/docker
+          echo '{"features":{"containerd-snapshotter":true}}' \
+            | sudo tee /etc/docker/daemon.json
+          sudo systemctl restart docker
+          for i in $(seq 1 30); do docker info >/dev/null 2>&1 && break; sleep 1; done
+          docker info --format 'image store: {{json .DriverStatus}}'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Installed into the product tree so Node resolves @playwright/test and
+      # axe-core normally from tools/render-engines.mjs. Gitignored, so the
+      # tree stays clean for G-12's committed-source check.
+      - name: Install pinned browser test harness
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save @playwright/test@1.62.0 axe-core@4.13.0
+          npx --yes playwright@1.62.0 install --with-deps chromium firefox webkit
+
+      - name: Record the toolchain this run actually used
+        run: |
+          go version
+          govulncheck -version || true
+          golangci-lint --version
+          node -e "console.log('playwright', require('@playwright/test/package.json').version)"
+          node -e "console.log('axe-core', require('axe-core/package.json').version)"
+          docker version --format '{{.Server.Version}}'
+
+      # G-01 first and on its own, so the pin-conformance tally is visible in
+      # the log even if a later gate fails.
+      - name: G-01 environment and pin conformance
+        run: make environment-gate
+
+      - name: Full release verification
+        run: make verify-release
+
+      # The pin tally is the headline result of a run on a network-unrestricted
+      # host: it is the only place the "exact versions/digests recorded"
+      # criterion can actually be met. It lives in the gate's recorded output,
+      # which is otherwise printed only on failure, so a green run hid the very
+      # number the run exists to produce.
+      - name: Pin conformance result
+        if: always()
+        run: |
+          sed -n '/pin conformance/,$p' validation/raw/logs/G-01-environment.stdout \
+            2>/dev/null || echo "G-01 output not present"
+
+      # A gate records its real output under validation/raw/logs and prints
+      # only PASS/FAIL to the console, so a CI failure otherwise shows the
+      # gate's name and nothing else -- the cause is sealed in the evidence
+      # artifact. Surface it in the log where it can actually be read.
+      - name: Show output of any gate that failed
+        if: failure()
+        run: |
+          shopt -s nullglob
+          found=0
+          for f in validation/raw/G-*.json; do
+            python3 -c "import json,sys;sys.exit(0 if json.load(open('$f')).get('pass') is False else 1)" || continue
+            gate=$(basename "$f" .json)
+            found=1
+            echo "::group::$gate"
+            echo "--- stdout ---"; tail -120 "validation/raw/logs/$gate.stdout" 2>/dev/null || echo "(none)"
+            echo "--- stderr ---"; tail -120 "validation/raw/logs/$gate.stderr" 2>/dev/null || echo "(none)"
+            echo "::endgroup::"
+          done
+          [ "$found" = 1 ] || echo "No gate recorded a failure; the run died outside a gate."
+
+      - name: Freeze the candidate
+        if: success()
+        run: make freeze-release
+
+      # Uploaded on failure too: a failing run's raw evidence is the point.
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-evidence
+          path: |
+            assureweave/validation/
+            assureweave/dist/frozen-*/INVENTORY*
+          retention-days: 30
+          if-no-files-found: warn

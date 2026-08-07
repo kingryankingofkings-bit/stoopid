@@ -1,0 +1,238 @@
+{
+  "$id": "https://assureweave.invalid/schemas/result-1.0.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "capsule_path": {
+      "type": "string"
+    },
+    "change_id": {
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "type": "string"
+    },
+    "contract_id": {
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "properties": {
+          "adapter_type": {
+            "type": "string"
+          },
+          "adapter_version": {
+            "type": "string"
+          },
+          "artifact_subject": {
+            "type": "string"
+          },
+          "contradicts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "duration_ms": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ended_at": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "type": "string"
+          },
+          "environment_digest": {
+            "type": "string"
+          },
+          "evidence_type": {
+            "enum": [
+              "native_execution",
+              "recovery",
+              "imported_sarif",
+              "imported_intoto",
+              "imported_slsa",
+              "imported_spdx",
+              "ablation_result"
+            ]
+          },
+          "exit_code": {
+            "type": "integer"
+          },
+          "graph_digest": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "image_digest": {
+            "type": "string"
+          },
+          "input_digest": {
+            "type": "string"
+          },
+          "loss_map_digest": {
+            "type": "string"
+          },
+          "obligation_id": {
+            "maxLength": 64,
+            "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*$",
+            "type": "string"
+          },
+          "oracle_type": {
+            "type": "string"
+          },
+          "original_digest": {
+            "type": "string"
+          },
+          "raw_refs": {
+            "items": {
+              "properties": {
+                "bytes": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "sha256",
+                "bytes"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "redactions": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "schema_version": {
+            "const": "1.0"
+          },
+          "skip_reason": {
+            "type": "string"
+          },
+          "source_digest": {
+            "type": "string"
+          },
+          "started_at": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "pass",
+              "fail",
+              "missing",
+              "skipped",
+              "stale",
+              "invalid",
+              "contradictory",
+              "error"
+            ]
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "schema_version",
+          "id",
+          "obligation_id",
+          "state",
+          "evidence_type"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "limitations": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "tool": {
+      "properties": {
+        "name": {
+          "const": "assureweave"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "verdict": {
+      "properties": {
+        "artifact_subject": {
+          "type": "string"
+        },
+        "claims": {
+          "type": "array"
+        },
+        "counts": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "required": [
+            "pass",
+            "fail",
+            "missing",
+            "skipped",
+            "stale",
+            "invalid",
+            "contradictory",
+            "error"
+          ],
+          "type": "object"
+        },
+        "critical_failures": {
+          "type": "array"
+        },
+        "graph_digest": {
+          "type": "string"
+        },
+        "obligations": {
+          "type": "array"
+        },
+        "release_pass": {
+          "type": "boolean"
+        },
+        "source_digest": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "release_pass",
+        "counts",
+        "obligations",
+        "claims",
+        "critical_failures"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "tool",
+    "contract_id",
+    "change_id",
+    "verdict",
+    "evidence",
+    "limitations"
+  ],
+  "title": "AssureWeave result 1.0",
+  "type": "object"
+}

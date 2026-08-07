@@ -1,0 +1,15 @@
+{
+  "command": "tools/audit-no-listener.sh dist/assureweave",
+  "duration_seconds": 0,
+  "ended_at": "2026-08-07T23:54:17Z",
+  "exit_status": 0,
+  "gate": "G-07-no-listener",
+  "pass": true,
+  "schema_version": "1.0",
+  "started_at": "2026-08-07T23:54:17Z",
+  "stderr_path": "validation/raw/logs/G-07-no-listener.stderr",
+  "stderr_tail": "",
+  "stdout_path": "validation/raw/logs/G-07-no-listener.stdout",
+  "stdout_tail": "== import graph audit (compile-time fact, survives stripping) ==\nthe product's import graph contains no network package: a listener cannot exist\n== symbol audit (skipped when the release binary is stripped) ==\nsymbol table stripped (-s -w release build); the import-graph audit above is authoritative\n== live socket census ==\nlistening sockets unchanged (0) across product execution\nNA-DAST-001: endpoint DAST non-applicable by architecture (no listener exists);\nCLI and archive adversarial tests cover the untrusted input surface.\n",
+  "working_directory": "/home/user/stoopid/assureweave"
+}

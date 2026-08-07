@@ -1,0 +1,15 @@
+{
+  "command": "go run ./tools/gensbom --dist dist --version 1.0.0 --verify dist/sbom.spdx.json",
+  "duration_seconds": 0,
+  "ended_at": "2026-08-07T23:54:18Z",
+  "exit_status": 0,
+  "gate": "G-08-sbom",
+  "pass": true,
+  "schema_version": "1.0",
+  "started_at": "2026-08-07T23:54:18Z",
+  "stderr_path": "validation/raw/logs/G-08-sbom.stderr",
+  "stderr_tail": "",
+  "stdout_path": "validation/raw/logs/G-08-sbom.stdout",
+  "stdout_tail": "SBOM reconciles with 4 distributed file(s); every packaged path is represented\n",
+  "working_directory": "/home/user/stoopid/assureweave"
+}

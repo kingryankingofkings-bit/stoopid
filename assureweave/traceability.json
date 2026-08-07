@@ -1,0 +1,3182 @@
+{
+  "errors": null,
+  "pass": true,
+  "problems": [
+    "P-01",
+    "P-02",
+    "P-03",
+    "P-04"
+  ],
+  "requirements_total": 109,
+  "rows": [
+    {
+      "artifacts": [
+        "A-01",
+        "A-09"
+      ],
+      "implementation": [
+        "internal/canon",
+        "internal/ceir"
+      ],
+      "implementation_profile": "CP-A",
+      "modules": [
+        "M-02"
+      ],
+      "pass_threshold": "100% supported accepted; 100% unsupported rejected",
+      "priority": "P0",
+      "problems": [
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "FR-001",
+      "statement": "Parse only declared CEIR schema versions and reject unsupported versions.",
+      "tests": [
+        "T-PARSE-001"
+      ],
+      "verification": "schema unit/contract"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/canon",
+        "internal/ceir"
+      ],
+      "implementation_profile": "CP-A",
+      "modules": [
+        "M-02"
+      ],
+      "pass_threshold": "all seeded unknown critical fields rejected",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "FR-002",
+      "statement": "Reject unknown fields in critical CEIR objects.",
+      "tests": [
+        "T-PARSE-002"
+      ],
+      "verification": "mutation/property"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-09"
+      ],
+      "implementation": [
+        "internal/canon",
+        "internal/ceir"
+      ],
+      "implementation_profile": "CP-A",
+      "modules": [
+        "M-02"
+      ],
+      "pass_threshold": "identical across 1,000 permutations and 3 clean runs",
+      "priority": "P0",
+      "problems": [
+        "P-02",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "FR-003",
+      "statement": "Emit byte-identical canonical JSON for semantically identical accepted input.",
+      "tests": [
+        "T-CANON-001"
+      ],
+      "verification": "metamorphic/repeat"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-09"
+      ],
+      "implementation": [
+        "internal/canon",
+        "internal/ceir"
+      ],
+      "implementation_profile": "CP-A",
+      "modules": [
+        "M-02"
+      ],
+      "pass_threshold": "all invalid/boundary seeds adjudicated; no crash",
+      "priority": "P0",
+      "problems": [
+        "P-02",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "FR-004",
+      "statement": "Enforce printable-ASCII grammar, uniqueness, and length for identity/path fields.",
+      "tests": [
+        "T-ID-001"
+      ],
+      "verification": "property/fuzz"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-09"
+      ],
+      "implementation": [
+        "internal/graph"
+      ],
+      "implementation_profile": "CP-A",
+      "modules": [
+        "M-03"
+      ],
+      "pass_threshold": "stable graph digest/order across permutations",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "FR-005",
+      "statement": "Compile typed entities and dependencies into a deterministic DAG.",
+      "tests": [
+        "T-GRAPH-001"
+      ],
+      "verification": "unit/property"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/graph"
+      ],
+      "implementation_profile": "CP-A",
+      "modules": [
+        "M-03"
+      ],
+      "pass_threshold": "100% critical and ≥95% all graph seeds rejected",
+      "priority": "P0",
+      "problems": [
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "FR-006",
+      "statement": "Reject cycles, dangling references, illegal edge types, duplicate providers, and orphan critical nodes.",
+      "tests": [
+        "T-GRAPH-002"
+      ],
+      "verification": "seeded integration"
+    },
+    {
+      "artifacts": [
+        "A-04",
+        "A-05",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/capsule",
+        "internal/check",
+        "internal/graph"
+      ],
+      "implementation_profile": "CP-A",
+      "modules": [
+        "M-03",
+        "M-07"
+      ],
+      "pass_threshold": "100% critical claims have a valid path",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "FR-007",
+      "statement": "Require every critical claim to have a total typed path to exact final-artifact evidence.",
+      "tests": [
+        "T-TRACE-001"
+      ],
+      "verification": "trace audit"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-04"
+      ],
+      "implementation": [
+        "internal/oracle",
+        "internal/policy",
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-A",
+      "modules": [
+        "M-04",
+        "M-06"
+      ],
+      "pass_threshold": "exhaustive states round-trip without coercion",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "FR-008",
+      "statement": "Represent exactly pass/fail/missing/skipped/stale/invalid/contradictory/error evidence states.",
+      "tests": [
+        "T-EVID-001"
+      ],
+      "verification": "enum/transition"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/oracle",
+        "internal/policy"
+      ],
+      "implementation_profile": "CP-A",
+      "modules": [
+        "M-04"
+      ],
+      "pass_threshold": "every other state/type is non-passing",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "FR-009",
+      "statement": "Permit only fresh, valid, non-contradicted pass evidence of the declared type to satisfy a critical obligation.",
+      "tests": [
+        "T-EVID-002"
+      ],
+      "verification": "decision table/mutation"
+    },
+    {
+      "artifacts": [
+        "A-04",
+        "A-05"
+      ],
+      "implementation": [
+        "internal/oracle",
+        "internal/policy"
+      ],
+      "implementation_profile": "CP-A",
+      "modules": [
+        "M-04"
+      ],
+      "pass_threshold": "all seeded contradiction pairs fail closed",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "FR-010",
+      "statement": "Detect current suitable results with conflicting verdicts as contradictory.",
+      "tests": [
+        "T-EVID-003"
+      ],
+      "verification": "integration/property"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-03"
+      ],
+      "implementation": [
+        "internal/oci",
+        "internal/runner"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-05"
+      ],
+      "pass_threshold": "shell metacharacters remain literal; no injected side effect",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "FR-011",
+      "statement": "Execute obligation commands as direct argv without an implicit shell.",
+      "tests": [
+        "T-RUN-001"
+      ],
+      "verification": "adversarial integration"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/graph",
+        "internal/oci",
+        "internal/runner"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-03",
+        "M-05"
+      ],
+      "pass_threshold": "exact expected execution/state set",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "FR-012",
+      "statement": "Execute obligations only after all dependencies pass and record non-executed dependents as non-passing.",
+      "tests": [
+        "T-RUN-002"
+      ],
+      "verification": "DAG integration"
+    },
+    {
+      "artifacts": [
+        "A-01"
+      ],
+      "implementation": [
+        "internal/oci",
+        "internal/runner"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-05"
+      ],
+      "pass_threshold": "≤configured workers; stable verdict; race detector clean",
+      "priority": "P1",
+      "problems": [
+        "P-01"
+      ],
+      "release_required": true,
+      "requirement": "FR-013",
+      "statement": "Run independent ready obligations in deterministic bounded parallelism.",
+      "tests": [
+        "T-RUN-003"
+      ],
+      "verification": "concurrency/race"
+    },
+    {
+      "artifacts": [
+        "A-04",
+        "A-05"
+      ],
+      "implementation": [
+        "internal/oci",
+        "internal/redact",
+        "internal/runner",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-05",
+        "M-06"
+      ],
+      "pass_threshold": "every field present or explicit reason; caps enforced",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "FR-014",
+      "statement": "Capture bounded stdout, stderr, exit, signal, timing, environment digest, and input/output digests for each execution.",
+      "tests": [
+        "T-EVID-004"
+      ],
+      "verification": "integration/schema"
+    },
+    {
+      "artifacts": [
+        "A-04"
+      ],
+      "implementation": [
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-06"
+      ],
+      "pass_threshold": "any changed byte detected; no silent repair",
+      "priority": "P0",
+      "problems": [
+        "P-02",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "FR-015",
+      "statement": "Store immutable raw evidence blobs by SHA-256 and verify on every read.",
+      "tests": [
+        "T-STORE-001"
+      ],
+      "verification": "corruption/property"
+    },
+    {
+      "artifacts": [
+        "A-04",
+        "A-11"
+      ],
+      "implementation": [
+        "internal/capsule",
+        "internal/check"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-07"
+      ],
+      "pass_threshold": "correct digest; every one-byte mutation fails",
+      "priority": "P0",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "FR-016",
+      "statement": "Compute SHA-256 over the exact final packaged artifact bytes.",
+      "tests": [
+        "T-BIND-001"
+      ],
+      "verification": "known-answer/tamper"
+    },
+    {
+      "artifacts": [
+        "A-03",
+        "A-04",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/capsule",
+        "internal/check",
+        "internal/oci",
+        "internal/runner"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-05",
+        "M-07"
+      ],
+      "pass_threshold": "source-only and substituted-package seeds fail",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "FR-017",
+      "statement": "Require package-stage smoke obligations to run against unpacked/reconstituted release artifacts, not the source tree.",
+      "tests": [
+        "T-BIND-002"
+      ],
+      "verification": "E2E differential"
+    },
+    {
+      "artifacts": [
+        "A-04"
+      ],
+      "implementation": [
+        "internal/capsule",
+        "internal/check"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-07"
+      ],
+      "pass_threshold": "byte-identical across 3 clean packs",
+      "priority": "P0",
+      "problems": [
+        "P-02",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "FR-018",
+      "statement": "Create a deterministic .awc archive with canonical ordering, modes, timestamps, manifest, raw evidence, reports, limitations, and artifact references.",
+      "tests": [
+        "T-PACK-001"
+      ],
+      "verification": "reproducible archive"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-04"
+      ],
+      "implementation": [
+        "internal/capsule",
+        "internal/check"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-07"
+      ],
+      "pass_threshold": "network-disabled check yields exact expected verdict",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "FR-019",
+      "statement": "Verify capsule paths, sizes, digests, graph, evidence states, subjects, and release gates entirely offline.",
+      "tests": [
+        "T-CHECK-001"
+      ],
+      "verification": "clean/offline E2E"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-08",
+        "A-09"
+      ],
+      "implementation": [
+        "internal/adapter"
+      ],
+      "implementation_profile": "CP-D",
+      "modules": [
+        "M-09"
+      ],
+      "pass_threshold": "valid goldens normalize; invalid/other versions reject",
+      "priority": "P0",
+      "problems": [
+        "P-02",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "FR-020",
+      "statement": "Validate supported SARIF 2.1.0, in-toto TestResult, SLSA v1.2 provenance, and SPDX 3.0.1 imports by exact version.",
+      "tests": [
+        "T-ADAPT-001"
+      ],
+      "verification": "official/golden contract"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/adapter",
+        "internal/oracle",
+        "internal/policy"
+      ],
+      "implementation_profile": "CP-D",
+      "modules": [
+        "M-04",
+        "M-09"
+      ],
+      "pass_threshold": "100% seeded cross-type attempts fail",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "FR-021",
+      "statement": "Prevent imported evidence from satisfying a different obligation type.",
+      "tests": [
+        "T-ADAPT-002"
+      ],
+      "verification": "type-confusion adversarial"
+    },
+    {
+      "artifacts": [
+        "A-04",
+        "A-05"
+      ],
+      "implementation": [
+        "internal/adapter",
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-06",
+        "M-09"
+      ],
+      "pass_threshold": "byte digest preserved; every dropped field listed",
+      "priority": "P1",
+      "problems": [
+        "P-02",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "FR-022",
+      "statement": "Retain original imported bytes and an explicit field-loss map beside normalized evidence.",
+      "tests": [
+        "T-ADAPT-003"
+      ],
+      "verification": "round-trip audit"
+    },
+    {
+      "artifacts": [
+        "A-04",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/oci",
+        "internal/oracle",
+        "internal/policy",
+        "internal/runner"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-04",
+        "M-05"
+      ],
+      "pass_threshold": "all required transition fields executed/recorded",
+      "priority": "P0",
+      "problems": [
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "FR-023",
+      "statement": "Execute recovery transitions with declared precondition, action, fault points, postcondition, compensation, and budgets.",
+      "tests": [
+        "T-REC-001"
+      ],
+      "verification": "fault-injection E2E"
+    },
+    {
+      "artifacts": [
+        "A-04",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/oci",
+        "internal/redact",
+        "internal/runner",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-05",
+        "M-06"
+      ],
+      "pass_threshold": "last-good digest unchanged in all fault points",
+      "priority": "P0",
+      "problems": [
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "FR-024",
+      "statement": "Quarantine corrupt recovery output without overwriting last-good fixture state.",
+      "tests": [
+        "T-REC-002"
+      ],
+      "verification": "corruption/interruption"
+    },
+    {
+      "artifacts": [
+        "A-05"
+      ],
+      "implementation": [
+        "internal/ablate",
+        "internal/diff",
+        "internal/report"
+      ],
+      "implementation_profile": "CP-E",
+      "modules": [
+        "M-08"
+      ],
+      "pass_threshold": "verdict/count/IDs identical across formats",
+      "priority": "P1",
+      "problems": [
+        "P-01",
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "FR-025",
+      "statement": "Generate stable JSON, plain-text, and static-HTML reports from the same normalized result.",
+      "tests": [
+        "T-REPORT-001"
+      ],
+      "verification": "differential/golden"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-05"
+      ],
+      "implementation": [
+        "internal/ablate",
+        "internal/diff",
+        "internal/report"
+      ],
+      "implementation_profile": "CP-E",
+      "modules": [
+        "M-08"
+      ],
+      "pass_threshold": "all seeded additions/removals/changes classified",
+      "priority": "P1",
+      "problems": [
+        "P-02",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "FR-026",
+      "statement": "Diff two capsules by typed entity/evidence/artifact identity without reducing the result to one score.",
+      "tests": [
+        "T-DIFF-001"
+      ],
+      "verification": "golden/property"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/ablate",
+        "internal/diff",
+        "internal/fixture",
+        "internal/report",
+        "testdata/corpus",
+        "tools/corpusgate",
+        "tools/gencorpus"
+      ],
+      "implementation_profile": "CP-E",
+      "modules": [
+        "M-08",
+        "M-10"
+      ],
+      "pass_threshold": "other inputs rejected; four modes reproducible",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "FR-027",
+      "statement": "Run four explicit weakened ablation modes only against the embedded validation-corpus digest.",
+      "tests": [
+        "T-ABL-001"
+      ],
+      "verification": "security/E2E"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/ablate",
+        "internal/capsule",
+        "internal/check",
+        "internal/diff",
+        "internal/oracle",
+        "internal/policy",
+        "internal/report"
+      ],
+      "implementation_profile": "CP-E",
+      "modules": [
+        "M-04",
+        "M-07",
+        "M-08"
+      ],
+      "pass_threshold": "all promotion attempts fail",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "FR-028",
+      "statement": "Prevent ablation output from satisfying, importing into, or issuing any release-pass capsule.",
+      "tests": [
+        "T-ABL-002"
+      ],
+      "verification": "privilege/type test"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-08"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/cli",
+        "internal/fixture",
+        "testdata/corpus",
+        "tools/corpusgate",
+        "tools/gencorpus"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-01",
+        "M-10"
+      ],
+      "pass_threshold": "first write succeeds; collision exits nonzero/no byte change",
+      "priority": "P1",
+      "problems": [
+        "P-01",
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "FR-029",
+      "statement": "Initialize a non-destructive included example without overwriting a non-identical existing file.",
+      "tests": [
+        "T-INIT-001"
+      ],
+      "verification": "install/E2E"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-07"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/cli",
+        "internal/oci",
+        "internal/runner"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-01",
+        "M-05"
+      ],
+      "pass_threshold": "all simulated missing capabilities correctly classified",
+      "priority": "P1",
+      "problems": [
+        "P-01"
+      ],
+      "release_required": true,
+      "requirement": "FR-030",
+      "statement": "Diagnose required OS, architecture, writable paths, disk, and container-engine capabilities with actionable stable codes.",
+      "tests": [
+        "T-DOCTOR-001"
+      ],
+      "verification": "environment matrix"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/oci",
+        "internal/redact",
+        "internal/runner",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-05",
+        "M-06"
+      ],
+      "pass_threshold": "no partial result accepted; correct node set rerun",
+      "priority": "P1",
+      "problems": [
+        "P-01",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "FR-031",
+      "statement": "Resume only digest-verified completed nodes from an interrupted run and rerun ambiguous nodes.",
+      "tests": [
+        "T-RESUME-001"
+      ],
+      "verification": "process-interruption"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-07"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/cli",
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-01",
+        "M-06"
+      ],
+      "pass_threshold": "dry run changes nothing; outside-root target rejected",
+      "priority": "P1",
+      "problems": [
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "FR-032",
+      "statement": "Provide clean --dry-run and require explicit bounded target for deletion.",
+      "tests": [
+        "T-CLEAN-001"
+      ],
+      "verification": "destructive-safety"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-07"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/cli"
+      ],
+      "implementation_profile": "CP-E",
+      "modules": [
+        "M-01"
+      ],
+      "pass_threshold": "exact exit code for every fixture class",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "FR-033",
+      "statement": "Return stable documented exit codes distinguishing pass, contract invalid, evidence fail, infrastructure error, corrupt capsule, and unsupported version.",
+      "tests": [
+        "T-CLI-001"
+      ],
+      "verification": "contract/E2E"
+    },
+    {
+      "artifacts": [
+        "A-10"
+      ],
+      "implementation": [
+        "internal/canon",
+        "internal/ceir",
+        "internal/graph"
+      ],
+      "implementation_profile": "CP-F",
+      "modules": [
+        "M-02",
+        "M-03"
+      ],
+      "pass_threshold": "p95 \u003c500 ms on 2 CPU/512 MiB container, 20 runs",
+      "priority": "P0",
+      "problems": [
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "PR-001",
+      "statement": "Parse and compile a valid 1,000-obligation contract within budget.",
+      "tests": [
+        "T-PERF-001"
+      ],
+      "verification": "benchmark"
+    },
+    {
+      "artifacts": [
+        "A-10"
+      ],
+      "implementation": [
+        "internal/canon",
+        "internal/ceir",
+        "internal/graph"
+      ],
+      "implementation_profile": "CP-F",
+      "modules": [
+        "M-02",
+        "M-03"
+      ],
+      "pass_threshold": "\u003c256 MiB at 10,000 nodes",
+      "priority": "P0",
+      "problems": [
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "PR-002",
+      "statement": "Keep core parse/compile peak RSS within budget.",
+      "tests": [
+        "T-PERF-002"
+      ],
+      "verification": "benchmark"
+    },
+    {
+      "artifacts": [
+        "A-08",
+        "A-10"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/ablate",
+        "internal/adapter",
+        "internal/canon",
+        "internal/capsule",
+        "internal/ceir",
+        "internal/check",
+        "internal/cli",
+        "internal/diff",
+        "internal/fixture",
+        "internal/graph",
+        "internal/oci",
+        "internal/oracle",
+        "internal/policy",
+        "internal/redact",
+        "internal/report",
+        "internal/runner",
+        "internal/store",
+        "testdata/corpus",
+        "tools/corpusgate",
+        "tools/gencorpus"
+      ],
+      "implementation_profile": "CP-F",
+      "modules": [
+        "M-01",
+        "M-02",
+        "M-03",
+        "M-04",
+        "M-05",
+        "M-06",
+        "M-07",
+        "M-08",
+        "M-09",
+        "M-10"
+      ],
+      "pass_threshold": "\u003c30 s p95 on declared environment, 10 runs",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "PR-003",
+      "statement": "Complete the included four-obligation example within budget.",
+      "tests": [
+        "T-PERF-003"
+      ],
+      "verification": "packaged E2E"
+    },
+    {
+      "artifacts": [
+        "A-10"
+      ],
+      "implementation": [
+        "internal/capsule",
+        "internal/check"
+      ],
+      "implementation_profile": "CP-F",
+      "modules": [
+        "M-07"
+      ],
+      "pass_threshold": "\u003c10 s p95; \u003c512 MiB RSS",
+      "priority": "P1",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "PR-004",
+      "statement": "Verify a maximum-size permitted 256 MiB capsule within budget.",
+      "tests": [
+        "T-PERF-004"
+      ],
+      "verification": "load benchmark"
+    },
+    {
+      "artifacts": [
+        "A-10"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-F",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "≤45 minutes",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "PR-005",
+      "statement": "Complete the full release-verification program within the declared time budget.",
+      "tests": [
+        "T-PERF-005"
+      ],
+      "verification": "clean CI timer"
+    },
+    {
+      "artifacts": [
+        "A-01"
+      ],
+      "implementation": [
+        "internal/capsule",
+        "internal/check",
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-06",
+        "M-07"
+      ],
+      "pass_threshold": "no valid partial file at any enumerated interruption",
+      "priority": "P0",
+      "problems": [
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "RL-001",
+      "statement": "Write manifests/results atomically using same-filesystem temp, fsync, and rename.",
+      "tests": [
+        "T-REL-001"
+      ],
+      "verification": "fault-point test"
+    },
+    {
+      "artifacts": [
+        "A-01"
+      ],
+      "implementation": [
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-06"
+      ],
+      "pass_threshold": "one writer; no automatic ambiguous lock deletion",
+      "priority": "P0",
+      "problems": [
+        "P-02",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "RL-002",
+      "statement": "Enforce an exclusive run lock with owner metadata and safe stale-lock diagnosis.",
+      "tests": [
+        "T-REL-002"
+      ],
+      "verification": "concurrency/process test"
+    },
+    {
+      "artifacts": [
+        "A-10"
+      ],
+      "implementation": [
+        "internal/canon",
+        "internal/capsule",
+        "internal/ceir",
+        "internal/check",
+        "internal/graph",
+        "internal/oci",
+        "internal/oracle",
+        "internal/policy",
+        "internal/redact",
+        "internal/runner",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-A",
+      "modules": [
+        "M-02",
+        "M-03",
+        "M-04",
+        "M-05",
+        "M-06",
+        "M-07"
+      ],
+      "pass_threshold": "100/100 identical runs",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "RL-003",
+      "statement": "Produce the same verdict and canonical digests for repeated identical inputs.",
+      "tests": [
+        "T-REL-003"
+      ],
+      "verification": "repeat/metamorphic"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/oci",
+        "internal/runner"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-05"
+      ],
+      "pass_threshold": "no descendant alive after grace; state=error",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "RL-004",
+      "statement": "Terminate and record timed-out child processes including descendants.",
+      "tests": [
+        "T-REL-004"
+      ],
+      "verification": "process-tree test"
+    },
+    {
+      "artifacts": [
+        "A-10"
+      ],
+      "implementation": [
+        "internal/oci",
+        "internal/redact",
+        "internal/runner",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-05",
+        "M-06"
+      ],
+      "pass_threshold": "nonzero, no host fallback, last-good intact",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "RL-005",
+      "statement": "Fail closed when container engine, disk, or required tool becomes unavailable.",
+      "tests": [
+        "T-REL-005"
+      ],
+      "verification": "outage/degraded"
+    },
+    {
+      "artifacts": [
+        "A-10"
+      ],
+      "implementation": [
+        "internal/capsule",
+        "internal/check",
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-06",
+        "M-07"
+      ],
+      "pass_threshold": "every seeded byte/path/manifest corruption detected",
+      "priority": "P0",
+      "problems": [
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "RL-006",
+      "statement": "Detect evidence-store and capsule corruption before use.",
+      "tests": [
+        "T-REL-006"
+      ],
+      "verification": "corruption matrix"
+    },
+    {
+      "artifacts": [
+        "A-01"
+      ],
+      "implementation": [
+        "internal/oci",
+        "internal/runner"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-05"
+      ],
+      "pass_threshold": "exact 0–2 attempts; obligation commands never auto-retried",
+      "priority": "P1",
+      "problems": [
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "RL-007",
+      "statement": "Bound retries to explicitly retryable engine-start failures with deterministic backoff and maximum 2 retries.",
+      "tests": [
+        "T-REL-007"
+      ],
+      "verification": "virtual-clock test"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-07"
+      ],
+      "implementation": [
+        "internal/canon",
+        "internal/capsule",
+        "internal/ceir",
+        "internal/check"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-02",
+        "M-07"
+      ],
+      "pass_threshold": "previous fixture reads/migrates losslessly",
+      "priority": "P1",
+      "problems": [
+        "P-02",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "RL-008",
+      "statement": "Preserve backward read support for the immediately previous capsule schema or emit an offline migration command.",
+      "tests": [
+        "T-MIG-001"
+      ],
+      "verification": "version migration"
+    },
+    {
+      "artifacts": [
+        "A-03",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/oci",
+        "internal/runner"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-05"
+      ],
+      "pass_threshold": "TCP/UDP/DNS exfiltration fixtures all fail",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "SR-001",
+      "statement": "Run obligation containers with network disabled by default.",
+      "tests": [
+        "T-SEC-001"
+      ],
+      "verification": "network adversarial"
+    },
+    {
+      "artifacts": [
+        "A-03",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/oci",
+        "internal/runner"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-05"
+      ],
+      "pass_threshold": "configuration present and privilege fixtures denied",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "SR-002",
+      "statement": "Run as nonroot with all Linux capabilities dropped and no-new-privileges.",
+      "tests": [
+        "T-SEC-002"
+      ],
+      "verification": "container inspect/escape"
+    },
+    {
+      "artifacts": [
+        "A-03",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/oci",
+        "internal/runner"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-05"
+      ],
+      "pass_threshold": "source mutation and outside writes denied",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "SR-003",
+      "statement": "Mount project source read-only and create only bounded tmpfs/output mounts.",
+      "tests": [
+        "T-SEC-003"
+      ],
+      "verification": "filesystem adversarial"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/capsule",
+        "internal/check",
+        "internal/oci",
+        "internal/runner"
+      ],
+      "implementation_profile": "CP-B",
+      "modules": [
+        "M-05",
+        "M-07"
+      ],
+      "pass_threshold": "each limit terminates/fails closed within 10% tolerance",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "SR-004",
+      "statement": "Enforce CPU, memory, process-count, wall-time, output, file-count, and archive-size limits.",
+      "tests": [
+        "T-SEC-004"
+      ],
+      "verification": "oversized/DoS"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/canon",
+        "internal/capsule",
+        "internal/ceir",
+        "internal/check"
+      ],
+      "implementation_profile": "CP-G",
+      "modules": [
+        "M-02",
+        "M-07"
+      ],
+      "pass_threshold": "100% malicious corpus rejected before extraction",
+      "priority": "P0",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "SR-005",
+      "statement": "Reject absolute paths, traversal, NUL, device paths, escaping symlinks, duplicate archive paths, and unsupported file types.",
+      "tests": [
+        "T-SEC-005"
+      ],
+      "verification": "fuzz/adversarial"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-04"
+      ],
+      "implementation": [
+        "internal/adapter"
+      ],
+      "implementation_profile": "CP-G",
+      "modules": [
+        "M-09"
+      ],
+      "pass_threshold": "no import triggers execution; malformed corpus rejects",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "SR-006",
+      "statement": "Validate all imported structured content before normalization and preserve untrusted originals as non-executable bytes.",
+      "tests": [
+        "T-SEC-006"
+      ],
+      "verification": "parser fuzz/type test"
+    },
+    {
+      "artifacts": [
+        "A-04",
+        "A-05",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/ablate",
+        "internal/diff",
+        "internal/redact",
+        "internal/report",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-G",
+      "modules": [
+        "M-06",
+        "M-08"
+      ],
+      "pass_threshold": "0 seeded secrets emitted; no raw value in capsule",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "SR-007",
+      "statement": "Redact configured exact secret values and high-confidence token patterns from logs/reports while recording redaction count.",
+      "tests": [
+        "T-SEC-007"
+      ],
+      "verification": "seeded secret test"
+    },
+    {
+      "artifacts": [
+        "A-04",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/capsule",
+        "internal/check",
+        "internal/oracle",
+        "internal/policy"
+      ],
+      "implementation_profile": "CP-G",
+      "modules": [
+        "M-04",
+        "M-07"
+      ],
+      "pass_threshold": "all classified inputs excluded and gate fails",
+      "priority": "P0",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "SR-008",
+      "statement": "Refuse to package files classified as secret/private input by contract policy.",
+      "tests": [
+        "T-SEC-008"
+      ],
+      "verification": "policy adversarial"
+    },
+    {
+      "artifacts": [
+        "A-02",
+        "A-09"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-G",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "no unpinned build dependency",
+      "priority": "P0",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "SR-009",
+      "statement": "Build with pinned tool versions and verify downloaded tool/module checksums through lockfiles or official mechanisms.",
+      "tests": [
+        "T-SUP-001"
+      ],
+      "verification": "clean supply-chain audit"
+    },
+    {
+      "artifacts": [
+        "A-10",
+        "A-12"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-G",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "0 unresolved high/critical, 0 secrets, 0 unknown/prohibited licenses",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "SR-010",
+      "statement": "Run SAST, dependency-vulnerability, secret, and license-policy scans against source and packaged materials.",
+      "tests": [
+        "T-SUP-002"
+      ],
+      "verification": "release audit"
+    },
+    {
+      "artifacts": [
+        "A-06",
+        "A-10"
+      ],
+      "implementation": [
+        "Makefile",
+        "internal/adapter",
+        "tools"
+      ],
+      "implementation_profile": "CP-G",
+      "modules": [
+        "M-09",
+        "M-11"
+      ],
+      "pass_threshold": "100% packaged files/components represented or justified",
+      "priority": "P0",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "SR-011",
+      "statement": "Generate and validate an SPDX 3.0.1 SBOM covering release contents and build tools with scope labels.",
+      "tests": [
+        "T-SUP-003"
+      ],
+      "verification": "SBOM schema/completeness"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/capsule",
+        "internal/check"
+      ],
+      "implementation_profile": "CP-G",
+      "modules": [
+        "M-07"
+      ],
+      "pass_threshold": "no process spawn/plugin/network during offline check",
+      "priority": "P0",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "SR-012",
+      "statement": "Prohibit capsule check from loading plugins, executing evidence, or contacting a network.",
+      "tests": [
+        "T-SEC-009"
+      ],
+      "verification": "syscall/network/fixture test"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-03",
+        "A-07"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/ablate",
+        "internal/adapter",
+        "internal/canon",
+        "internal/capsule",
+        "internal/ceir",
+        "internal/check",
+        "internal/cli",
+        "internal/diff",
+        "internal/graph",
+        "internal/oci",
+        "internal/oracle",
+        "internal/policy",
+        "internal/redact",
+        "internal/report",
+        "internal/runner",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-H",
+      "modules": [
+        "M-01",
+        "M-02",
+        "M-03",
+        "M-04",
+        "M-05",
+        "M-06",
+        "M-07",
+        "M-08",
+        "M-09"
+      ],
+      "pass_threshold": "0 attempted connections",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "PV-001",
+      "statement": "Collect no telemetry and initiate no network connection in core commands.",
+      "tests": [
+        "T-PRIV-001"
+      ],
+      "verification": "network namespace test"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-07"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/cli"
+      ],
+      "implementation_profile": "CP-H",
+      "modules": [
+        "M-01"
+      ],
+      "pass_threshold": "example completes with empty credentials/account set",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "PV-002",
+      "statement": "Require no account, user identity, or personal data for installation or operation.",
+      "tests": [
+        "T-PRIV-002"
+      ],
+      "verification": "clean-install audit"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-07"
+      ],
+      "implementation": [
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-H",
+      "modules": [
+        "M-06"
+      ],
+      "pass_threshold": "all writes within declared root; no outbound transfer",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "PV-003",
+      "statement": "Keep repository content, evidence, and reports on local user-controlled storage.",
+      "tests": [
+        "T-PRIV-003"
+      ],
+      "verification": "file/network audit"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-07"
+      ],
+      "implementation": [
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-H",
+      "modules": [
+        "M-06"
+      ],
+      "pass_threshold": "correct eligible set; pinned/last-good untouched",
+      "priority": "P1",
+      "problems": [
+        "P-02",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "PV-004",
+      "statement": "Provide configurable retention by run count/age with dry-run and preserve pinned release capsules.",
+      "tests": [
+        "T-PRIV-004"
+      ],
+      "verification": "retention property"
+    },
+    {
+      "artifacts": [
+        "A-07"
+      ],
+      "implementation": [
+        "internal/ablate",
+        "internal/diff",
+        "internal/redact",
+        "internal/report",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-H",
+      "modules": [
+        "M-06",
+        "M-08"
+      ],
+      "pass_threshold": "100% schema fields classified",
+      "priority": "P1",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "PV-005",
+      "statement": "Document data classification and every field stored in native evidence and capsule.",
+      "tests": [
+        "T-DOC-PRIV-001"
+      ],
+      "verification": "documentation/schema audit"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-07"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/cli"
+      ],
+      "implementation_profile": "CP-I",
+      "modules": [
+        "M-01"
+      ],
+      "pass_threshold": "complete example without pointer/prompt",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "AX-001",
+      "statement": "Expose every core function through keyboard-operable CLI commands with noninteractive CI mode.",
+      "tests": [
+        "T-AX-001"
+      ],
+      "verification": "scripted keyboard/CLI E2E"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-05"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/ablate",
+        "internal/cli",
+        "internal/diff",
+        "internal/report"
+      ],
+      "implementation_profile": "CP-I",
+      "modules": [
+        "M-01",
+        "M-08"
+      ],
+      "pass_threshold": "every state has text/symbol label; no ANSI with NO_COLOR",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "AX-002",
+      "statement": "Support NO_COLOR and never encode verdict solely by color.",
+      "tests": [
+        "T-AX-002"
+      ],
+      "verification": "golden output"
+    },
+    {
+      "artifacts": [
+        "A-05",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/ablate",
+        "internal/diff",
+        "internal/report"
+      ],
+      "implementation_profile": "CP-I",
+      "modules": [
+        "M-08"
+      ],
+      "pass_threshold": "0 automated serious/critical violations in fixtures",
+      "priority": "P1",
+      "problems": [
+        "P-01",
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "AX-003",
+      "statement": "Generate static HTML with semantic headings, landmarks, table captions/headers, skip link, labels, language, and visible focus.",
+      "tests": [
+        "T-AX-003"
+      ],
+      "verification": "HTML validator/axe"
+    },
+    {
+      "artifacts": [
+        "A-05",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/ablate",
+        "internal/diff",
+        "internal/report"
+      ],
+      "implementation_profile": "CP-I",
+      "modules": [
+        "M-08"
+      ],
+      "pass_threshold": "no body horizontal overflow; table container only",
+      "priority": "P1",
+      "problems": [
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "AX-004",
+      "statement": "Keep static report usable at 320 CSS pixels without two-dimensional page scrolling except bounded data-table regions.",
+      "tests": [
+        "T-AX-004"
+      ],
+      "verification": "Playwright viewport"
+    },
+    {
+      "artifacts": [
+        "A-05"
+      ],
+      "implementation": [
+        "internal/ablate",
+        "internal/diff",
+        "internal/report"
+      ],
+      "implementation_profile": "CP-I",
+      "modules": [
+        "M-08"
+      ],
+      "pass_threshold": "all content/links accessible with JS disabled",
+      "priority": "P1",
+      "problems": [
+        "P-01",
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "AX-005",
+      "statement": "Make report reading and filtering work with JavaScript disabled.",
+      "tests": [
+        "T-AX-005"
+      ],
+      "verification": "browser E2E"
+    },
+    {
+      "artifacts": [
+        "A-05",
+        "A-07"
+      ],
+      "implementation": [
+        "internal/ablate",
+        "internal/diff",
+        "internal/report"
+      ],
+      "implementation_profile": "CP-I",
+      "modules": [
+        "M-08"
+      ],
+      "pass_threshold": "limitation appears in report/docs/release notes",
+      "priority": "P0",
+      "problems": [
+        "P-01"
+      ],
+      "release_required": true,
+      "requirement": "AX-006",
+      "statement": "State that automated checks do not establish complete WCAG conformance.",
+      "tests": [
+        "T-AX-006"
+      ],
+      "verification": "content audit"
+    },
+    {
+      "artifacts": [
+        "A-09",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/canon",
+        "internal/capsule",
+        "internal/ceir",
+        "internal/check"
+      ],
+      "implementation_profile": "CP-D",
+      "modules": [
+        "M-02",
+        "M-07"
+      ],
+      "pass_threshold": "all emitted documents validate",
+      "priority": "P0",
+      "problems": [
+        "P-02",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "IN-001",
+      "statement": "Publish versioned JSON Schemas for contract, lock, result, manifest, and validation report.",
+      "tests": [
+        "T-INT-001"
+      ],
+      "verification": "schema self-validation"
+    },
+    {
+      "artifacts": [
+        "A-05"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/ablate",
+        "internal/cli",
+        "internal/diff",
+        "internal/report"
+      ],
+      "implementation_profile": "CP-J",
+      "modules": [
+        "M-01",
+        "M-08"
+      ],
+      "pass_threshold": "identical canonical fields in 5 locales/path roots",
+      "priority": "P0",
+      "problems": [
+        "P-02",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "IN-002",
+      "statement": "Emit stable UTF-8 JSON and NDJSON without host-specific paths or locale-dependent values.",
+      "tests": [
+        "T-INT-002"
+      ],
+      "verification": "cross-locale metamorphic"
+    },
+    {
+      "artifacts": [
+        "A-04",
+        "A-08"
+      ],
+      "implementation": [
+        "internal/adapter"
+      ],
+      "implementation_profile": "CP-D",
+      "modules": [
+        "M-09"
+      ],
+      "pass_threshold": "supported fields preserved; losses explicit",
+      "priority": "P1",
+      "problems": [
+        "P-01",
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "IN-003",
+      "statement": "Import SARIF 2.1.0 findings while retaining rule, level, location, tool and original bytes.",
+      "tests": [
+        "T-INT-003"
+      ],
+      "verification": "OASIS golden fixtures"
+    },
+    {
+      "artifacts": [
+        "A-04",
+        "A-08"
+      ],
+      "implementation": [
+        "internal/adapter"
+      ],
+      "implementation_profile": "CP-D",
+      "modules": [
+        "M-09"
+      ],
+      "pass_threshold": "valid accepted; wrong subject/type rejected",
+      "priority": "P1",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "IN-004",
+      "statement": "Import in-toto TestResult and SLSA v1.2 provenance with exact subject and predicate-type checks.",
+      "tests": [
+        "T-INT-004"
+      ],
+      "verification": "golden/type tests"
+    },
+    {
+      "artifacts": [
+        "A-06",
+        "A-10"
+      ],
+      "implementation": [
+        "Makefile",
+        "internal/adapter",
+        "tools"
+      ],
+      "implementation_profile": "CP-D",
+      "modules": [
+        "M-09",
+        "M-11"
+      ],
+      "pass_threshold": "schema/profile validation passes",
+      "priority": "P1",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "IN-005",
+      "statement": "Emit SPDX 3.0.1 JSON and retain validation evidence.",
+      "tests": [
+        "T-INT-005"
+      ],
+      "verification": "spec validator"
+    },
+    {
+      "artifacts": [
+        "A-07",
+        "A-09"
+      ],
+      "implementation": [
+        "internal/adapter"
+      ],
+      "implementation_profile": "CP-D",
+      "modules": [
+        "M-09"
+      ],
+      "pass_threshold": "every field mapped/loss-labeled; core tests run without it",
+      "priority": "P1",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "IN-006",
+      "statement": "Document an experimental, non-core mapping into Evidence Pack v1.0 without claiming semantic conformance beyond the draft base.",
+      "tests": [
+        "T-INT-006"
+      ],
+      "verification": "mapping audit"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/adapter",
+        "internal/canon",
+        "internal/capsule",
+        "internal/ceir",
+        "internal/check"
+      ],
+      "implementation_profile": "CP-A",
+      "modules": [
+        "M-02",
+        "M-07",
+        "M-09"
+      ],
+      "pass_threshold": "bounded rejection; no panic/OOM/hang",
+      "priority": "P0",
+      "problems": [
+        "P-02",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "DR-001",
+      "statement": "Validate UTF-8, numeric bounds, collection counts, nesting depth, and total document size before allocation-intensive processing.",
+      "tests": [
+        "T-DATA-001"
+      ],
+      "verification": "fuzz/oversize"
+    },
+    {
+      "artifacts": [
+        "A-04"
+      ],
+      "implementation": [
+        "internal/canon",
+        "internal/capsule",
+        "internal/ceir",
+        "internal/check",
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-A",
+      "modules": [
+        "M-02",
+        "M-06",
+        "M-07"
+      ],
+      "pass_threshold": "identity unchanged under all seeded environment changes",
+      "priority": "P0",
+      "problems": [
+        "P-02",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "DR-002",
+      "statement": "Exclude wall-clock, host path, user, locale, and random ordering from reproducible identity.",
+      "tests": [
+        "T-DATA-002"
+      ],
+      "verification": "metamorphic"
+    },
+    {
+      "artifacts": [
+        "A-04"
+      ],
+      "implementation": [
+        "internal/adapter",
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-06",
+        "M-09"
+      ],
+      "pass_threshold": "all four values present and verified",
+      "priority": "P0",
+      "problems": [
+        "P-02",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "DR-003",
+      "statement": "Record immutable raw result, normalized result, normalization version, and both digests for each evidence import.",
+      "tests": [
+        "T-DATA-003"
+      ],
+      "verification": "round-trip audit"
+    },
+    {
+      "artifacts": [
+        "A-04",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/oracle",
+        "internal/policy",
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-A",
+      "modules": [
+        "M-04",
+        "M-06"
+      ],
+      "pass_threshold": "100% seeded stale evidence non-passing",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "DR-004",
+      "statement": "Reject evidence whose declared source, environment, input, or artifact digest violates its freshness rule.",
+      "tests": [
+        "T-DATA-004"
+      ],
+      "verification": "stale matrix"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-07"
+      ],
+      "implementation": [
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-06"
+      ],
+      "pass_threshold": "exact default behavior and override",
+      "priority": "P1",
+      "problems": [
+        "P-02",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "DR-005",
+      "statement": "Default mutable run retention to 20 runs or 30 days while never auto-deleting exported capsules.",
+      "tests": [
+        "T-DATA-005"
+      ],
+      "verification": "virtual-time retention"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-07",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-06"
+      ],
+      "pass_threshold": "restored logical state/digests equal source",
+      "priority": "P0",
+      "problems": [
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "DR-006",
+      "statement": "Make logical backup/restore of local state verifiable by manifest and content digests.",
+      "tests": [
+        "T-BACKUP-001"
+      ],
+      "verification": "backup/restore E2E"
+    },
+    {
+      "artifacts": [
+        "A-05",
+        "A-07"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/ablate",
+        "internal/cli",
+        "internal/diff",
+        "internal/report"
+      ],
+      "implementation_profile": "CP-E",
+      "modules": [
+        "M-01",
+        "M-08"
+      ],
+      "pass_threshold": "every failure fixture has all fields",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "OB-001",
+      "statement": "Emit stable machine error codes with entity ID, stage, cause class, and safe recovery action.",
+      "tests": [
+        "T-OBS-001"
+      ],
+      "verification": "golden/error matrix"
+    },
+    {
+      "artifacts": [
+        "A-05"
+      ],
+      "implementation": [
+        "internal/ablate",
+        "internal/diff",
+        "internal/oci",
+        "internal/report",
+        "internal/runner"
+      ],
+      "implementation_profile": "CP-E",
+      "modules": [
+        "M-05",
+        "M-08"
+      ],
+      "pass_threshold": "one well-formed lifecycle per started node",
+      "priority": "P1",
+      "problems": [
+        "P-01",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "OB-002",
+      "statement": "Emit obligation start/end/duration/resource and evidence-state events to an optional local NDJSON file.",
+      "tests": [
+        "T-OBS-002"
+      ],
+      "verification": "schema/integration"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-07"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/cli"
+      ],
+      "implementation_profile": "CP-E",
+      "modules": [
+        "M-01"
+      ],
+      "pass_threshold": "stdout parses as one JSON value in JSON mode",
+      "priority": "P0",
+      "problems": [
+        "P-01"
+      ],
+      "release_required": true,
+      "requirement": "OB-003",
+      "statement": "Separate human progress on stderr from final machine JSON on stdout.",
+      "tests": [
+        "T-OBS-003"
+      ],
+      "verification": "CLI contract"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-05"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/ablate",
+        "internal/capsule",
+        "internal/check",
+        "internal/cli",
+        "internal/diff",
+        "internal/report"
+      ],
+      "implementation_profile": "CP-E",
+      "modules": [
+        "M-01",
+        "M-07",
+        "M-08"
+      ],
+      "pass_threshold": "actionable paths; 0 seeded secret leakage",
+      "priority": "P1",
+      "problems": [
+        "P-01",
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "OB-004",
+      "statement": "Provide doctor --json and capsule check --explain without exposing redacted values.",
+      "tests": [
+        "T-OBS-004"
+      ],
+      "verification": "secret/error E2E"
+    },
+    {
+      "artifacts": [
+        "A-05",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/ablate",
+        "internal/diff",
+        "internal/report"
+      ],
+      "implementation_profile": "CP-E",
+      "modules": [
+        "M-08"
+      ],
+      "pass_threshold": "counts equal manifest; no hidden critical failure",
+      "priority": "P1",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "OB-005",
+      "statement": "Report counts for all eight evidence states and list every critical non-pass individually.",
+      "tests": [
+        "T-OBS-005"
+      ],
+      "verification": "report invariant"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-02",
+        "A-07"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-J",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "example runs as unprivileged user",
+      "priority": "P0",
+      "problems": [
+        "P-01"
+      ],
+      "release_required": true,
+      "requirement": "LC-001",
+      "statement": "Install the static binary from archive without root privileges.",
+      "tests": [
+        "T-LIFE-001"
+      ],
+      "verification": "clean-install E2E"
+    },
+    {
+      "artifacts": [
+        "A-02",
+        "A-07"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-J",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "make dev succeeds from clean source",
+      "priority": "P0",
+      "problems": [
+        "P-01"
+      ],
+      "release_required": true,
+      "requirement": "LC-002",
+      "statement": "Start development with one documented command.",
+      "tests": [
+        "T-LIFE-002"
+      ],
+      "verification": "clean source E2E"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "A-09",
+        "A-10",
+        "A-11",
+        "A-12"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-J",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "make release exits 0 and emits complete set",
+      "priority": "P0",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "LC-003",
+      "statement": "Build production artifacts with one documented command.",
+      "tests": [
+        "T-LIFE-003"
+      ],
+      "verification": "clean build"
+    },
+    {
+      "artifacts": [
+        "A-10"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-J",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "make verify-release passes every gate",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "LC-004",
+      "statement": "Verify the complete release with one documented command.",
+      "tests": [
+        "T-LIFE-004"
+      ],
+      "verification": "clean verification"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-07",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/canon",
+        "internal/capsule",
+        "internal/ceir",
+        "internal/check",
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-02",
+        "M-06",
+        "M-07"
+      ],
+      "pass_threshold": "logical equality and manifest validation",
+      "priority": "P0",
+      "problems": [
+        "P-02",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "LC-005",
+      "statement": "Upgrade from the immediately previous supported state/capsule schema without data loss.",
+      "tests": [
+        "T-LIFE-005"
+      ],
+      "verification": "migration E2E"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-10"
+      ],
+      "implementation": [
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-06"
+      ],
+      "pass_threshold": "old binary reads last-good; no partial new state",
+      "priority": "P0",
+      "problems": [
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "LC-006",
+      "statement": "Roll back a failed state-schema upgrade to last-good state.",
+      "tests": [
+        "T-LIFE-006"
+      ],
+      "verification": "fault/migration E2E"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-07"
+      ],
+      "implementation": [
+        "internal/redact",
+        "internal/store"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-06"
+      ],
+      "pass_threshold": "complete logical equality; corruption rejects",
+      "priority": "P0",
+      "problems": [
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "LC-007",
+      "statement": "Back up and restore mutable local metadata while verifying every content digest.",
+      "tests": [
+        "T-LIFE-007"
+      ],
+      "verification": "backup E2E"
+    },
+    {
+      "artifacts": [
+        "A-07",
+        "A-10"
+      ],
+      "implementation": [
+        "Makefile",
+        "cmd/assureweave",
+        "internal/cli",
+        "tools"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-01",
+        "M-11"
+      ],
+      "pass_threshold": "no outside byte changed; capsules retained",
+      "priority": "P0",
+      "problems": [
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "LC-008",
+      "statement": "Uninstall by deleting only documented binary/config/cache roots and leave user-exported capsules untouched.",
+      "tests": [
+        "T-LIFE-008"
+      ],
+      "verification": "uninstall E2E"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-07"
+      ],
+      "implementation": [
+        "Makefile",
+        "internal/capsule",
+        "internal/check",
+        "tools"
+      ],
+      "implementation_profile": "CP-C",
+      "modules": [
+        "M-07",
+        "M-11"
+      ],
+      "pass_threshold": "prior binary checks supported capsule or explicit migration",
+      "priority": "P1",
+      "problems": [
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "LC-009",
+      "statement": "Provide a documented rollback from current binary to prior release with schema compatibility check.",
+      "tests": [
+        "T-LIFE-009"
+      ],
+      "verification": "package rollback"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-10"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-J",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "binary/OCI/source installs each pass smoke",
+      "priority": "P0",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "LC-010",
+      "statement": "Verify release artifacts after installation/unpacking rather than using source-tree binaries.",
+      "tests": [
+        "T-LIFE-010"
+      ],
+      "verification": "artifact smoke"
+    },
+    {
+      "artifacts": [
+        "A-07"
+      ],
+      "implementation": [
+        "internal/ablate",
+        "internal/diff",
+        "internal/report"
+      ],
+      "implementation_profile": "CP-K",
+      "modules": [
+        "M-08"
+      ],
+      "pass_threshold": "every named topic present and link-valid",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "DOC-001",
+      "statement": "Document the promise, scope, eight evidence states, forbidden interpretations, and accurate completion label.",
+      "tests": [
+        "T-DOC-001"
+      ],
+      "verification": "content audit"
+    },
+    {
+      "artifacts": [
+        "A-07",
+        "A-08"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/cli",
+        "internal/fixture",
+        "testdata/corpus",
+        "tools/corpusgate",
+        "tools/gencorpus"
+      ],
+      "implementation_profile": "CP-K",
+      "modules": [
+        "M-01",
+        "M-10"
+      ],
+      "pass_threshold": "commands execute verbatim in clean environment",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02"
+      ],
+      "release_required": true,
+      "requirement": "DOC-002",
+      "statement": "Provide a copy-paste first-run tutorial completing pass and seeded-fail flows.",
+      "tests": [
+        "T-DOC-002"
+      ],
+      "verification": "doc test"
+    },
+    {
+      "artifacts": [
+        "A-07",
+        "A-09"
+      ],
+      "implementation": [
+        "cmd/assureweave",
+        "internal/canon",
+        "internal/ceir",
+        "internal/cli",
+        "internal/oci",
+        "internal/runner"
+      ],
+      "implementation_profile": "CP-K",
+      "modules": [
+        "M-01",
+        "M-02",
+        "M-05"
+      ],
+      "pass_threshold": "public surfaces have exactly one reference entry",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "DOC-003",
+      "statement": "Document every config field, environment variable, exit code, command, schema, and resource limit.",
+      "tests": [
+        "T-DOC-003"
+      ],
+      "verification": "generated reference diff"
+    },
+    {
+      "artifacts": [
+        "A-07"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-K",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "all documents present and cross-linked",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "DOC-004",
+      "statement": "Publish architecture, trust boundaries, threat model, incident/rollback, backup/restore, troubleshooting, and vulnerability-response guides.",
+      "tests": [
+        "T-DOC-004"
+      ],
+      "verification": "release content audit"
+    },
+    {
+      "artifacts": [
+        "A-06",
+        "A-07",
+        "A-12"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-K",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "100% dependency/tool entries covered",
+      "priority": "P0",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "DOC-005",
+      "statement": "Publish dependency/license provenance, SBOM instructions, third-party notices, and source offer obligations.",
+      "tests": [
+        "T-DOC-005"
+      ],
+      "verification": "license audit"
+    },
+    {
+      "artifacts": [
+        "A-07"
+      ],
+      "implementation": [
+        "Makefile",
+        "internal/adapter",
+        "tools"
+      ],
+      "implementation_profile": "CP-K",
+      "modules": [
+        "M-09",
+        "M-11"
+      ],
+      "pass_threshold": "exact agreement with 17-no-hidden-work-audit.md",
+      "priority": "P1",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "DOC-006",
+      "statement": "State optional integrations and owner-only commercialization actions separately from core setup.",
+      "tests": [
+        "T-DOC-006"
+      ],
+      "verification": "no-hidden-work audit"
+    },
+    {
+      "artifacts": [
+        "A-01",
+        "A-02",
+        "A-03"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-J",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "complete artifacts; 3-run byte identity where declared",
+      "priority": "P0",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "REL-001",
+      "statement": "Produce static Linux x86-64 binary, source tar, and OCI image-layout tar from a pinned clean environment.",
+      "tests": [
+        "T-RELEASE-001"
+      ],
+      "verification": "clean/reproducible build"
+    },
+    {
+      "artifacts": [
+        "A-11"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-J",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "100% artifacts covered and verified",
+      "priority": "P0",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "REL-002",
+      "statement": "Generate SHA-256 checksums for every distributed artifact and verify them in smoke tests.",
+      "tests": [
+        "T-RELEASE-002"
+      ],
+      "verification": "checksum test"
+    },
+    {
+      "artifacts": [
+        "A-07",
+        "A-12"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-K",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "all present, nonempty, accurate",
+      "priority": "P0",
+      "problems": [
+        "P-03"
+      ],
+      "release_required": true,
+      "requirement": "REL-003",
+      "statement": "Include LICENSE, third-party notices, changelog, release notes, limitations, support policy, and vulnerability disclosure instructions.",
+      "tests": [
+        "T-RELEASE-003"
+      ],
+      "verification": "package audit"
+    },
+    {
+      "artifacts": [
+        "A-10"
+      ],
+      "implementation": [
+        "Makefile",
+        "internal/ablate",
+        "internal/diff",
+        "internal/report",
+        "tools"
+      ],
+      "implementation_profile": "CP-J",
+      "modules": [
+        "M-08",
+        "M-11"
+      ],
+      "pass_threshold": "100% P0 and P1 rows mapped; all core pass",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "REL-004",
+      "statement": "Emit machine-readable traceability and validation results mapping every P0 requirement to passing evidence.",
+      "tests": [
+        "T-RELEASE-004"
+      ],
+      "verification": "trace audit"
+    },
+    {
+      "artifacts": [
+        "A-10"
+      ],
+      "implementation": [
+        "Makefile",
+        "internal/fixture",
+        "testdata/corpus",
+        "tools",
+        "tools/corpusgate",
+        "tools/gencorpus"
+      ],
+      "implementation_profile": "CP-J",
+      "modules": [
+        "M-10",
+        "M-11"
+      ],
+      "pass_threshold": "all gates rerun; no skipped tests/findings",
+      "priority": "P0",
+      "problems": [
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "REL-005",
+      "statement": "Freeze and validate the release from public behavior in a fresh pass after implementer completion.",
+      "tests": [
+        "T-RELEASE-005"
+      ],
+      "verification": "independent validation"
+    },
+    {
+      "artifacts": [
+        "A-07",
+        "A-10"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-J",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "label equals gate state",
+      "priority": "P0",
+      "problems": [
+        "P-01"
+      ],
+      "release_required": true,
+      "requirement": "REL-006",
+      "statement": "Label the product Market-release-ready only after packaged-artifact gates pass; otherwise use the most accurate allowed label.",
+      "tests": [
+        "T-RELEASE-006"
+      ],
+      "verification": "release audit"
+    },
+    {
+      "artifacts": [
+        "A-07"
+      ],
+      "implementation": [
+        "Makefile",
+        "tools"
+      ],
+      "implementation_profile": "CP-K",
+      "modules": [
+        "M-11"
+      ],
+      "pass_threshold": "all policies present with bounded dates/versions",
+      "priority": "P1",
+      "problems": [
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
+      "release_required": true,
+      "requirement": "REL-007",
+      "statement": "Define support window, schema deprecation process, security response targets, and deterministic end-of-life export path without requiring a service.",
+      "tests": [
+        "T-RELEASE-007"
+      ],
+      "verification": "policy audit"
+    }
+  ],
+  "schema_version": "1.0",
+  "source_manifest": "dossier/acceptance-manifest.yaml"
+}

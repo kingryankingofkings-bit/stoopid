@@ -1,0 +1,61 @@
+{
+  "$id": "https://assureweave.invalid/schemas/validation-1.0.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "artifacts": {
+      "type": "object"
+    },
+    "command": {
+      "type": "string"
+    },
+    "counts": {
+      "type": "object"
+    },
+    "detail": {
+      "type": "string"
+    },
+    "duration_seconds": {
+      "type": "number"
+    },
+    "ended_at": {
+      "type": "string"
+    },
+    "exit_status": {
+      "type": "integer"
+    },
+    "gate": {
+      "type": "string"
+    },
+    "pass": {
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "stderr_path": {
+      "type": "string"
+    },
+    "stdout_path": {
+      "type": "string"
+    },
+    "thresholds": {
+      "type": "object"
+    },
+    "working_directory": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "gate",
+    "command",
+    "exit_status",
+    "started_at",
+    "ended_at"
+  ],
+  "title": "AssureWeave validation/gate result 1.0",
+  "type": "object"
+}

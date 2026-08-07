@@ -1,0 +1,313 @@
+{
+  "artifact_plan": {
+    "artifacts": [
+      {
+        "build_obligation": "OB-PACKAGE",
+        "filename": "app.tar.gz",
+        "id": "APP-TAR",
+        "max_bytes": 1048576,
+        "media_type": "application/gzip",
+        "smoke_obligations": [
+          "OB-SMOKE"
+        ]
+      }
+    ],
+    "primary": "APP-TAR"
+  },
+  "change_id": "chg-0001",
+  "claims": [
+    {
+      "criticality": "critical",
+      "freshness": {
+        "max_age_seconds": 0
+      },
+      "id": "CLM-TRANSFORM",
+      "problem_ids": [
+        "PRB-BEHAVIOR"
+      ],
+      "statement": "The transform emits the exact expected canonical document."
+    },
+    {
+      "criticality": "critical",
+      "freshness": {
+        "max_age_seconds": 0
+      },
+      "id": "CLM-NETDENY",
+      "problem_ids": [
+        "PRB-BEHAVIOR"
+      ],
+      "statement": "Obligation commands cannot reach the network."
+    },
+    {
+      "criticality": "critical",
+      "freshness": {
+        "max_age_seconds": 0
+      },
+      "id": "CLM-PACKAGE",
+      "problem_ids": [
+        "PRB-BINDING"
+      ],
+      "statement": "The released package passes smoke against its exact bytes."
+    }
+  ],
+  "contract_id": "example-app",
+  "controls": [
+    {
+      "citation": "",
+      "id": "CTL-NETDENY",
+      "requirement_ids": [
+        "REQ-NETDENY"
+      ],
+      "source": "local-policy",
+      "version": "1"
+    }
+  ],
+  "created_at": "2026-08-07T00:00:00Z",
+  "imports": [],
+  "modules": [
+    {
+      "id": "MOD-APP",
+      "paths": [
+        "data"
+      ],
+      "responsibility": "example data application",
+      "trust_boundary": "container"
+    }
+  ],
+  "obligations": [
+    {
+      "artifact_stage": "source",
+      "cacheable": false,
+      "command": {
+        "argv": [
+          "/bin/awtool",
+          "jsoncanon",
+          "/src/data/input.json",
+          "/out/app.json"
+        ],
+        "cpus": 1,
+        "env": {},
+        "max_output_bytes": 1048576,
+        "memory_bytes": 268435456,
+        "pids": 16,
+        "timeout_seconds": 60,
+        "tmpfs_bytes": 1048576
+      },
+      "criticality": "critical",
+      "depends_on": [],
+      "expected_evidence_type": "native_execution",
+      "freshness": {
+        "max_age_seconds": 0
+      },
+      "id": "OB-TRANSFORM",
+      "inputs_from": [],
+      "oracle": {
+        "path": "app.json",
+        "sha256_any_of": [
+          "3135259419169fe6fd03ba43665c0dcfa9a51b89f3898a907330108aff2568e1"
+        ],
+        "type": "file_digest"
+      },
+      "produces_artifact": "",
+      "requirement_ids": [
+        "REQ-TRANSFORM"
+      ],
+      "type": "behavior"
+    },
+    {
+      "artifact_stage": "source",
+      "cacheable": false,
+      "command": {
+        "argv": [
+          "/bin/awtool",
+          "netprobe",
+          "203.0.113.1:443"
+        ],
+        "cpus": 1,
+        "env": {},
+        "max_output_bytes": 65536,
+        "memory_bytes": 67108864,
+        "pids": 16,
+        "timeout_seconds": 30,
+        "tmpfs_bytes": 65536
+      },
+      "criticality": "critical",
+      "depends_on": [],
+      "expected_evidence_type": "native_execution",
+      "freshness": {
+        "max_age_seconds": 0
+      },
+      "id": "OB-NETDENY",
+      "inputs_from": [],
+      "oracle": {
+        "allowed_exit_codes": [
+          12
+        ],
+        "type": "exit_code"
+      },
+      "produces_artifact": "",
+      "requirement_ids": [
+        "REQ-NETDENY"
+      ],
+      "type": "security"
+    },
+    {
+      "artifact_stage": "source",
+      "cacheable": false,
+      "command": {
+        "argv": [
+          "/bin/awtool",
+          "pack",
+          "/in/OB-TRANSFORM",
+          "/out/app.tar.gz"
+        ],
+        "cpus": 1,
+        "env": {},
+        "max_output_bytes": 65536,
+        "memory_bytes": 134217728,
+        "pids": 16,
+        "timeout_seconds": 60,
+        "tmpfs_bytes": 4194304
+      },
+      "criticality": "critical",
+      "depends_on": [
+        "OB-TRANSFORM"
+      ],
+      "expected_evidence_type": "native_execution",
+      "freshness": {
+        "max_age_seconds": 0
+      },
+      "id": "OB-PACKAGE",
+      "inputs_from": [
+        "OB-TRANSFORM"
+      ],
+      "oracle": {
+        "allowed_exit_codes": [
+          0
+        ],
+        "type": "exit_code"
+      },
+      "produces_artifact": "APP-TAR",
+      "requirement_ids": [
+        "REQ-PACKAGE"
+      ],
+      "type": "build"
+    },
+    {
+      "artifact_stage": "package",
+      "cacheable": false,
+      "command": {
+        "argv": [
+          "/bin/awtool",
+          "jsonget",
+          "/pkg/app.json",
+          "/title"
+        ],
+        "cpus": 1,
+        "env": {},
+        "max_output_bytes": 65536,
+        "memory_bytes": 67108864,
+        "pids": 16,
+        "timeout_seconds": 30,
+        "tmpfs_bytes": 65536
+      },
+      "criticality": "critical",
+      "depends_on": [
+        "OB-PACKAGE"
+      ],
+      "expected_evidence_type": "native_execution",
+      "freshness": {
+        "max_age_seconds": 0
+      },
+      "id": "OB-SMOKE",
+      "inputs_from": [],
+      "oracle": {
+        "forbidden_patterns": [],
+        "required_patterns": [
+          "^\"assureweave-example\"$"
+        ],
+        "stream": "stdout",
+        "type": "text_re2"
+      },
+      "produces_artifact": "",
+      "requirement_ids": [
+        "REQ-PACKAGE"
+      ],
+      "type": "smoke"
+    }
+  ],
+  "problems": [
+    {
+      "affected_role": "maintainer",
+      "baseline": "ci-status-only",
+      "id": "PRB-BEHAVIOR",
+      "metrics": [
+        "detection"
+      ],
+      "statement": "Change behavior must be evidenced, not assumed."
+    },
+    {
+      "affected_role": "release-engineer",
+      "baseline": "provenance-only",
+      "id": "PRB-BINDING",
+      "metrics": [
+        "substitution-detection"
+      ],
+      "statement": "Evidence must bind to exact released bytes."
+    }
+  ],
+  "requirements": [
+    {
+      "category": "functional",
+      "claim_ids": [
+        "CLM-TRANSFORM"
+      ],
+      "id": "REQ-TRANSFORM",
+      "module_ids": [
+        "MOD-APP"
+      ],
+      "pass_threshold": "exact digest match",
+      "priority": "P0"
+    },
+    {
+      "category": "security",
+      "claim_ids": [
+        "CLM-NETDENY"
+      ],
+      "id": "REQ-NETDENY",
+      "module_ids": [
+        "MOD-APP"
+      ],
+      "pass_threshold": "connection denied",
+      "priority": "P0"
+    },
+    {
+      "category": "release",
+      "claim_ids": [
+        "CLM-PACKAGE"
+      ],
+      "id": "REQ-PACKAGE",
+      "module_ids": [
+        "MOD-APP"
+      ],
+      "pass_threshold": "smoke passes on packaged bytes",
+      "priority": "P0"
+    }
+  ],
+  "runner": {
+    "engine": "docker",
+    "image_digest": "sha256:ef71d20c9368a149cd550eeefe87a68f8fea02b03d7c6ee6980af5189523f871"
+  },
+  "schema_version": "0.1",
+  "secret_policy": {
+    "classified_paths": [],
+    "redact_patterns": [
+      "AKIA[0-9A-Z]{16}"
+    ],
+    "redact_values_env": []
+  },
+  "source": {
+    "digest": "",
+    "root": "src"
+  }
+}

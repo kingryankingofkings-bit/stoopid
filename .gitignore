@@ -1,0 +1,16 @@
+# Build outputs and local run state (never committed)
+assureweave/dist/
+assureweave/.assureweave/
+
+# Test-only browser tooling, installed by CI into the product tree so that
+# Node resolves it normally. It is not a product dependency and is never
+# linked or redistributed (dossier 12, ADR-004). Ignored so an installed
+# harness does not make the tree dirty and fail G-12's committed-source check.
+assureweave/node_modules/
+assureweave/package.json
+assureweave/package-lock.json
+
+# Python bytecode caches (regenerated on any python run; one was accidentally
+# tracked and showed as perpetually modified)
+__pycache__/
+*.pyc
