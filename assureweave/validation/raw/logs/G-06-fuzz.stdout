@@ -1,56 +1,56 @@
 == fuzz FuzzDecodeStrict (30s) ==
-fuzz: elapsed: 0s, gathering baseline coverage: 0/280 completed
-fuzz: elapsed: 0s, gathering baseline coverage: 280/280 completed, now fuzzing with 4 workers
-fuzz: elapsed: 3s, execs: 152584 (50848/sec), new interesting: 2 (total: 282)
-fuzz: elapsed: 6s, execs: 302936 (50112/sec), new interesting: 5 (total: 285)
-fuzz: elapsed: 9s, execs: 366273 (21115/sec), new interesting: 5 (total: 285)
-fuzz: elapsed: 12s, execs: 366273 (0/sec), new interesting: 5 (total: 285)
-fuzz: elapsed: 15s, execs: 366273 (0/sec), new interesting: 5 (total: 285)
-fuzz: elapsed: 18s, execs: 366273 (0/sec), new interesting: 5 (total: 285)
-fuzz: elapsed: 21s, execs: 366273 (0/sec), new interesting: 5 (total: 285)
-fuzz: elapsed: 24s, execs: 366273 (0/sec), new interesting: 5 (total: 285)
-fuzz: elapsed: 27s, execs: 366273 (0/sec), new interesting: 5 (total: 285)
-fuzz: elapsed: 30s, execs: 366273 (0/sec), new interesting: 5 (total: 285)
-fuzz: elapsed: 31s, execs: 366273 (0/sec), new interesting: 5 (total: 285)
+fuzz: elapsed: 0s, gathering baseline coverage: 0/285 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 285/285 completed, now fuzzing with 4 workers
+fuzz: elapsed: 3s, execs: 96149 (32040/sec), new interesting: 0 (total: 285)
+fuzz: elapsed: 6s, execs: 185555 (29802/sec), new interesting: 0 (total: 285)
+fuzz: elapsed: 9s, execs: 231011 (15153/sec), new interesting: 0 (total: 285)
+fuzz: elapsed: 12s, execs: 231011 (0/sec), new interesting: 0 (total: 285)
+fuzz: elapsed: 15s, execs: 231011 (0/sec), new interesting: 0 (total: 285)
+fuzz: elapsed: 18s, execs: 231011 (0/sec), new interesting: 0 (total: 285)
+fuzz: elapsed: 21s, execs: 231011 (0/sec), new interesting: 0 (total: 285)
+fuzz: elapsed: 24s, execs: 231011 (0/sec), new interesting: 0 (total: 285)
+fuzz: elapsed: 27s, execs: 231011 (0/sec), new interesting: 0 (total: 285)
+fuzz: elapsed: 30s, execs: 231011 (0/sec), new interesting: 0 (total: 285)
+fuzz: elapsed: 31s, execs: 231011 (0/sec), new interesting: 0 (total: 285)
 PASS
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/canon	31.039s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/canon	31.051s
 == fuzz FuzzParseContract (30s) ==
-fuzz: elapsed: 0s, gathering baseline coverage: 0/152 completed
-fuzz: elapsed: 0s, gathering baseline coverage: 152/152 completed, now fuzzing with 4 workers
-fuzz: elapsed: 3s, execs: 19949 (6643/sec), new interesting: 2 (total: 154)
-fuzz: elapsed: 6s, execs: 19949 (0/sec), new interesting: 2 (total: 154)
-fuzz: elapsed: 9s, execs: 19949 (0/sec), new interesting: 2 (total: 154)
-fuzz: elapsed: 12s, execs: 19949 (0/sec), new interesting: 2 (total: 154)
-fuzz: elapsed: 15s, execs: 203205 (61112/sec), new interesting: 3 (total: 155)
-fuzz: elapsed: 18s, execs: 208672 (1822/sec), new interesting: 4 (total: 156)
-fuzz: elapsed: 21s, execs: 208672 (0/sec), new interesting: 4 (total: 156)
-fuzz: elapsed: 24s, execs: 208672 (0/sec), new interesting: 4 (total: 156)
-fuzz: elapsed: 27s, execs: 425700 (72385/sec), new interesting: 5 (total: 157)
-fuzz: elapsed: 30s, execs: 425700 (0/sec), new interesting: 5 (total: 157)
-fuzz: elapsed: 31s, execs: 425700 (0/sec), new interesting: 5 (total: 157)
+fuzz: elapsed: 0s, gathering baseline coverage: 0/157 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 157/157 completed, now fuzzing with 4 workers
+fuzz: elapsed: 3s, execs: 27091 (9016/sec), new interesting: 3 (total: 160)
+fuzz: elapsed: 6s, execs: 27091 (0/sec), new interesting: 3 (total: 160)
+fuzz: elapsed: 9s, execs: 27091 (0/sec), new interesting: 3 (total: 160)
+fuzz: elapsed: 12s, execs: 27091 (0/sec), new interesting: 3 (total: 160)
+fuzz: elapsed: 15s, execs: 27091 (0/sec), new interesting: 3 (total: 160)
+fuzz: elapsed: 18s, execs: 27091 (0/sec), new interesting: 3 (total: 160)
+fuzz: elapsed: 21s, execs: 27091 (0/sec), new interesting: 3 (total: 160)
+fuzz: elapsed: 24s, execs: 27091 (0/sec), new interesting: 3 (total: 160)
+fuzz: elapsed: 27s, execs: 27091 (0/sec), new interesting: 3 (total: 160)
+fuzz: elapsed: 30s, execs: 27091 (0/sec), new interesting: 3 (total: 160)
+fuzz: elapsed: 31s, execs: 27091 (0/sec), new interesting: 3 (total: 160)
 PASS
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/ceir	31.032s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/ceir	31.040s
 == fuzz FuzzCapsuleRead (30s) ==
-fuzz: elapsed: 0s, gathering baseline coverage: 0/147 completed
-fuzz: elapsed: 0s, gathering baseline coverage: 147/147 completed, now fuzzing with 4 workers
-fuzz: elapsed: 3s, execs: 17056 (5685/sec), new interesting: 0 (total: 147)
-fuzz: elapsed: 6s, execs: 24848 (2597/sec), new interesting: 0 (total: 147)
-fuzz: elapsed: 9s, execs: 31954 (2368/sec), new interesting: 1 (total: 148)
-fuzz: elapsed: 12s, execs: 31954 (0/sec), new interesting: 1 (total: 148)
-fuzz: elapsed: 15s, execs: 31954 (0/sec), new interesting: 1 (total: 148)
-fuzz: elapsed: 18s, execs: 31954 (0/sec), new interesting: 1 (total: 148)
-fuzz: elapsed: 21s, execs: 31954 (0/sec), new interesting: 1 (total: 148)
-fuzz: elapsed: 24s, execs: 31954 (0/sec), new interesting: 1 (total: 148)
-fuzz: elapsed: 27s, execs: 31954 (0/sec), new interesting: 1 (total: 148)
-fuzz: elapsed: 30s, execs: 31954 (0/sec), new interesting: 1 (total: 148)
-fuzz: elapsed: 31s, execs: 31954 (0/sec), new interesting: 1 (total: 148)
+fuzz: elapsed: 0s, gathering baseline coverage: 0/148 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 148/148 completed, now fuzzing with 4 workers
+fuzz: elapsed: 3s, execs: 10744 (3580/sec), new interesting: 0 (total: 148)
+fuzz: elapsed: 6s, execs: 17816 (2358/sec), new interesting: 0 (total: 148)
+fuzz: elapsed: 9s, execs: 25088 (2424/sec), new interesting: 1 (total: 149)
+fuzz: elapsed: 12s, execs: 28324 (1079/sec), new interesting: 1 (total: 149)
+fuzz: elapsed: 15s, execs: 46690 (6123/sec), new interesting: 1 (total: 149)
+fuzz: elapsed: 18s, execs: 49893 (1068/sec), new interesting: 1 (total: 149)
+fuzz: elapsed: 21s, execs: 52985 (1029/sec), new interesting: 1 (total: 149)
+fuzz: elapsed: 24s, execs: 55706 (908/sec), new interesting: 1 (total: 149)
+fuzz: elapsed: 27s, execs: 55706 (0/sec), new interesting: 1 (total: 149)
+fuzz: elapsed: 30s, execs: 55706 (0/sec), new interesting: 1 (total: 149)
+fuzz: elapsed: 31s, execs: 55706 (0/sec), new interesting: 1 (total: 149)
 PASS
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/capsule	31.052s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/capsule	31.047s
 == fuzz FuzzImportAdapters (30s) ==
 PASS
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter	0.008s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter	0.003s
 == fuzz FuzzRelPath (30s) ==
 testing: warning: no fuzz tests to fuzz
 PASS
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/ceir	0.005s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/ceir	0.003s
 all fuzz targets completed with no crash, hang, or unexpected acceptance

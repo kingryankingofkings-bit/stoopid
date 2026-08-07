@@ -6,7 +6,7 @@ EP-02 overall:    160/160 (100.0%) PASS
       P-04       40/40 (100.0%)
 EP-03 false rej:  0/81  PASS
 EP-04 ablation:   4 families >=25pt  PASS
-EP-05 baseline:   2 families >=20pt lift, 0 regressions  PASS
+EP-05 baseline:   3 families >=20pt lift, 0 regressions  PASS
 
 per-mode detection by family (percent):
 mode                  P-01    P-02    P-03    P-04
@@ -14,4 +14,4 @@ full                   100     100     100     100
 ci_only                 50      12      12      65
 link_only               25     100      25      52
 provenance_only          0       0      38      25
-unbound_evidence        88     100      38      78
+unbound_evidence        78     100      38      78
