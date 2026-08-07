@@ -17,11 +17,15 @@ declare -a BIN_DIGESTS TOOL_DIGESTS IMG_DIGESTS SRC_DIGESTS
 # only meaningful when the two are the same thing. Decide explicitly and say
 # so, rather than reporting "unexplained byte difference" for a tree that
 # simply has uncommitted edits.
+# Scoped to source that affects the build. The verification program writes
+# its own raw evidence under validation/ while it runs, so an unscoped check
+# would call every candidate dirty, including one whose source is fully
+# committed.
+DIRTY_FILES=$(git -C "$SRC" status --porcelain -- . 2>/dev/null \
+  | cut -c4- \
+  | grep -vE '(^|/)(dist|validation|\.assureweave)/' || true)
 DIRTY=0
-if ! git -C "$SRC" diff --quiet HEAD -- . 2>/dev/null \
-   || [ -n "$(git -C "$SRC" ls-files --others --exclude-standard -- . 2>/dev/null)" ]; then
-  DIRTY=1
-fi
+[ -n "$DIRTY_FILES" ] && DIRTY=1
 
 for i in 1 2 3; do
   ROOT="$WORK/root$i"
