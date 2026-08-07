@@ -1,0 +1,23 @@
+== checksum verification ==
+assureweave: OK
+awtool: OK
+example.awc: OK
+runner-image.oci.tar: OK
+sbom.spdx.json: OK
+all distributed artifacts match SHA256SUMS
+== static binary ==
+assureweave: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, stripped
+assureweave 1.0.0 (contract schema 1.0, capsule schema 1.0, go1.24.7)
+version json ok: 1.0.0
+== OCI image layout ==
+blobs/
+blobs/sha256/
+blobs/sha256/0e8bfa786bd7458c099e39cb75431cb0dfdf6db482ae7548f5f315859b023c33
+blobs/sha256/4eb23a0dca49efabb875cfdb35e849ff962f9642e50d4cf16a441e3caf2032cc
+blobs/sha256/7e949371efef82fac077a9e197f559efeb609f38437b6b9770d49b48b2c09fbd
+oci index valid; manifest digest sha256:7e949371efef8
+== SBOM ==
+SPDX 3.0.1 valid; 5 file entries
+== example capsule (offline, from packaged bytes) ==
+check: RELEASE PASS (artifact 7a5b2a94c3223b2e)
+packaged capsule verified offline from distributed bytes

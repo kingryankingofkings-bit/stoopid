@@ -85,7 +85,7 @@ func run(args []string) int {
 			fmt.Fprintln(os.Stderr, err)
 			return 3
 		}
-		os.Stdout.Write(data)
+		_, _ = os.Stdout.Write(data)
 		return 0
 	case "sha256":
 		if len(rest) != 1 {
@@ -137,7 +137,7 @@ func run(args []string) int {
 		if len(rest) != 1 {
 			return 2
 		}
-		os.RemoveAll(filepath.Join(filepath.Dir(rest[0]), ".restore-tmp"))
+		_ = os.RemoveAll(filepath.Join(filepath.Dir(rest[0]), ".restore-tmp"))
 		return 0
 	case "corrupt":
 		if len(rest) != 1 {
@@ -162,7 +162,7 @@ func run(args []string) int {
 			fmt.Fprintf(os.Stderr, "unreachable: %v\n", err)
 			return 12
 		}
-		conn.Close()
+		_ = conn.Close()
 		fmt.Println("connected")
 		return 0
 	case "alloc":
@@ -202,7 +202,7 @@ func run(args []string) int {
 		}
 		fmt.Printf("spawned %d\n", len(procs))
 		for _, c := range procs {
-			c.Wait()
+			_ = c.Wait()
 		}
 		return 0
 	case "flood":
@@ -327,7 +327,7 @@ func packDir(dir, out string) error {
 	if err != nil {
 		return err
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	gz, err := gzip.NewWriterLevel(f, gzip.BestCompression)
 	if err != nil {
 		return err
@@ -376,7 +376,7 @@ func unpackTo(archive, dir string) error {
 	if err != nil {
 		return err
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	gz, err := gzip.NewReader(f)
 	if err != nil {
 		return err
@@ -414,10 +414,10 @@ func unpackTo(archive, dir string) error {
 				return err
 			}
 			if _, err := io.Copy(out, io.LimitReader(tr, hdr.Size)); err != nil {
-				out.Close()
+				_ = out.Close()
 				return err
 			}
-			out.Close()
+			_ = out.Close()
 		default:
 			return fmt.Errorf("unsupported entry type in %q", hdr.Name)
 		}
@@ -444,28 +444,28 @@ func restore(rest []string) int {
 	}
 	backup, target := args[0], args[1]
 	staging := filepath.Join(filepath.Dir(target), ".restore-tmp")
-	os.RemoveAll(staging)
+	_ = os.RemoveAll(staging)
 	if err := unpackTo(backup, staging); err != nil {
 		fmt.Fprintf(os.Stderr, "restore aborted, target untouched: %v\n", err)
-		os.RemoveAll(staging)
+		_ = os.RemoveAll(staging)
 		return 3
 	}
 	if slowMS > 0 {
 		time.Sleep(time.Duration(slowMS) * time.Millisecond)
 	}
 	prev := target + ".prev"
-	os.RemoveAll(prev)
+	_ = os.RemoveAll(prev)
 	if err := os.Rename(target, prev); err != nil {
 		fmt.Fprintln(os.Stderr, err)
-		os.RemoveAll(staging)
+		_ = os.RemoveAll(staging)
 		return 3
 	}
 	if err := os.Rename(staging, target); err != nil {
 		// Roll the previous state back into place.
-		os.Rename(prev, target)
+		_ = os.Rename(prev, target)
 		fmt.Fprintln(os.Stderr, err)
 		return 3
 	}
-	os.RemoveAll(prev)
+	_ = os.RemoveAll(prev)
 	return 0
 }

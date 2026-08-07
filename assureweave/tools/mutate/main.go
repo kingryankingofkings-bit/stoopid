@@ -108,8 +108,8 @@ func main() {
 		"note": "Every mutant is listed. No mutant is excluded as equivalent without a stored AST diff.",
 	}
 	enc, _ := json.MarshalIndent(doc, "", "  ")
-	os.MkdirAll(filepath.Dir(*out), 0o755)
-	os.WriteFile(*out, append(enc, '\n'), 0o644)
+	_ = os.MkdirAll(filepath.Dir(*out), 0o755)
+	_ = os.WriteFile(*out, append(enc, '\n'), 0o644)
 
 	fmt.Printf("mutation: %d/%d killed (%.1f%%), critical %d/%d (%.1f%%)\n",
 		killed, len(all), 100*score, criticalKilled, critical, 100*criticalScore)
@@ -160,7 +160,7 @@ func mutatePackage(pkg string, limit int) ([]mutant, error) {
 
 	defer func() {
 		for f, src := range originals {
-			os.WriteFile(f, src, 0o644)
+			_ = os.WriteFile(f, src, 0o644)
 		}
 	}()
 
@@ -178,7 +178,7 @@ func mutatePackage(pkg string, limit int) ([]mutant, error) {
 		killed, detail := runTests(pkg)
 		m.Killed = killed
 		m.Detail = detail
-		os.WriteFile(m.File, originals[m.File], 0o644)
+		_ = os.WriteFile(m.File, originals[m.File], 0o644)
 	}
 	return candidates, nil
 }

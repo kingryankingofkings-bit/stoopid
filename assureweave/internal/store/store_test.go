@@ -31,10 +31,10 @@ func TestBlobRoundTripAndCorruptionDetection(t *testing.T) {
 	}
 	// Flip one byte: read must fail, never silently repair (FR-015).
 	p := s.BlobPath(digest)
-	os.Chmod(p, 0o600)
+	_ = os.Chmod(p, 0o600)
 	raw, _ := os.ReadFile(p)
 	raw[0] ^= 0xff
-	os.WriteFile(p, raw, 0o600)
+	_ = os.WriteFile(p, raw, 0o600)
 	if _, err := s.ReadBlob(digest); err == nil {
 		t.Fatal("corrupt blob must be detected on read")
 	}
@@ -118,8 +118,8 @@ func TestTornJournalLineIgnored(t *testing.T) {
 	}
 	// Simulate crash mid-append: torn garbage line.
 	f, _ := os.OpenFile(filepath.Join(r.Dir, "journal.ndjson"), os.O_APPEND|os.O_WRONLY, 0o600)
-	f.WriteString(`{"seq":99,"phase":"comm`)
-	f.Close()
+	_, _ = f.WriteString(`{"seq":99,"phase":"comm`)
+	_ = f.Close()
 	entries, err := r.Journal()
 	if err != nil {
 		t.Fatal(err)
@@ -138,8 +138,8 @@ func TestTornJournalLineIgnored(t *testing.T) {
 func TestQuarantineNeverOverwrites(t *testing.T) {
 	s := open(t)
 	victim := filepath.Join(s.Root, "runs", "bad.json")
-	os.MkdirAll(filepath.Dir(victim), 0o700)
-	os.WriteFile(victim, []byte("corrupt"), 0o600)
+	_ = os.MkdirAll(filepath.Dir(victim), 0o700)
+	_ = os.WriteFile(victim, []byte("corrupt"), 0o600)
 	dest, err := s.Quarantine(victim, "test corruption")
 	if err != nil {
 		t.Fatal(err)
@@ -155,8 +155,8 @@ func TestQuarantineNeverOverwrites(t *testing.T) {
 func TestBackupRestoreRoundTrip(t *testing.T) {
 	s := open(t)
 	r, _ := s.CreateRun("runX")
-	r.WriteEvidence("OB-A", []byte(`{"x":1}`))
-	s.PutBlob(bytes.NewReader([]byte("blobdata")), 1<<20)
+	_, _ = r.WriteEvidence("OB-A", []byte(`{"x":1}`))
+	_, _, _ = s.PutBlob(bytes.NewReader([]byte("blobdata")), 1<<20)
 
 	backupDir := filepath.Join(t.TempDir(), "backup")
 	m, err := s.Backup(backupDir)
@@ -187,14 +187,14 @@ func TestBackupRestoreRoundTrip(t *testing.T) {
 
 func TestRestoreRejectsCorruptBackup(t *testing.T) {
 	s := open(t)
-	s.CreateRun("runY")
+	_, _ = s.CreateRun("runY")
 	backupDir := filepath.Join(t.TempDir(), "backup")
 	if _, err := s.Backup(backupDir); err != nil {
 		t.Fatal(err)
 	}
 	// Corrupt one backed-up byte.
 	var victim string
-	filepath.Walk(filepath.Join(backupDir, "state"), func(p string, info os.FileInfo, err error) error {
+	_ = filepath.Walk(filepath.Join(backupDir, "state"), func(p string, info os.FileInfo, err error) error {
 		if err == nil && info != nil && info.Mode().IsRegular() && victim == "" {
 			victim = p
 		}
@@ -202,11 +202,11 @@ func TestRestoreRejectsCorruptBackup(t *testing.T) {
 	})
 	if victim == "" {
 		// No regular file in state (only dirs): inject one then corrupt manifest instead.
-		os.WriteFile(filepath.Join(backupDir, "state", "x"), []byte("z"), 0o600)
+		_ = os.WriteFile(filepath.Join(backupDir, "state", "x"), []byte("z"), 0o600)
 	} else {
 		data, _ := os.ReadFile(victim)
 		data = append(data, 'X')
-		os.WriteFile(victim, data, 0o600)
+		_ = os.WriteFile(victim, data, 0o600)
 	}
 	if err := Restore(backupDir, filepath.Join(t.TempDir(), "t")); err == nil {
 		t.Fatal("corrupt backup must be rejected")
@@ -216,11 +216,11 @@ func TestRestoreRejectsCorruptBackup(t *testing.T) {
 func TestRetentionPlan(t *testing.T) {
 	s := open(t)
 	for _, id := range []string{"r1", "r2", "r3"} {
-		s.CreateRun(id)
+		_, _ = s.CreateRun(id)
 	}
 	// Make r1 old.
 	old := time.Now().Add(-40 * 24 * time.Hour)
-	os.Chtimes(filepath.Join(s.Root, "runs", "r1"), old, old)
+	_ = os.Chtimes(filepath.Join(s.Root, "runs", "r1"), old, old)
 	plan, err := s.RetentionPlan(2, 30*24*time.Hour, time.Now())
 	if err != nil {
 		t.Fatal(err)

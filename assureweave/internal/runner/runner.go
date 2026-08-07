@@ -66,12 +66,12 @@ func (b *boundedFile) Write(p []byte) (int, error) {
 	}
 	n := int64(len(p))
 	if n > b.remaining {
-		b.f.Write(p[:b.remaining])
+		_, _ = b.f.Write(p[:b.remaining])
 		b.remaining = 0
 		b.Truncated = true
 		return len(p), nil
 	}
-	b.f.Write(p)
+	_, _ = b.f.Write(p)
 	b.remaining -= n
 	return len(p), nil
 }
@@ -127,7 +127,7 @@ func Execute(ctx context.Context, eng oci.Engine, spec Spec) (*oracle.Observatio
 		}
 		stderr, err := newBoundedFile(stderrPath, ob.Command.MaxOutputBytes)
 		if err != nil {
-			stdout.Close()
+			_ = stdout.Close()
 			return nil, err
 		}
 		outcome, runErr = eng.Run(runCtx, oci.RunArgs{
@@ -145,8 +145,8 @@ func Execute(ctx context.Context, eng oci.Engine, spec Spec) (*oracle.Observatio
 		})
 		obs.StdoutTruncated = stdout.Truncated
 		obs.StderrTruncated = stderr.Truncated
-		stdout.Close()
-		stderr.Close()
+		_ = stdout.Close()
+		_ = stderr.Close()
 
 		var se *oci.StartError
 		if errors.As(runErr, &se) && attempt < len(startRetryDelays) {

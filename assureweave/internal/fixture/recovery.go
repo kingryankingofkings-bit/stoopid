@@ -118,7 +118,7 @@ func digestOfTree(files map[string][]byte, prefix string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	defer os.RemoveAll(dir)
+	defer func() { _ = os.RemoveAll(dir) }()
 	for p, d := range files {
 		if prefix != "" && !hasPathPrefix(p, prefix) {
 			continue

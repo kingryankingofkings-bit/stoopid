@@ -73,7 +73,7 @@ func Digest(root string, exclude []string) (string, []Entry, error) {
 	sort.Slice(entries, func(i, j int) bool { return entries[i].Path < entries[j].Path })
 	h := sha256.New()
 	for _, e := range entries {
-		fmt.Fprintf(h, "%s %s %s\n", e.Type, e.Path, e.SHA256)
+		_, _ = fmt.Fprintf(h, "%s %s %s\n", e.Type, e.Path, e.SHA256)
 	}
 	return hex.EncodeToString(h.Sum(nil)), entries, nil
 }
@@ -83,7 +83,7 @@ func hashFile(p string) (string, int64, error) {
 	if err != nil {
 		return "", 0, err
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	h := sha256.New()
 	n, err := io.Copy(h, f)
 	if err != nil {

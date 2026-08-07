@@ -85,7 +85,7 @@ func main() {
 	}
 	enc, _ := json.MarshalIndent(doc, "", "  ")
 	if *out != "" {
-		os.WriteFile(*out, append(enc, '\n'), 0o644)
+		_ = os.WriteFile(*out, append(enc, '\n'), 0o644)
 	}
 	fmt.Printf("\ngates: %d run, %d passed, %d failed\n", total, passed, failed)
 	for _, g := range results {

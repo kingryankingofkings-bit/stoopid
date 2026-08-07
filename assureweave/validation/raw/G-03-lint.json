@@ -1,0 +1,15 @@
+{
+  "command": "tools/lint.sh",
+  "duration_seconds": 1,
+  "ended_at": "2026-08-07T14:05:29Z",
+  "exit_status": 0,
+  "gate": "G-03-lint",
+  "pass": true,
+  "schema_version": "1.0",
+  "started_at": "2026-08-07T14:05:28Z",
+  "stderr_path": "validation/raw/logs/G-03-lint.stderr",
+  "stderr_tail": "",
+  "stdout_path": "validation/raw/logs/G-03-lint.stdout",
+  "stdout_tail": "golangci-lint golangci-lint has version 2.5.0 built with go1.25.1 from ff63786c on 2025-09-21T19:04:05Z\n0 issues.\n",
+  "working_directory": "/home/user/stoopid/assureweave"
+}

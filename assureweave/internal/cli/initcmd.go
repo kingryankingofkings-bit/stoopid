@@ -75,7 +75,7 @@ func (g *Global) cmdInit(ctx context.Context, args []string) error {
 	if g.JSON {
 		return g.emitJSON(map[string]any{"schema_version": "1.0", "ok": true, "dir": dir, "files": int64(len(files)), "next": "assureweave lint --contract " + filepath.Join(dir, "assureweave.json")})
 	}
-	fmt.Fprintf(g.Stdout, "example created in %s (%d files)\nnext: assureweave lint --contract %s\n", dir, len(files), filepath.Join(dir, "assureweave.json"))
+	_, _ = fmt.Fprintf(g.Stdout, "example created in %s (%d files)\nnext: assureweave lint --contract %s\n", dir, len(files), filepath.Join(dir, "assureweave.json"))
 	return nil
 }
 

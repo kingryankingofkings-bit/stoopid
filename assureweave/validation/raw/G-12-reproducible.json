@@ -1,0 +1,15 @@
+{
+  "command": "tools/reproducible.sh 1.0.0",
+  "duration_seconds": 5,
+  "ended_at": "2026-08-07T14:09:02Z",
+  "exit_status": 0,
+  "gate": "G-12-reproducible",
+  "pass": true,
+  "schema_version": "1.0",
+  "started_at": "2026-08-07T14:08:57Z",
+  "stderr_path": "validation/raw/logs/G-12-reproducible.stderr",
+  "stderr_tail": "",
+  "stdout_path": "validation/raw/logs/G-12-reproducible.stdout",
+  "stdout_tail": "== three-root reproducible build ==\n  binary      : identical across 3 clean roots (610093fe5f1c38d524fe93cbbac905651d529f0382fdbce46f116188437c1ff1)\n  awtool      : identical across 3 clean roots (13101345a628cb5dd5a06859da1fd02ff84843b10bcee87237ca5410b2767eb1)\n  oci layout  : identical across 3 clean roots (9d7156bd4acb82973e5de9f190924c75b599000735964bcef14d8b7def634cd8)\n  source tar  : identical across 3 clean roots (22d8ed9b6e72d7f60f01a4da756decffa926023f4a88d057a9433b9ea950ce8a)\nEP-06: byte-identical across three clean roots\n",
+  "working_directory": "/home/user/stoopid/assureweave"
+}

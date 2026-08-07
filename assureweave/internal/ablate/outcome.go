@@ -153,15 +153,3 @@ func (o *Outcome) hasExecutionFailure() bool {
 	}
 	return false
 }
-
-// hasNonPositiveState reports whether any obligation is in a non-pass state
-// other than a plain fail/error — the states a status check collapses.
-func (o *Outcome) hasNonPositiveState() bool {
-	for _, s := range o.States {
-		switch s {
-		case ceir.StateMissing, ceir.StateSkipped, ceir.StateStale, ceir.StateInvalid, ceir.StateContradictory:
-			return true
-		}
-	}
-	return false
-}

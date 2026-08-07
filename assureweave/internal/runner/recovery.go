@@ -86,7 +86,7 @@ func runSchedule(ctx context.Context, eng oci.Engine, spec Spec, rt *ceir.Recove
 	}
 
 	start := time.Now()
-	actionCtx := ctx
+	var actionCtx context.Context
 	var cancel context.CancelFunc
 	if fp.Kind == "interrupt_action" {
 		actionCtx, cancel = context.WithTimeout(ctx, interruptDelay)
@@ -152,7 +152,8 @@ func executeArgv(ctx context.Context, eng oci.Engine, spec Spec, argv []string) 
 	return Execute(ctx, eng, specCopy)
 }
 
-// copyDir copies a fixture tree (regular files and dirs only).
+// copyDir copies a tree with sandbox-writable permissions, for material
+// the container must be able to modify (recovery fixtures, mounted inputs).
 func copyDir(src, dst string) error {
 	_, entries, err := fstree.Digest(src, nil)
 	if err != nil {
@@ -193,4 +194,34 @@ func openTreeToSandbox(root string) error {
 		}
 		return os.Chmod(p, 0o666)
 	})
+}
+
+// copyDirPrivate copies a tree with user-private permissions, for material
+// retained in the state root (collected outputs, evidence). The state root
+// is 0700, and retained files stay 0600 (TB-05).
+func copyDirPrivate(src, dst string) error {
+	_, entries, err := fstree.Digest(src, nil)
+	if err != nil {
+		return err
+	}
+	for _, e := range entries {
+		to := filepath.Join(dst, filepath.FromSlash(e.Path))
+		if e.Type == "d" {
+			if err := os.MkdirAll(to, 0o700); err != nil {
+				return err
+			}
+			continue
+		}
+		data, err := os.ReadFile(filepath.Join(src, filepath.FromSlash(e.Path)))
+		if err != nil {
+			return err
+		}
+		if err := os.MkdirAll(filepath.Dir(to), 0o700); err != nil {
+			return err
+		}
+		if err := os.WriteFile(to, data, 0o600); err != nil {
+			return err
+		}
+	}
+	return nil
 }

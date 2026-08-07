@@ -83,8 +83,14 @@ dev: build runner-image
 	@echo "development ready: $(AW) built, runner image loaded"
 	@$(AW) version
 
+# The shipped example capsule is a release artifact: it is what a recipient
+# verifies offline without building anything.
+.PHONY: example-capsule
+example-capsule: build runner-image
+	@tools/build-example-capsule.sh $(RUNNER_IMAGE_ID) $(DIST)/example.awc
+
 .PHONY: release
-release: build runner-image sbom checksums
+release: build runner-image example-capsule sbom checksums
 	@echo "release artifacts in $(DIST)"
 
 # ------------------------------------------------------------------- gates
@@ -133,9 +139,11 @@ test-metamorphic:
 fuzz:
 	$(call gate,G-06-fuzz,tools/fuzz.sh)
 
+# The race detector requires cgo, which the static release build disables.
+# It is a test-time analysis only and never affects the distributed binary.
 .PHONY: race
 race:
-	$(call gate,G-06-race,$(GO) test -count=1 -race ./internal/store/... ./internal/runner/... ./internal/canon/...)
+	$(call gate,G-06-race,env CGO_ENABLED=1 $(GO) test -count=1 -race ./internal/store/... ./internal/runner/... ./internal/canon/...)
 
 .PHONY: mutation
 mutation: build

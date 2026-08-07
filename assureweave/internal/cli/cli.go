@@ -194,7 +194,7 @@ func (g *Global) fail(err error) int {
 		// The command already emitted its authoritative output; only the
 		// exit code carries the failure.
 		if !g.JSON && ce.Message != "" {
-			fmt.Fprintf(g.Stderr, "assureweave: [%s] %s\n", codeName[ce.Code], ce.Message)
+			_, _ = fmt.Fprintf(g.Stderr, "assureweave: [%s] %s\n", codeName[ce.Code], ce.Message)
 		}
 		return ce.Code
 	}
@@ -212,14 +212,14 @@ func (g *Global) fail(err error) int {
 	if g.JSON {
 		b, merr := canon.MarshalCanonical(doc)
 		if merr == nil {
-			fmt.Fprintln(g.Stdout, string(b))
+			_, _ = fmt.Fprintln(g.Stdout, string(b))
 		} else {
-			fmt.Fprintf(g.Stdout, `{"schema_version":"1.0","code":%q,"message":%q}`+"\n", codeName[ce.Code], ce.Message)
+			_, _ = fmt.Fprintf(g.Stdout, `{"schema_version":"1.0","code":%q,"message":%q}`+"\n", codeName[ce.Code], ce.Message)
 		}
 	} else {
-		fmt.Fprintf(g.Stderr, "assureweave: [%s] %s\n", codeName[ce.Code], ce.Message)
+		_, _ = fmt.Fprintf(g.Stderr, "assureweave: [%s] %s\n", codeName[ce.Code], ce.Message)
 		if ce.Recovery != "" {
-			fmt.Fprintf(g.Stderr, "  recovery: %s\n", ce.Recovery)
+			_, _ = fmt.Fprintf(g.Stderr, "  recovery: %s\n", ce.Recovery)
 		}
 	}
 	return ce.Code
@@ -238,7 +238,7 @@ func (g *Global) emitJSON(v map[string]any) error {
 	if err != nil {
 		return &CmdError{Code: ExitInternal, Stage: "render", Message: err.Error()}
 	}
-	fmt.Fprintln(g.Stdout, string(b))
+	_, _ = fmt.Fprintln(g.Stdout, string(b))
 	return nil
 }
 
@@ -258,16 +258,16 @@ func (g *Global) printHelp() {
 		"clean [--dry-run] [--confirm DIGEST] --target PATH": "bounded deletion inside the state root",
 		"version": "print version and build identity",
 	}
-	fmt.Fprintln(g.Stderr, "assureweave — executable change-evidence compiler")
-	fmt.Fprintln(g.Stderr, "\nglobal flags: --json --ci --state-dir DIR --at RFC3339\n\ncommands:")
+	_, _ = fmt.Fprintln(g.Stderr, "assureweave — executable change-evidence compiler")
+	_, _ = fmt.Fprintln(g.Stderr, "\nglobal flags: --json --ci --state-dir DIR --at RFC3339\n\ncommands:")
 	var keys []string
 	for k := range cmds {
 		keys = append(keys, k)
 	}
 	sort.Strings(keys)
 	for _, k := range keys {
-		fmt.Fprintf(g.Stderr, "  %-60s %s\n", k, cmds[k])
+		_, _ = fmt.Fprintf(g.Stderr, "  %-60s %s\n", k, cmds[k])
 	}
-	fmt.Fprintln(g.Stderr, "\nexit codes: 0 OK, 2 CONTRACT_INVALID, 3 EVIDENCE_NONPASS, 4 INFRASTRUCTURE_ERROR,")
-	fmt.Fprintln(g.Stderr, "            5 CAPSULE_CORRUPT, 6 UNSUPPORTED_VERSION, 7 SECURITY_POLICY, 8 USAGE, 70 INTERNAL_ERROR")
+	_, _ = fmt.Fprintln(g.Stderr, "\nexit codes: 0 OK, 2 CONTRACT_INVALID, 3 EVIDENCE_NONPASS, 4 INFRASTRUCTURE_ERROR,")
+	_, _ = fmt.Fprintln(g.Stderr, "            5 CAPSULE_CORRUPT, 6 UNSUPPORTED_VERSION, 7 SECURITY_POLICY, 8 USAGE, 70 INTERNAL_ERROR")
 }

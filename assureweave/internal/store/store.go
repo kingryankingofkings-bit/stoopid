@@ -70,13 +70,13 @@ func WriteFileAtomic(path string, data []byte, mode os.FileMode) error {
 		return err
 	}
 	tmpName := tmp.Name()
-	defer os.Remove(tmpName)
+	defer func() { _ = os.Remove(tmpName) }()
 	if _, err := tmp.Write(data); err != nil {
-		tmp.Close()
+		_ = tmp.Close()
 		return err
 	}
 	if err := tmp.Sync(); err != nil {
-		tmp.Close()
+		_ = tmp.Close()
 		return err
 	}
 	if err := tmp.Close(); err != nil {
@@ -96,7 +96,7 @@ func syncDir(dir string) error {
 	if err != nil {
 		return err
 	}
-	defer d.Close()
+	defer func() { _ = d.Close() }()
 	return d.Sync()
 }
 
@@ -111,19 +111,19 @@ func (s *Store) PutBlob(r io.Reader, maxBytes int64) (string, int64, error) {
 		return "", 0, err
 	}
 	tmpName := tmp.Name()
-	defer os.Remove(tmpName)
+	defer func() { _ = os.Remove(tmpName) }()
 	h := sha256.New()
 	n, err := io.Copy(io.MultiWriter(tmp, h), io.LimitReader(r, maxBytes+1))
 	if err != nil {
-		tmp.Close()
+		_ = tmp.Close()
 		return "", 0, err
 	}
 	if n > maxBytes {
-		tmp.Close()
+		_ = tmp.Close()
 		return "", 0, fmt.Errorf("blob exceeds limit of %d bytes", maxBytes)
 	}
 	if err := tmp.Sync(); err != nil {
-		tmp.Close()
+		_ = tmp.Close()
 		return "", 0, err
 	}
 	if err := tmp.Close(); err != nil {
@@ -210,17 +210,17 @@ func (s *Store) AcquireLock() (release func(), err error) {
 	host, _ := os.Hostname()
 	enc, _ := json.Marshal(LockInfo{PID: os.Getpid(), StartedAt: time.Now().UTC().Format(time.RFC3339), Host: host})
 	if _, err := f.Write(enc); err != nil {
-		f.Close()
-		os.Remove(path)
+		_ = f.Close()
+		_ = os.Remove(path)
 		return nil, err
 	}
 	if err := f.Sync(); err != nil {
-		f.Close()
-		os.Remove(path)
+		_ = f.Close()
+		_ = os.Remove(path)
 		return nil, err
 	}
-	f.Close()
-	return func() { os.Remove(path) }, nil
+	_ = f.Close()
+	return func() { _ = os.Remove(path) }, nil
 }
 
 func (s *Store) readLockInfo(path string) LockInfo {
@@ -294,7 +294,7 @@ func (r *Run) Append(e JournalEntry) error {
 	if err != nil {
 		return err
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	if _, err := f.Write(append(line, '\n')); err != nil {
 		return err
 	}

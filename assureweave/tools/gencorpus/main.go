@@ -231,7 +231,7 @@ func buildGoldenCapsule(aw, image string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer os.RemoveAll(dir)
+	defer func() { _ = os.RemoveAll(dir) }()
 	run := func(args ...string) error {
 		cmd := exec.Command(aw, args...)
 		cmd.Dir = dir
@@ -263,7 +263,7 @@ func mutateCapsule(golden []byte, mutation string, variant int) ([]byte, error) 
 	if err != nil {
 		return nil, err
 	}
-	defer os.RemoveAll(tmp)
+	defer func() { _ = os.RemoveAll(tmp) }()
 	src := filepath.Join(tmp, "golden.awc")
 	if err := os.WriteFile(src, golden, 0o644); err != nil {
 		return nil, err
@@ -425,7 +425,7 @@ func buildTraversalArchive(variant int) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer os.RemoveAll(tmp)
+	defer func() { _ = os.RemoveAll(tmp) }()
 	p := filepath.Join(tmp, "hostile.awc")
 	if err := writeHostileArchive(p, variant); err != nil {
 		return nil, err

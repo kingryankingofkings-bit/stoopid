@@ -195,7 +195,7 @@ func Read(path string) (*Manifest, map[string][]byte, error) {
 	if err != nil {
 		return nil, nil, err
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	gz, err := gzip.NewReader(f)
 	if err != nil {
 		return nil, nil, corrupt("gzip: %v", err)

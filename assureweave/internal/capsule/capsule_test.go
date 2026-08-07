@@ -77,12 +77,12 @@ func TestArchiveBombRejected(t *testing.T) {
 	tw := tar.NewWriter(gz)
 	// Highly compressible large entry.
 	big := bytes.Repeat([]byte("A"), 600<<20)
-	tw.WriteHeader(&tar.Header{Name: "manifest.json", Typeflag: tar.TypeReg, Size: int64(len(big)), Mode: 0o644})
-	tw.Write(big)
-	tw.Close()
-	gz.Close()
+	_ = tw.WriteHeader(&tar.Header{Name: "manifest.json", Typeflag: tar.TypeReg, Size: int64(len(big)), Mode: 0o644})
+	_, _ = tw.Write(big)
+	_ = tw.Close()
+	_ = gz.Close()
 	p := filepath.Join(t.TempDir(), "bomb.awc")
-	os.WriteFile(p, buf.Bytes(), 0o644)
+	_ = os.WriteFile(p, buf.Bytes(), 0o644)
 	if _, _, err := Read(p); err == nil {
 		t.Fatal("decompression bomb not rejected")
 	}
@@ -91,15 +91,15 @@ func TestArchiveBombRejected(t *testing.T) {
 func TestTraversalAndLinkRejected(t *testing.T) {
 	cases := map[string]func(*tar.Writer){
 		"traversal": func(tw *tar.Writer) {
-			tw.WriteHeader(&tar.Header{Name: "../escape", Typeflag: tar.TypeReg, Size: 1, Mode: 0o644})
-			tw.Write([]byte("x"))
+			_ = tw.WriteHeader(&tar.Header{Name: "../escape", Typeflag: tar.TypeReg, Size: 1, Mode: 0o644})
+			_, _ = tw.Write([]byte("x"))
 		},
 		"symlink": func(tw *tar.Writer) {
-			tw.WriteHeader(&tar.Header{Name: "link", Typeflag: tar.TypeSymlink, Linkname: "/etc/passwd", Mode: 0o644})
+			_ = tw.WriteHeader(&tar.Header{Name: "link", Typeflag: tar.TypeSymlink, Linkname: "/etc/passwd", Mode: 0o644})
 		},
 		"absolute": func(tw *tar.Writer) {
-			tw.WriteHeader(&tar.Header{Name: "/abs", Typeflag: tar.TypeReg, Size: 1, Mode: 0o644})
-			tw.Write([]byte("x"))
+			_ = tw.WriteHeader(&tar.Header{Name: "/abs", Typeflag: tar.TypeReg, Size: 1, Mode: 0o644})
+			_, _ = tw.Write([]byte("x"))
 		},
 	}
 	for name, build := range cases {
@@ -107,10 +107,10 @@ func TestTraversalAndLinkRejected(t *testing.T) {
 		gz := gzip.NewWriter(&buf)
 		tw := tar.NewWriter(gz)
 		build(tw)
-		tw.Close()
-		gz.Close()
+		_ = tw.Close()
+		_ = gz.Close()
 		p := filepath.Join(t.TempDir(), name+".awc")
-		os.WriteFile(p, buf.Bytes(), 0o644)
+		_ = os.WriteFile(p, buf.Bytes(), 0o644)
 		if _, _, err := Read(p); err == nil {
 			t.Errorf("%s not rejected", name)
 		}
@@ -122,13 +122,13 @@ func TestDuplicateEntryRejected(t *testing.T) {
 	gz := gzip.NewWriter(&buf)
 	tw := tar.NewWriter(gz)
 	for i := 0; i < 2; i++ {
-		tw.WriteHeader(&tar.Header{Name: "dup", Typeflag: tar.TypeReg, Size: 1, Mode: 0o644})
-		tw.Write([]byte("x"))
+		_ = tw.WriteHeader(&tar.Header{Name: "dup", Typeflag: tar.TypeReg, Size: 1, Mode: 0o644})
+		_, _ = tw.Write([]byte("x"))
 	}
-	tw.Close()
-	gz.Close()
+	_ = tw.Close()
+	_ = gz.Close()
 	p := filepath.Join(t.TempDir(), "dup.awc")
-	os.WriteFile(p, buf.Bytes(), 0o644)
+	_ = os.WriteFile(p, buf.Bytes(), 0o644)
 	if _, _, err := Read(p); err == nil {
 		t.Fatal("duplicate entry not rejected")
 	}

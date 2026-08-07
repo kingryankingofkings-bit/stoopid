@@ -54,7 +54,7 @@ func Import(data []byte, expectedSubject string) (*adapter.Result, error) {
 		return nil, &adapter.InvalidError{Msg: "statement has no predicate"}
 	}
 	result := adapter.Str(pred, "result")
-	verdict := ceir.StateFail
+	var verdict string
 	switch result {
 	case "PASSED":
 		verdict = ceir.StatePass

@@ -1,0 +1,15 @@
+{
+  "command": "go test -count=1 -run Metamorphic|Determinis|Canonical|Locale ./internal/... ./tests/...",
+  "duration_seconds": 1,
+  "ended_at": "2026-08-07T14:05:37Z",
+  "exit_status": 0,
+  "gate": "G-04-metamorphic",
+  "pass": true,
+  "schema_version": "1.0",
+  "started_at": "2026-08-07T14:05:36Z",
+  "stderr_path": "validation/raw/logs/G-04-metamorphic.stderr",
+  "stderr_tail": "",
+  "stdout_path": "validation/raw/logs/G-04-metamorphic.stdout",
+  "stdout_tail": "?   \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/ablate\t[no test files]\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter\t0.008s [no tests to run]\n?   \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter/intoto\t[no test files]\n?   \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter/sarif\t[no test files]\n?   \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter/slsa\t[no test files]\n?   \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter/spdx\t[no test files]\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/canon\t0.143s\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/capsule\t0.008s\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/ceir\t0.003s [no tests to run]\n?   \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/check\t[no test files]\n?   \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/cli\t[no test files]\n?   \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/diff\t[no test files]\n?   \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/fixture\t[no test files]\n?   \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/fstree\t[no test files]\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/graph\t0.010s\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/oci\t0.012s\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/oracle\t0.006s [no tests to run]\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/policy\t0.005s [no tests to run]\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/redact\t0.002s [no tests to run]\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/report\t0.014s [no tests to run]\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/runner\t0.005s [no tests to run]\n?   \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/schemas\t[no test files]\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/store\t0.003s [no tests to run]\n?   \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/tests/harness\t[no test files]\n",
+  "working_directory": "/home/user/stoopid/assureweave"
+}

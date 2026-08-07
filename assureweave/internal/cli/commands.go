@@ -87,7 +87,7 @@ func (g *Global) cmdLint(args []string) error {
 			"entities": int64(c.EntityCount()),
 		})
 	}
-	fmt.Fprintf(g.Stdout, "lint ok: %s (%d entities)\n", c.ContractID, c.EntityCount())
+	_, _ = fmt.Fprintf(g.Stdout, "lint ok: %s (%d entities)\n", c.ContractID, c.EntityCount())
 	return nil
 }
 
@@ -145,7 +145,7 @@ func (g *Global) cmdCompile(args []string) error {
 			"topo_package":    int64(len(plan.TopoPackage)),
 		})
 	}
-	fmt.Fprintf(g.Stdout, "compiled: graph %.16s source %.16s -> %s\n", plan.GraphDigest, srcDigest, outPath)
+	_, _ = fmt.Fprintf(g.Stdout, "compiled: graph %.16s source %.16s -> %s\n", plan.GraphDigest, srcDigest, outPath)
 	return nil
 }
 
@@ -357,13 +357,13 @@ func (g *Global) cmdVerify(ctx context.Context, args []string) error {
 			return err
 		}
 	} else {
-		fmt.Fprintf(g.Stdout, "verify run %s: ", out.RunID[:16])
+		_, _ = fmt.Fprintf(g.Stdout, "verify run %s: ", out.RunID[:16])
 		for _, s := range ceir.AllStates {
 			if counts[s] > 0 {
-				fmt.Fprintf(g.Stdout, "%s=%d ", s, counts[s])
+				_, _ = fmt.Fprintf(g.Stdout, "%s=%d ", s, counts[s])
 			}
 		}
-		fmt.Fprintln(g.Stdout)
+		_, _ = fmt.Fprintln(g.Stdout)
 	}
 	if !allPass {
 		return &CmdError{Code: ExitEvidence, Stage: "verify", Message: fmt.Sprintf("%d obligation(s) did not pass", len(failures)), Recovery: "inspect the run evidence and repair the change or contract", Silent: true}
@@ -523,7 +523,7 @@ func (g *Global) cmdPack(ctx context.Context, args []string) error {
 			return err
 		}
 	} else {
-		fmt.Fprintf(g.Stdout, "capsule written: %s (artifact %.16s, release_pass=%v)\n", outPath, artifactDigest, verdict.ReleasePass)
+		_, _ = fmt.Fprintf(g.Stdout, "capsule written: %s (artifact %.16s, release_pass=%v)\n", outPath, artifactDigest, verdict.ReleasePass)
 	}
 	if !verdict.ReleasePass {
 		return &CmdError{Code: ExitEvidence, Stage: "pack", Message: "capsule created but release gates are not passing", Recovery: "run 'assureweave check' for the detailed verdict", Silent: true}
@@ -703,13 +703,13 @@ func (g *Global) cmdCheck(args []string) error {
 		}
 	} else {
 		if code == ExitOK {
-			fmt.Fprintf(g.Stdout, "check: RELEASE PASS (artifact %.16s)\n", res.ArtifactDigest)
+			_, _ = fmt.Fprintf(g.Stdout, "check: RELEASE PASS (artifact %.16s)\n", res.ArtifactDigest)
 		} else {
-			fmt.Fprintf(g.Stdout, "check: NOT PASSING [%s] %s\n", codeName[code], msg)
+			_, _ = fmt.Fprintf(g.Stdout, "check: NOT PASSING [%s] %s\n", codeName[code], msg)
 		}
 		if explain && res != nil && res.Verdict != nil {
 			for _, f := range res.Verdict.CriticalFailures {
-				fmt.Fprintf(g.Stdout, "  critical %-16s %-13s %s\n", f.ObligationID, f.State, f.Reason)
+				_, _ = fmt.Fprintf(g.Stdout, "  critical %-16s %-13s %s\n", f.ObligationID, f.State, f.Reason)
 			}
 		}
 	}
@@ -739,7 +739,7 @@ func (g *Global) cmdDiff(args []string) error {
 	if g.JSON {
 		return g.emitJSON(res.Value())
 	}
-	fmt.Fprint(g.Stdout, res.Text())
+	_, _ = fmt.Fprint(g.Stdout, res.Text())
 	return nil
 }
 
@@ -786,13 +786,13 @@ func (g *Global) cmdAblate(args []string) error {
 		}
 	}
 	if g.JSON {
-		fmt.Fprintln(g.Stdout, string(b))
+		_, _ = fmt.Fprintln(g.Stdout, string(b))
 		return nil
 	}
-	fmt.Fprintf(g.Stderr, "ablation study complete: %d case(s) x %d mode(s); output is validation-only\n", len(m.Cases), len(ablate.Modes))
+	_, _ = fmt.Fprintf(g.Stderr, "ablation study complete: %d case(s) x %d mode(s); output is validation-only\n", len(m.Cases), len(ablate.Modes))
 	for _, mode := range ablate.Modes {
 		for _, fm := range study.Matrix[mode] {
-			fmt.Fprintf(g.Stdout, "%-18s %-5s invalid %3d/%3d detected, valid falsely rejected %d/%d\n",
+			_, _ = fmt.Fprintf(g.Stdout, "%-18s %-5s invalid %3d/%3d detected, valid falsely rejected %d/%d\n",
 				mode, fm.Family, fm.Detected, fm.Invalid, fm.FalseRejected, fm.Valid)
 		}
 	}
@@ -836,7 +836,7 @@ func (g *Global) cmdBackup(args []string) error {
 	if g.JSON {
 		return g.emitJSON(map[string]any{"schema_version": "1.0", "ok": true, "tree_sha256": m.TreeSHA256, "files": int64(len(m.Files))})
 	}
-	fmt.Fprintf(g.Stdout, "backup complete: %s (%d entries, tree %.16s)\n", outDir, len(m.Files), m.TreeSHA256)
+	_, _ = fmt.Fprintf(g.Stdout, "backup complete: %s (%d entries, tree %.16s)\n", outDir, len(m.Files), m.TreeSHA256)
 	return nil
 }
 
@@ -863,7 +863,7 @@ func (g *Global) cmdRestore(args []string) error {
 	if g.JSON {
 		return g.emitJSON(map[string]any{"schema_version": "1.0", "ok": true, "restored_to": to})
 	}
-	fmt.Fprintf(g.Stdout, "restore complete: %s\n", to)
+	_, _ = fmt.Fprintf(g.Stdout, "restore complete: %s\n", to)
 	return nil
 }
 
@@ -911,7 +911,7 @@ func (g *Global) cmdClean(args []string) error {
 		if g.JSON {
 			return g.emitJSON(map[string]any{"schema_version": "1.0", "dry_run": true, "would_delete": target, "confirm_digest": planDigest})
 		}
-		fmt.Fprintf(g.Stdout, "dry run: would delete %s\nconfirm with: assureweave clean --state %s --target %s --confirm %s\n", full, stateDir, target, planDigest)
+		_, _ = fmt.Fprintf(g.Stdout, "dry run: would delete %s\nconfirm with: assureweave clean --state %s --target %s --confirm %s\n", full, stateDir, target, planDigest)
 		return nil
 	}
 	if confirm != planDigest {
@@ -926,7 +926,7 @@ func (g *Global) cmdClean(args []string) error {
 	if g.JSON {
 		return g.emitJSON(map[string]any{"schema_version": "1.0", "deleted": target})
 	}
-	fmt.Fprintf(g.Stdout, "deleted %s\n", full)
+	_, _ = fmt.Fprintf(g.Stdout, "deleted %s\n", full)
 	return nil
 }
 
@@ -951,6 +951,6 @@ func (g *Global) cmdVersion(args []string) error {
 	if g.JSON {
 		return g.emitJSON(doc)
 	}
-	fmt.Fprintf(g.Stdout, "assureweave %s (contract schema %s, capsule schema %s, %s)\n", Version, ceir.ContractSchemaCurrent, ceir.CapsuleSchemaCurrent, goVersion())
+	_, _ = fmt.Fprintf(g.Stdout, "assureweave %s (contract schema %s, capsule schema %s, %s)\n", Version, ceir.ContractSchemaCurrent, ceir.CapsuleSchemaCurrent, goVersion())
 	return nil
 }

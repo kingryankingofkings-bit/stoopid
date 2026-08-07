@@ -1,0 +1,15 @@
+{
+  "command": "tools/browser-test.sh a11y",
+  "duration_seconds": 2,
+  "ended_at": "2026-08-07T14:09:12Z",
+  "exit_status": 0,
+  "gate": "G-11-a11y",
+  "pass": true,
+  "schema_version": "1.0",
+  "started_at": "2026-08-07T14:09:10Z",
+  "stderr_path": "validation/raw/logs/G-11-a11y.stderr",
+  "stderr_tail": "",
+  "stdout_path": "validation/raw/logs/G-11-a11y.stdout",
+  "stdout_tail": "== static analysis of the report (engine-independent) ==\nstatic report checks passed: a11y\n== browser engine coverage ==\nusing engine: /opt/pw-browsers/chromium-1194/chrome-linux/chrome\nrendered successfully with JavaScript enabled and no network access\nEngines covered: Chromium. Engines NOT covered: Firefox, WebKit (ADR-004).\n",
+  "working_directory": "/home/user/stoopid/assureweave"
+}

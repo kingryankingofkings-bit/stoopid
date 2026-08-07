@@ -1,0 +1,6 @@
+== three-root reproducible build ==
+  binary      : identical across 3 clean roots (610093fe5f1c38d524fe93cbbac905651d529f0382fdbce46f116188437c1ff1)
+  awtool      : identical across 3 clean roots (13101345a628cb5dd5a06859da1fd02ff84843b10bcee87237ca5410b2767eb1)
+  oci layout  : identical across 3 clean roots (9d7156bd4acb82973e5de9f190924c75b599000735964bcef14d8b7def634cd8)
+  source tar  : identical across 3 clean roots (22d8ed9b6e72d7f60f01a4da756decffa926023f4a88d057a9433b9ea950ce8a)
+EP-06: byte-identical across three clean roots

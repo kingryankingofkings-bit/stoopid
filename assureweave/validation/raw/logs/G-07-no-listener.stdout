@@ -1,0 +1,8 @@
+== import graph audit (compile-time fact, survives stripping) ==
+the product's import graph contains no network package: a listener cannot exist
+== symbol audit (skipped when the release binary is stripped) ==
+symbol table stripped (-s -w release build); the import-graph audit above is authoritative
+== live socket census ==
+listening sockets unchanged (0) across product execution
+NA-DAST-001: endpoint DAST non-applicable by architecture (no listener exists);
+CLI and archive adversarial tests cover the untrusted input surface.

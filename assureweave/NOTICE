@@ -1,0 +1,13 @@
+AssureWeave
+Copyright 2026 The AssureWeave Authors
+
+This product includes software developed by the AssureWeave Authors and is
+licensed under the Apache License, Version 2.0. See LICENSE for terms.
+
+"AssureWeave" is a research working name. It has not been trademark-cleared,
+and no trademark rights are asserted or implied by its use here.
+
+The distributed product contains no third-party runtime code. See
+THIRD_PARTY_NOTICES for the complete component inventory, including the
+build toolchain and development tools, which are not linked into or
+distributed with the product binary.

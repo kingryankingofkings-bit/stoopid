@@ -52,8 +52,8 @@ func (g *Global) cmdDoctor(ctx context.Context, args []string) error {
 	if werr == nil {
 		probe := filepath.Join(wd, ".aw-doctor-probe")
 		if f, err := os.Create(probe); err == nil {
-			f.Close()
-			os.Remove(probe)
+			_ = f.Close()
+			_ = os.Remove(probe)
 			writable = true
 		}
 	}
@@ -128,14 +128,16 @@ func (g *Global) cmdDoctor(ctx context.Context, args []string) error {
 			if !r.Pass {
 				mark = "FAIL"
 			}
-			fmt.Fprintf(g.Stdout, "%-4s %-12s %-32s %s\n", mark, r.ID, r.Name, r.Detail)
+			_, _ = fmt.Fprintf(g.Stdout, "%-4s %-12s %-32s %s\n", mark, r.ID, r.Name, r.Detail)
 			if !r.Pass && r.Remedy != "" {
-				fmt.Fprintf(g.Stdout, "     remedy: %s\n", r.Remedy)
+				_, _ = fmt.Fprintf(g.Stdout, "     remedy: %s\n", r.Remedy)
 			}
 		}
 	}
 	if !allPass {
-		return &CmdError{Code: ExitInfra, Stage: "doctor", Message: "one or more required capabilities are unavailable", Recovery: "apply the printed remedies"}
+		// The capability table above is the authoritative output; only the
+		// exit code carries the failure so stdout stays one JSON value.
+		return &CmdError{Code: ExitInfra, Stage: "doctor", Message: "one or more required capabilities are unavailable", Recovery: "apply the printed remedies", Silent: true}
 	}
 	return nil
 }

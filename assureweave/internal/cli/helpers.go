@@ -99,10 +99,10 @@ func safeExtractTarGz(data []byte, dir string) error {
 				return err
 			}
 			if _, err := io.Copy(out, io.LimitReader(tr, hdr.Size)); err != nil {
-				out.Close()
+				_ = out.Close()
 				return err
 			}
-			out.Close()
+			_ = out.Close()
 		default:
 			return fmt.Errorf("entry %q has unsupported type (symlink/hardlink/device rejected)", hdr.Name)
 		}

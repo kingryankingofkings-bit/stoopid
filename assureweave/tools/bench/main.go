@@ -29,10 +29,17 @@ const (
 )
 
 func main() {
-	aw := flag.String("aw", "dist/assureweave", "assureweave binary")
+	awFlag := flag.String("aw", "dist/assureweave", "assureweave binary")
 	image := flag.String("image", "", "runner image id")
 	out := flag.String("out", "validation/raw/G-10-benchmark.json", "result path")
 	flag.Parse()
+
+	// Each example run executes in its own temporary directory, so the
+	// binary path must be absolute.
+	aw := awFlag
+	if abs, err := filepath.Abs(*awFlag); err == nil {
+		aw = &abs
+	}
 
 	results := map[string]any{}
 	pass := true
@@ -112,8 +119,8 @@ func main() {
 		"note": "PR-005 (complete verification under 45 minutes) is measured by the gate summary's total duration.",
 	}
 	enc, _ := json.MarshalIndent(doc, "", "  ")
-	os.MkdirAll(filepath.Dir(*out), 0o755)
-	os.WriteFile(*out, append(enc, '\n'), 0o644)
+	_ = os.MkdirAll(filepath.Dir(*out), 0o755)
+	_ = os.WriteFile(*out, append(enc, '\n'), 0o644)
 
 	for _, k := range sortedKeys(results) {
 		m := results[k].(map[string]any)
@@ -129,7 +136,7 @@ func exampleRun(aw, image string) (int64, error) {
 	if err != nil {
 		return 0, err
 	}
-	defer os.RemoveAll(dir)
+	defer func() { _ = os.RemoveAll(dir) }()
 	run := func(args ...string) error {
 		cmd := exec.Command(aw, args...)
 		cmd.Dir = dir

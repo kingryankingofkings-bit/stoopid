@@ -39,7 +39,8 @@ print(f"SPDX 3.0.1 valid; {len(files)} file entries")
 PY
 
 echo "== example capsule (offline, from packaged bytes) =="
+DIST_DIR="$PWD"
+cp "$DIST_DIR/example.awc" "$WORK/example.awc"
 cd "$WORK"
-cp "$OLDPWD/example.awc" . 2>/dev/null || cp "$(dirname "$OLDPWD")/dist/example.awc" .
-"$OLDPWD/assureweave" check example.awc
+"$DIST_DIR/assureweave" check example.awc
 echo "packaged capsule verified offline from distributed bytes"

@@ -69,7 +69,7 @@ func RunID(graphDigest, sourceDigest, image, stage string) string {
 
 func (x *Executor) progressf(format string, a ...any) {
 	if x.Opts.Progress != nil {
-		fmt.Fprintf(x.Opts.Progress, format+"\n", a...)
+		_, _ = fmt.Fprintf(x.Opts.Progress, format+"\n", a...)
 	}
 }
 
@@ -116,7 +116,7 @@ func (x *Executor) execute(ctx context.Context, sourceDigest, stage, pkgDir, art
 		if err != nil {
 			return nil, err
 		}
-		defer ew.Close()
+		defer func() { _ = ew.Close() }()
 		x.events = ew
 	}
 
@@ -477,7 +477,7 @@ func (x *Executor) runOne(ctx context.Context, run *store.Run, ob *ceir.Obligati
 		collectDir, cerr := run.OutputsDir(ob.ID)
 		if cerr == nil {
 			_ = os.RemoveAll(collectDir)
-			if err := copyDir(spec.OutputsDir, collectDir); err == nil {
+			if err := copyDirPrivate(spec.OutputsDir, collectDir); err == nil {
 				if ob.ProducesArtifact != "" {
 					decl := x.Plan.Contract.ArtifactByID(ob.ProducesArtifact)
 					if decl != nil {
@@ -635,5 +635,5 @@ func (x *Executor) emit(kind, obligationID, state string, durationMS int64) {
 	if err != nil {
 		return
 	}
-	x.events.f.Write(append(b, '\n'))
+	_, _ = x.events.f.Write(append(b, '\n'))
 }

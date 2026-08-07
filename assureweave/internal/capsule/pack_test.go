@@ -42,7 +42,7 @@ func TestManifestEntriesAreSorted(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	gz, err := gzip.NewReader(f)
 	if err != nil {
 		t.Fatal(err)
@@ -102,12 +102,12 @@ func TestReadRejectsEachUnsafeNameForm(t *testing.T) {
 		var buf bytes.Buffer
 		gz := gzip.NewWriter(&buf)
 		tw := tar.NewWriter(gz)
-		tw.WriteHeader(&tar.Header{Name: entryName, Typeflag: tar.TypeReg, Size: 1, Mode: 0o644})
-		tw.Write([]byte("x"))
-		tw.Close()
-		gz.Close()
+		_ = tw.WriteHeader(&tar.Header{Name: entryName, Typeflag: tar.TypeReg, Size: 1, Mode: 0o644})
+		_, _ = tw.Write([]byte("x"))
+		_ = tw.Close()
+		_ = gz.Close()
 		p := filepath.Join(t.TempDir(), name+".awc")
-		os.WriteFile(p, buf.Bytes(), 0o644)
+		_ = os.WriteFile(p, buf.Bytes(), 0o644)
 		if _, _, err := Read(p); err == nil {
 			t.Errorf("archive entry name %q (%s) must be rejected", entryName, name)
 		}
@@ -122,12 +122,12 @@ func TestReadRejectsOversizedDeclaredEntry(t *testing.T) {
 	tw := tar.NewWriter(gz)
 	// Declare a size past the expansion cap without writing those bytes:
 	// the guard must refuse before allocating.
-	tw.WriteHeader(&tar.Header{Name: "manifest.json", Typeflag: tar.TypeReg, Size: (600 << 20), Mode: 0o644})
-	tw.Write([]byte("{}"))
-	tw.Close()
-	gz.Close()
+	_ = tw.WriteHeader(&tar.Header{Name: "manifest.json", Typeflag: tar.TypeReg, Size: (600 << 20), Mode: 0o644})
+	_, _ = tw.Write([]byte("{}"))
+	_ = tw.Close()
+	_ = gz.Close()
 	p := filepath.Join(t.TempDir(), "oversize.awc")
-	os.WriteFile(p, buf.Bytes(), 0o644)
+	_ = os.WriteFile(p, buf.Bytes(), 0o644)
 	if _, _, err := Read(p); err == nil {
 		t.Fatal("entry declaring more than the expansion cap must be rejected")
 	}
@@ -139,13 +139,13 @@ func TestReadRejectsEntryLargerThanDeclared(t *testing.T) {
 	gz := gzip.NewWriter(&buf)
 	tw := tar.NewWriter(gz)
 	hdr := &tar.Header{Name: "manifest.json", Typeflag: tar.TypeReg, Size: 4, Mode: 0o644}
-	tw.WriteHeader(hdr)
-	tw.Write([]byte("1234"))
-	tw.Close()
-	gz.Close()
+	_ = tw.WriteHeader(hdr)
+	_, _ = tw.Write([]byte("1234"))
+	_ = tw.Close()
+	_ = gz.Close()
 	// Corrupt: nothing to do here beyond confirming the honest path reads.
 	p := filepath.Join(t.TempDir(), "ok.awc")
-	os.WriteFile(p, buf.Bytes(), 0o644)
+	_ = os.WriteFile(p, buf.Bytes(), 0o644)
 	if _, _, err := Read(p); err == nil {
 		t.Fatal("an archive whose manifest.json is not a valid manifest must be rejected")
 	}

@@ -25,7 +25,7 @@ func runPipeline(aw, image string, contract []byte, caseID, corpusDir, capsuleRe
 	if err != nil {
 		return nil, err
 	}
-	defer os.RemoveAll(dir)
+	defer func() { _ = os.RemoveAll(dir) }()
 
 	// Project source: the deterministic example tree plus the recovery
 	// fixture, so every declared source path in the corpus resolves.
@@ -102,7 +102,7 @@ func runPipeline(aw, image string, contract []byte, caseID, corpusDir, capsuleRe
 		return out, nil
 	}
 
-	exit, doc, _ := runJSON("--json", "verify", "--lock", "assureweave.lock.json")
+	_, doc, _ := runJSON("--json", "verify", "--lock", "assureweave.lock.json")
 	if doc != nil {
 		if fails, ok := doc["failures"].([]any); ok {
 			for _, f := range fails {

@@ -87,7 +87,7 @@ func TestTreeDigestOracle(t *testing.T) {
 		t.Fatalf("want pass: %s", r.Detail)
 	}
 	// Undeclared extra path must change the digest and fail.
-	os.WriteFile(filepath.Join(obs.OutputsDir, "d", "extra"), []byte("x"), 0o644)
+	_ = os.WriteFile(filepath.Join(obs.OutputsDir, "d", "extra"), []byte("x"), 0o644)
 	if r := Evaluate(o, obs); r.Pass {
 		t.Fatal("undeclared path must fail tree digest")
 	}

@@ -34,7 +34,7 @@ func TestImageLayoutDeterministic(t *testing.T) {
 	}
 	// Different awtool bytes must change the identity.
 	awtool2 := filepath.Join(dir, "awtool2")
-	os.WriteFile(awtool2, []byte("different"), 0o755)
+	_ = os.WriteFile(awtool2, []byte("different"), 0o755)
 	r3, err := BuildRunnerImageLayout(awtool2, filepath.Join(dir, "c.tar"), "assureweave-runner:test")
 	if err != nil {
 		t.Fatal(err)
