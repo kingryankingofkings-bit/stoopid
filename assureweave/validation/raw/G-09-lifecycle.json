@@ -1,15 +1,15 @@
 {
   "command": "tools/run-e2e.sh ./tests/lifecycle/...",
-  "duration_seconds": 9,
-  "ended_at": "2026-08-07T16:32:18Z",
+  "duration_seconds": 10,
+  "ended_at": "2026-08-07T16:37:41Z",
   "exit_status": 0,
   "gate": "G-09-lifecycle",
   "pass": true,
   "schema_version": "1.0",
-  "started_at": "2026-08-07T16:32:09Z",
+  "started_at": "2026-08-07T16:37:31Z",
   "stderr_path": "validation/raw/logs/G-09-lifecycle.stderr",
   "stderr_tail": "",
   "stdout_path": "validation/raw/logs/G-09-lifecycle.stdout",
-  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/tests/lifecycle\t8.643s\n",
+  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/tests/lifecycle\t9.178s\n",
   "working_directory": "/home/user/stoopid/assureweave"
 }

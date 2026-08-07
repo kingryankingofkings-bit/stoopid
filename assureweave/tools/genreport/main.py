@@ -14,12 +14,36 @@ def load(path):
         return json.load(f)
 
 
+def pin_conformance():
+    """Read the pin tally straight out of the G-01 gate's own output.
+
+    Derived, never hardcoded: if the environment later supplies a pinned input,
+    the report must stop claiming a deviation that no longer exists. A missing
+    or unparsable G-01 result is reported as unknown, never as conformance.
+    """
+    import re
+    try:
+        g01 = load("validation/raw/G-01-environment.json")
+    except OSError:
+        return None
+    m = re.search(
+        r"pins declared (\d+), exact match (\d+), "
+        r"recorded deviation (\d+), undeclared (\d+)",
+        g01.get("stdout_tail", ""))
+    if not m:
+        return None
+    declared, match, deviation, undeclared = (int(x) for x in m.groups())
+    return {"declared": declared, "match": match,
+            "deviation": deviation, "undeclared": undeclared}
+
+
 def main():
     gs = load("validation/raw/gate-summary.json")
     corpus = load("validation/raw/corpus-endpoints.json")
     mut = load("validation/raw/mutation-detail.json")
     bench = load("validation/raw/benchmark-samples.json")
     g16 = load("validation/g16/disposition.json")
+    pins = pin_conformance()
     ep = corpus["endpoints"]
 
     out = []
@@ -27,11 +51,29 @@ def main():
 
     w("# Release report\n")
     w("Status label: **Release candidate for the declared technical channel**\n")
-    w("This label is chosen deliberately over \"Market-release-ready\". Every gate")
-    w("that could execute in this environment passed, but two specified inputs")
-    w("were unavailable here (three-engine browser coverage and the exact pinned")
-    w("tool versions). Those are recorded as deviations in `docs/decision-log.md`,")
-    w("not waived, so the stricter label is not claimed.\n")
+    w("This label is chosen deliberately over \"Market-release-ready\", which the")
+    w("release plan grants only to frozen artifacts that pass G-01-G-16 with")
+    w("accurate documentation and no blocker. Every gate that could execute in")
+    w("this environment passed, but G-01 records that this environment supplies")
+    if pins:
+        w(f"**{pins['deviation']} of {pins['declared']}** declared pins at a version "
+          "or digest other than")
+    else:
+        w("an unrecorded number of declared pins at a version or digest other than")
+    w("the pinned one, so the \"exact versions/digests recorded\" criterion is not")
+    w("met. Each deviation is attributed to an entry in `docs/decision-log.md`")
+    w("and recorded rather than waived, so the build is not blocked; the")
+    w("stricter label is simply not claimable from here.\n")
+    if not pins:
+        w("The G-01 pin tally could not be read from the gate evidence, so this")
+        w("report does not state one. Treat pin conformance as unverified, not")
+        w("as met.\n")
+    w("Two of those deviations are absences rather than version drift, and")
+    w("cannot be argued away as equivalent substitutions: **no vulnerability")
+    w("scanner runs** (`govulncheck` absent, ADR-003) and **no accessibility")
+    w("scanner runs** (`axe-core` absent, ADR-004). Two of the three declared")
+    w("browser engines are likewise never exercised. See the G-01-environment")
+    w("gate result for the full enumeration.\n")
 
     total = sum(g["duration_seconds"] for g in gs["gates"])
     w("## Gate results\n")

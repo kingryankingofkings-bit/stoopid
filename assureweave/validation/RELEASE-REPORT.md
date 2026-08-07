@@ -2,50 +2,62 @@
 
 Status label: **Release candidate for the declared technical channel**
 
-This label is chosen deliberately over "Market-release-ready". Every gate
-that could execute in this environment passed, but two specified inputs
-were unavailable here (three-engine browser coverage and the exact pinned
-tool versions). Those are recorded as deviations in `docs/decision-log.md`,
-not waived, so the stricter label is not claimed.
+This label is chosen deliberately over "Market-release-ready", which the
+release plan grants only to frozen artifacts that pass G-01-G-16 with
+accurate documentation and no blocker. Every gate that could execute in
+this environment passed, but G-01 records that this environment supplies
+**7 of 7** declared pins at a version or digest other than
+the pinned one, so the "exact versions/digests recorded" criterion is not
+met. Each deviation is attributed to an entry in `docs/decision-log.md`
+and recorded rather than waived, so the build is not blocked; the
+stricter label is simply not claimable from here.
+
+Two of those deviations are absences rather than version drift, and
+cannot be argued away as equivalent substitutions: **no vulnerability
+scanner runs** (`govulncheck` absent, ADR-003) and **no accessibility
+scanner runs** (`axe-core` absent, ADR-004). Two of the three declared
+browser engines are likewise never exercised. See the G-01-environment
+gate result for the full enumeration.
 
 ## Gate results
 
-- Gates run **37**, passed **37**, failed **0**
-- Total wall time **279 s** against the declared 2,700 s budget
+- Gates run **38**, passed **38**, failed **0**
+- Total wall time **262 s** against the declared 2,700 s budget
 
 | Gate | Result | Seconds |
 |---|---|---:|
+| G-01-environment | PASS | 1 |
 | G-02-trace | PASS | 0 |
 | G-03-format | PASS | 0 |
-| G-03-lint | PASS | 5 |
+| G-03-lint | PASS | 1 |
 | G-03-sast | PASS | 0 |
-| G-03-typecheck | PASS | 2 |
+| G-03-typecheck | PASS | 1 |
 | G-04-contract | PASS | 1 |
-| G-04-e2e | PASS | 37 |
-| G-04-metamorphic | PASS | 2 |
+| G-04-e2e | PASS | 29 |
+| G-04-metamorphic | PASS | 1 |
 | G-04-property | PASS | 1 |
-| G-04-unit | PASS | 6 |
-| G-05-corpus | PASS | 2 |
-| G-06-adversarial | PASS | 27 |
-| G-06-fuzz | PASS | 96 |
-| G-06-mutation | PASS | 17 |
-| G-06-race | PASS | 7 |
+| G-04-unit | PASS | 5 |
+| G-05-corpus | PASS | 1 |
+| G-06-adversarial | PASS | 25 |
+| G-06-fuzz | PASS | 95 |
+| G-06-mutation | PASS | 28 |
+| G-06-race | PASS | 2 |
 | G-07-no-listener | PASS | 0 |
-| G-07-os-authorization | PASS | 0 |
+| G-07-os-authorization | PASS | 1 |
 | G-07-privacy | PASS | 4 |
 | G-08-licenses | PASS | 0 |
 | G-08-sbom | PASS | 0 |
-| G-08-secrets | PASS | 1 |
-| G-08-vuln | PASS | 0 |
-| G-09-corruption | PASS | 8 |
-| G-09-degraded | PASS | 1 |
+| G-08-secrets | PASS | 0 |
+| G-08-vuln | PASS | 1 |
+| G-09-corruption | PASS | 4 |
+| G-09-degraded | PASS | 0 |
 | G-09-interrupt | PASS | 16 |
-| G-09-lifecycle | PASS | 13 |
-| G-10-benchmark | PASS | 15 |
-| G-11-a11y | PASS | 1 |
-| G-11-browser | PASS | 3 |
+| G-09-lifecycle | PASS | 10 |
+| G-10-benchmark | PASS | 16 |
+| G-11-a11y | PASS | 2 |
+| G-11-browser | PASS | 2 |
 | G-11-visual | PASS | 2 |
-| G-12-reproducible | PASS | 7 |
+| G-12-reproducible | PASS | 8 |
 | G-13-install | PASS | 1 |
 | G-14-docs | PASS | 0 |
 | G-14-docs-test | PASS | 1 |
@@ -103,9 +115,9 @@ detection, those rows would be equal.
 
 | Requirement | Measurement | Threshold | Result |
 |---|---|---|---|
-| PR-001 | p50 240 / p95 250 / max 275 ms | p95 < 500 | PASS |
+| PR-001 | p50 241 / p95 285 / max 299 ms | p95 < 500 | PASS |
 | PR-002 | live heap 50 MiB | < 256 MiB | PASS |
-| PR-003 | p50 863 / p95 947 / max 1001 ms | p95 < 30000 | PASS |
+| PR-003 | p50 966 / p95 1123 / max 1458 ms | p95 < 30000 | PASS |
 
 All samples are published in `validation/raw/benchmark-samples.json`.
 
