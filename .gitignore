@@ -9,3 +9,8 @@ assureweave/.assureweave/
 assureweave/node_modules/
 assureweave/package.json
 assureweave/package-lock.json
+
+# Python bytecode caches (regenerated on any python run; one was accidentally
+# tracked and showed as perpetually modified)
+__pycache__/
+*.pyc
