@@ -1,15 +1,15 @@
 {
   "command": "tools/reproducible.sh 1.0.0",
-  "duration_seconds": 8,
-  "ended_at": "2026-08-07T19:38:39Z",
+  "duration_seconds": 6,
+  "ended_at": "2026-08-07T19:53:44Z",
   "exit_status": 0,
   "gate": "G-12-reproducible",
   "pass": true,
   "schema_version": "1.0",
-  "started_at": "2026-08-07T19:38:31Z",
+  "started_at": "2026-08-07T19:53:38Z",
   "stderr_path": "validation/raw/logs/G-12-reproducible.stderr",
   "stderr_tail": "",
   "stdout_path": "validation/raw/logs/G-12-reproducible.stdout",
-  "stdout_tail": "== three-root reproducible build ==\n  source under test: committed HEAD (05f9dfa)\n  binary      : identical across 3 clean roots (5417139d3fd19daf13464f0c519119a7a06429a60b488befccd62bc7d47ebf1f)\n  awtool      : identical across 3 clean roots (47d2451d1f78c7f51643bb6823851c890fcda16c37972e434c50f5d2f7f08874)\n  oci layout  : identical across 3 clean roots (98d6682fc42ec14aaba1972a8c987ab9805dd8f82cbfaac30200d91f619a5164)\n  source tar  : identical across 3 clean roots (ed0eeb519a6161da655b416e20b173abf731da34923af7498ce9d0deb486743d)\n== distributed artifact comparison ==\n  distributed binary matches the clean-room build (5417139d3fd19daf13464f0c519119a7a06429a60b488befccd62bc7d47ebf1f)\n== provenance of the candidate ==\n  candidate is built from committed source\nEP-06: byte-identical across three clean roots, equal to the distributed\nbinary, and built from committed source\n",
+  "stdout_tail": "== three-root reproducible build ==\n  source under test: committed HEAD (0ce0ea2)\n  binary      : identical across 3 clean roots (5417139d3fd19daf13464f0c519119a7a06429a60b488befccd62bc7d47ebf1f)\n  awtool      : identical across 3 clean roots (47d2451d1f78c7f51643bb6823851c890fcda16c37972e434c50f5d2f7f08874)\n  oci layout  : identical across 3 clean roots (98d6682fc42ec14aaba1972a8c987ab9805dd8f82cbfaac30200d91f619a5164)\n  source tar  : identical across 3 clean roots (da1b9bf3167a59fceece051d800ecc3b8c7639d959ce215077087390a043adda)\n== distributed artifact comparison ==\n  distributed binary matches the clean-room build (5417139d3fd19daf13464f0c519119a7a06429a60b488befccd62bc7d47ebf1f)\n== provenance of the candidate ==\n  candidate is built from committed source\nEP-06: byte-identical across three clean roots, equal to the distributed\nbinary, and built from committed source\n",
   "working_directory": "/home/user/stoopid/assureweave"
 }
