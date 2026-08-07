@@ -18,7 +18,7 @@ assureweave lint    --contract assureweave.json
 assureweave compile --contract assureweave.json --out assureweave.lock.json
 assureweave verify  --lock assureweave.lock.json
 assureweave pack    --lock assureweave.lock.json --out example.awc
-assureweave check   example.awc     # exits 0 only on a genuine release pass
+assureweave check   example.awc     # offline verdict; see "What check establishes"
 ```
 
 ## Why this exists
@@ -38,6 +38,32 @@ evidence and the final artifact. The compiler refuses any contract whose
 critical claims lack a total path to exact final-artifact evidence, and the
 evaluator refuses any evidence state other than a fresh, valid, correctly
 typed, non-contradicted pass bound to the artifact you actually packaged.
+
+## What `check` establishes, and what it does not
+
+`check` re-derives the verdict from the capsule: it recompiles the packaged
+contract, recomputes every digest, re-evaluates every evidence record, and
+cross-checks the packaged report. It establishes that **the capsule is
+internally consistent and its evidence binds to the artifact bytes the
+capsule carries**.
+
+It does **not** establish authenticity. A capsule is an unsigned,
+self-describing document. A bearer who controls the file can replace the
+artifact, edit the evidence, and reseal the manifest — every internal digest
+is unkeyed, so it recomputes. The cross-checks catch incomplete forgeries
+(this is how an independent validator's minimal attack is defeated), but no
+unsigned document can resist a bearer who rewrites all of it consistently.
+
+**For a capsule obtained from a source you do not trust, compare against
+independently obtained artifact bytes:**
+
+```
+assureweave check example.awc --artifact ./artifact-from-your-own-build.tar.gz
+```
+
+That comparison is out-of-band and defeats substitution outright. This
+boundary was found by the independent validation pass and is recorded in
+[validation/g16/G-16-independent-pass.md](validation/g16/G-16-independent-pass.md).
 
 ## The eight evidence states
 
@@ -114,6 +140,14 @@ run; absence is never treated as a pass.
 product is complete as a local Linux x86-64 CLI, source archive, OCI image
 layout, and portable capsule; its verification program has been executed and
 its raw evidence is in `validation/raw/`.
+
+An independent validation pass (G-16) attacked this candidate and falsified
+an overclaim: `check` was described as establishing more than it does. The
+detectable contradictions it exploited are now fixed and covered by
+regression tests, and the underlying trust boundary is documented above and
+in [docs/limitations.md](docs/limitations.md). Its full report, including the
+attacks that were defeated, is in
+[validation/g16/G-16-independent-pass.md](validation/g16/G-16-independent-pass.md).
 
 It does **not** mean published, certified, adopted, revenue-generating, or
 guaranteed safe. It does not claim universal correctness or security,

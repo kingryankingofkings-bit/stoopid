@@ -1,0 +1,62 @@
+{
+  "gate": "G-16",
+  "name": "independent validation pass",
+  "candidate_attacked": "frozen-599e802cfcf6904c",
+  "verdict": "FALSIFIED",
+  "candidate_disposition": "rejected",
+  "wrong_passes_obtained": 8,
+  "record": "validation/g16/G-16-independent-pass.md",
+  "retained_failed_candidate": "dist/rejected-599e802cfcf6904c",
+  "defects": [
+    {
+      "id": "DEFECT-1",
+      "severity": "critical",
+      "summary": "Capsule verification establishes internal consistency, not authenticity; a bearer who rewrites the whole document consistently is not detectable by any unkeyed self-check.",
+      "disposition": "disclosed",
+      "detail": "Not fixable inside check. Reclassified as a documented trust boundary; out-of-band comparison via --artifact is the stated defense. Detached signing is future work."
+    },
+    {
+      "id": "DEFECT-2",
+      "severity": "high",
+      "summary": "check ignored the packaged, digest-protected report and so missed a detectable contradiction.",
+      "disposition": "fixed",
+      "detail": "check now cross-checks the packaged report against the re-derived verdict and fails closed on any disagreement.",
+      "regression_test": "tests/forgery/TestMinimalForgeryIsDetected"
+    },
+    {
+      "id": "DEFECT-3",
+      "severity": "high",
+      "summary": "A product-issued failing capsule could be promoted to pass by editing one evidence state and resealing.",
+      "disposition": "partially_fixed",
+      "detail": "Defeated by the DEFECT-2 cross-check for the observed attack; the residual is DEFECT-1 and is disclosed.",
+      "regression_test": "tests/forgery/TestPromotedFailingCapsuleIsDetected"
+    },
+    {
+      "id": "DEFECT-4",
+      "severity": "medium",
+      "summary": "The reproducibility gate compared three fresh builds only to each other, never to the distributed binary.",
+      "disposition": "fixed",
+      "detail": "The gate now compares against dist/assureweave and fails on mismatch."
+    },
+    {
+      "id": "DEFECT-5",
+      "severity": "low",
+      "summary": "INVENTORY.sha256 recorded itself as the empty-string digest, so the freeze inventory did not authenticate itself.",
+      "disposition": "fixed",
+      "detail": "The inventory excludes itself and the freeze publishes INVENTORY.sha256.digest separately."
+    },
+    {
+      "id": "HAZARD-1",
+      "severity": "medium",
+      "summary": "The in-place mutation tester rewrote working-tree source files while other work ran.",
+      "disposition": "fixed",
+      "detail": "The mutation tester operates on an isolated copy of the tree and never touches the working tree."
+    }
+  ],
+  "overclaims_corrected": [
+    "README and tutorial claimed check 'exits 0 only on a genuine release pass'.",
+    "The threat model claimed TH-05 was controlled while naming a malicious capsule author as in scope.",
+    "limitations.md did not state that a capsule is unsigned."
+  ],
+  "regression_suite": "tests/forgery"
+}

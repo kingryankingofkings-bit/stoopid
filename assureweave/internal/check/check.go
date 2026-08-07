@@ -139,6 +139,15 @@ func Run(capsulePath, externalArtifact string, at time.Time) (*Result, error) {
 	}
 	verdict := policy.Evaluate(plan, evidence, id)
 
+	// Cross-check the packaged report against the re-derived verdict. The
+	// report is a manifest-covered, digest-protected artifact of the pack
+	// that issued this capsule; if it disagrees with what re-evaluation
+	// produces, the capsule has been edited after issuance and neither
+	// answer can be trusted (found by the G-16 independent pass, DEFECT-2).
+	if err := crossCheckReport(files, verdict, artifactDigest); err != nil {
+		return nil, &Error{ClassCorrupt, err.Error()}
+	}
+
 	res := &Result{
 		ReleasePass:     verdict.ReleasePass,
 		Verdict:         verdict,
@@ -176,4 +185,75 @@ func classify(err error) error {
 		return &Error{ClassUnsupported, uv.Error()}
 	}
 	return &Error{ClassCorrupt, err.Error()}
+}
+
+// crossCheckReport compares the packaged reports/result.json against the
+// verdict re-derived from the packaged evidence. Any disagreement means the
+// capsule was modified after the pack that produced the report.
+func crossCheckReport(files map[string][]byte, v *policy.Verdict, artifactDigest string) error {
+	data, ok := files["reports/result.json"]
+	if !ok {
+		return fmt.Errorf("capsule lacks reports/result.json: an issued capsule always carries its report")
+	}
+	val, err := canon.DecodeStrict(data, canon.ContractLimits())
+	if err != nil {
+		return fmt.Errorf("packaged report is not strict JSON: %v", err)
+	}
+	obj, ok := val.(*canon.Object)
+	if !ok {
+		return fmt.Errorf("packaged report is not an object")
+	}
+	rv, ok := obj.Get("verdict")
+	if !ok {
+		return fmt.Errorf("packaged report carries no verdict")
+	}
+	vo, ok := rv.(*canon.Object)
+	if !ok {
+		return fmt.Errorf("packaged report verdict is not an object")
+	}
+
+	if rp, ok := vo.Get("release_pass"); ok {
+		if b, ok := rp.(bool); ok && b != v.ReleasePass {
+			return fmt.Errorf("packaged report states release_pass=%v but re-evaluation derives %v: the capsule was modified after it was issued", b, v.ReleasePass)
+		}
+	}
+	if sub, ok := vo.Get("artifact_subject"); ok {
+		if s, ok := sub.(string); ok && s != "" && s != artifactDigest {
+			return fmt.Errorf("packaged report binds artifact %.12s but the capsule carries %.12s: the artifact was replaced after the report was written", s, artifactDigest)
+		}
+	}
+	if gd, ok := vo.Get("graph_digest"); ok {
+		if s, ok := gd.(string); ok && s != "" && s != v.GraphDigest {
+			return fmt.Errorf("packaged report binds graph %.12s but the capsule compiles to %.12s", s, v.GraphDigest)
+		}
+	}
+	if sd, ok := vo.Get("source_digest"); ok {
+		if s, ok := sd.(string); ok && s != "" && s != v.SourceDigest {
+			return fmt.Errorf("packaged report binds source %.12s but the capsule declares %.12s", s, v.SourceDigest)
+		}
+	}
+	// Per-state counts must agree exactly: a single flipped evidence state
+	// changes them, and the report cannot be silently partially updated.
+	if cv, ok := vo.Get("counts"); ok {
+		if co, ok := cv.(*canon.Object); ok {
+			for _, state := range ceir.AllStates {
+				rvv, ok := co.Get(state)
+				if !ok {
+					continue
+				}
+				n, ok := rvv.(interface{ Int64() (int64, error) })
+				if !ok {
+					continue
+				}
+				got, err := n.Int64()
+				if err != nil {
+					continue
+				}
+				if got != v.Counts[state] {
+					return fmt.Errorf("packaged report counts %d %s evidence record(s) but re-evaluation finds %d: the capsule was modified after it was issued", got, state, v.Counts[state])
+				}
+			}
+		}
+	}
+	return nil
 }

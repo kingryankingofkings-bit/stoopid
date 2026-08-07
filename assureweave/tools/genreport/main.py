@@ -19,6 +19,7 @@ def main():
     corpus = load("validation/raw/corpus-endpoints.json")
     mut = load("validation/raw/mutation-detail.json")
     bench = load("validation/raw/benchmark-samples.json")
+    g16 = load("validation/g16/disposition.json")
     ep = corpus["endpoints"]
 
     out = []
@@ -115,6 +116,27 @@ def main():
     w("Three clean roots produced byte-identical binary, `awtool`, OCI image")
     w("layout, and source archive.\n")
 
+    w("## Independent validation (G-16)\n")
+    w(f"An independent pass attacked candidate `{g16['candidate_attacked']}` and")
+    w(f"returned **VERDICT: {g16['verdict']}** with")
+    w(f"**{g16['wrong_passes_obtained']} wrong passes**. That candidate is")
+    w(f"**{g16['candidate_disposition']}** and retained unmodified at")
+    w(f"`{g16['retained_failed_candidate']}`. Full record:")
+    w(f"[{g16['record']}]({g16['record'].replace('validation/', '')}).\n")
+    w("| Defect | Severity | Disposition | Finding |")
+    w("|---|---|---|---|")
+    for d in g16["defects"]:
+        w(f"| {d['id']} | {d['severity']} | {d['disposition'].replace('_', ' ')} "
+          f"| {d['summary']} |")
+    w("")
+    w("The critical finding is not a bug that was fixed; it is a boundary that")
+    w("was being overstated. A capsule is an unsigned self-describing document,")
+    w("so `check` establishes internal consistency and binding to the bytes the")
+    w("capsule carries — not authenticity. Every attack the validator ran is")
+    w(f"now a regression test in `{g16['regression_suite']}`. The overclaims it")
+    w("found were corrected in the README, the tutorial, the threat model,")
+    w("`docs/limitations.md`, and the `check` verdict text itself.\n")
+
     w("## Known gaps\n")
     w("1. **Browser coverage is Chromium-only** (ADR-004). The pinned Playwright")
     w("   image supplying Firefox and WebKit cannot be pulled in this")
@@ -124,7 +146,12 @@ def main():
     w("   available rather than the specified v2.12.2, and `govulncheck` was")
     w("   unavailable; the vulnerability gate reports the dependency inventory it")
     w("   actually verified rather than asserting a scan that did not run.\n")
-    w("Neither gap is waived. Both cap the status at Release candidate.\n")
+    w("3. **Capsules are unsigned** (G-16 DEFECT-1). Verification is unkeyed, so")
+    w("   a bearer who rewrites an entire capsule consistently cannot be")
+    w("   detected from inside it. For a capsule from an untrusted source, use")
+    w("   `check --artifact <independently-obtained-bytes>`. Detached signing is")
+    w("   future work, not a shipped control.\n")
+    w("No gap is waived. All three cap the status at Release candidate.\n")
 
     w("## Raw evidence\n")
     w("Every gate's exact command, exit status, duration, and bounded output are")

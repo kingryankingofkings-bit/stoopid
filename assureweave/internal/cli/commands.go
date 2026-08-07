@@ -692,6 +692,11 @@ func (g *Global) cmdCheck(args []string) error {
 		"release_pass":   code == ExitOK,
 		"class":          codeName[code],
 		"message":        msg,
+		// State the scope of the verdict in the machine output too, so a
+		// consumer cannot read more into release_pass than it establishes.
+		"established":                   "internal consistency of this capsule and binding of its evidence to the artifact bytes it carries",
+		"not_established":               "authenticity: a capsule is unsigned, so a bearer can rewrite it and reseal",
+		"artifact_compared_out_of_band": artifactPath != "",
 	}
 	if res != nil && res.Verdict != nil {
 		doc["verdict"] = res.Verdict.Value()
@@ -704,6 +709,16 @@ func (g *Global) cmdCheck(args []string) error {
 	} else {
 		if code == ExitOK {
 			_, _ = fmt.Fprintf(g.Stdout, "check: RELEASE PASS (artifact %.16s)\n", res.ArtifactDigest)
+			if artifactPath == "" {
+				_, _ = fmt.Fprintln(g.Stdout, "  established: this capsule is internally consistent and its evidence")
+				_, _ = fmt.Fprintln(g.Stdout, "  binds to the artifact bytes it carries.")
+				_, _ = fmt.Fprintln(g.Stdout, "  NOT established: that this capsule is the one its issuer produced. A")
+				_, _ = fmt.Fprintln(g.Stdout, "  capsule is unsigned; for one obtained from an untrusted source, compare")
+				_, _ = fmt.Fprintln(g.Stdout, "  against independently obtained bytes: check CAPSULE --artifact FILE")
+			} else {
+				_, _ = fmt.Fprintln(g.Stdout, "  established: internal consistency, and the packaged artifact matches")
+				_, _ = fmt.Fprintln(g.Stdout, "  the independently supplied bytes byte for byte.")
+			}
 		} else {
 			_, _ = fmt.Fprintf(g.Stdout, "check: NOT PASSING [%s] %s\n", codeName[code], msg)
 		}

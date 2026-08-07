@@ -50,17 +50,35 @@ same.
 ## Reading the results
 
 ```
-validation/raw/environment.json      # the machine the gates ran on
-validation/raw/G-05-corpus.json      # EP-01..EP-05 with per-family matrices
-validation/raw/G-06-mutation.json    # every mutant, killed or surviving
-validation/raw/G-10-benchmark.json   # every performance sample
-validation/raw/gate-summary.json     # which gates ran, which passed
-validation/raw/logs/<gate>.stdout    # raw output, per gate
+validation/raw/environment.json        # the machine the gates ran on
+validation/raw/G-<id>-<gate>.json      # one record per gate: argv, exit, seconds
+validation/raw/corpus-endpoints.json   # EP-01..EP-05 with per-family matrices
+validation/raw/mutation-detail.json    # every mutant, killed or surviving
+validation/raw/benchmark-samples.json  # every performance sample
+validation/raw/gate-summary.json       # which gates ran, which passed
+validation/raw/logs/<gate>.stdout      # raw output, per gate
+validation/g16/                        # the independent pass and its disposition
 ```
 
 A gate with no result file is reported as **not run**. Absence is never
 treated as a pass, and the summary generator cannot invent or overwrite a raw
 result.
+
+## G-16, the independent pass
+
+G-16 is not a self-check. An independent validator works from the
+requirements and the product's public behavior, attacks the frozen candidate,
+and may reject it. It did: the first candidate,
+`dist/rejected-599e802cfcf6904c`, was **falsified** and is retained unmodified
+as evidence. The finding, every defect, and its disposition are in
+[../validation/g16/G-16-independent-pass.md](../validation/g16/G-16-independent-pass.md).
+
+The core result is worth stating plainly, because it changed what this
+product claims: a capsule is an unsigned, self-describing document, so `check`
+establishes internal consistency and binding to the bytes the capsule
+carries — **not authenticity**. Every attack the validator ran is now a
+regression test under `tests/forgery/`, executed by the
+`G-16-forgery-regression` gate on every verification run.
 
 ## Honest gaps in the reference environment
 

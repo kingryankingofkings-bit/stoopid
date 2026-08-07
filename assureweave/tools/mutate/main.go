@@ -42,11 +42,24 @@ var criticalIdents = []string{
 	"EvidenceType", "GraphDigest", "SourceDigest", "ReleasePass", "Critical",
 }
 
+// workDir is an isolated copy of the repository that mutations are applied
+// to. The working tree is never modified: a concurrent build during a
+// mutation run would otherwise silently embed a mutant (G-16 HAZARD).
+var workDir string
+
 func main() {
 	pkgs := flag.String("packages", "internal/canon,internal/ceir,internal/graph,internal/policy,internal/capsule", "comma-separated packages")
 	out := flag.String("out", "validation/raw/G-06-mutation.json", "result path")
 	limit := flag.Int("limit", 40, "maximum mutants per package")
 	flag.Parse()
+
+	var err error
+	workDir, err = isolateTree()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "mutate: could not isolate the source tree:", err)
+		os.Exit(1)
+	}
+	defer func() { _ = os.RemoveAll(workDir) }()
 
 	var all []mutant
 	for _, pkg := range strings.Split(*pkgs, ",") {
@@ -123,7 +136,7 @@ func main() {
 }
 
 func mutatePackage(pkg string, limit int) ([]mutant, error) {
-	files, err := filepath.Glob(filepath.Join(pkg, "*.go"))
+	files, err := filepath.Glob(filepath.Join(workDir, pkg, "*.go"))
 	if err != nil {
 		return nil, err
 	}
@@ -313,6 +326,7 @@ func runTests(pkg string) (killed bool, detail string) {
 	ctx, cancel := timeoutCtx(120 * time.Second)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, "go", "test", "-count=1", "./"+pkg+"/...")
+	cmd.Dir = workDir
 	out, err := cmd.CombinedOutput()
 	if err != nil {
 		d := strings.TrimSpace(string(out))

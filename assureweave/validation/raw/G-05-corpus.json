@@ -1,15 +1,15 @@
 {
   "command": "go run ./tools/corpusgate --corpus testdata/corpus --out validation/raw/corpus-endpoints.json",
   "duration_seconds": 2,
-  "ended_at": "2026-08-07T14:21:38Z",
+  "ended_at": "2026-08-07T14:58:13Z",
   "exit_status": 0,
   "gate": "G-05-corpus",
   "pass": true,
   "schema_version": "1.0",
-  "started_at": "2026-08-07T14:21:36Z",
+  "started_at": "2026-08-07T14:58:11Z",
   "stderr_path": "validation/raw/logs/G-05-corpus.stderr",
   "stderr_tail": "",
   "stdout_path": "validation/raw/logs/G-05-corpus.stdout",
-  "stdout_tail": "EP-01 critical:   64/64  PASS\nEP-02 overall:    160/160 (100.0%) PASS\n      P-01       40/40 (100.0%)\n      P-02       40/40 (100.0%)\n      P-03       40/40 (100.0%)\n      P-04       40/40 (100.0%)\nEP-03 false rej:  0/81  PASS\nEP-04 ablation:   4 families >=25pt  PASS\nEP-05 baseline:   2 families >=20pt lift, 0 regressions  PASS\n\nper-mode detection by family (percent):\nmode                  P-01    P-02    P-03    P-04\nfull                   100     100     100     100\nci_only                 50      12      12      65\nlink_only               25     100      25      52\nprovenance_only          0       0      38      25\nunbound_evidence        88     100      38      78\n",
+  "stdout_tail": "EP-01 critical:   64/64  PASS\nEP-02 overall:    160/160 (100.0%) PASS\n      P-01       40/40 (100.0%)\n      P-02       40/40 (100.0%)\n      P-03       40/40 (100.0%)\n      P-04       40/40 (100.0%)\nEP-03 false rej:  0/81  PASS\nEP-04 ablation:   4 families >=25pt  PASS\nEP-05 baseline:   2 families >=20pt lift, 0 regressions  PASS\n\nper-mode detection by family (percent):\nmode                  P-01    P-02    P-03    P-04\nfull                   100     100     100     100\nci_only                 50      12      12      65\nlink_only               25     100      25      52\nprovenance_only          0       0      38      25\nunbound_evidence        82     100      38      78\n",
   "working_directory": "/home/user/stoopid/assureweave"
 }

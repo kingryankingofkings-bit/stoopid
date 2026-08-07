@@ -27,6 +27,7 @@ invents or overwrites them.
 | Functional | `test-unit` `test-contract` `test-property` `test-metamorphic` `test-e2e` |
 | Central mechanism | `corpus-gate` (EP-01…EP-05) |
 | Robustness | `fuzz` `mutation` `race` `test-adversarial` |
+| Forgery regression | `test-forgery` (every attack from the G-16 independent pass) |
 | Isolation and privacy | `test-os-authorization` `audit-no-listener` `test-privacy` |
 | Supply chain | `vuln` `secrets` `licenses` `sbom-check` |
 | Reliability | `test-lifecycle` `test-degraded` `test-interrupt` `test-corruption` |

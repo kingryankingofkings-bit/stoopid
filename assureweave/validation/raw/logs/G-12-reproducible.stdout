@@ -1,6 +1,10 @@
 == three-root reproducible build ==
-  binary      : identical across 3 clean roots (610093fe5f1c38d524fe93cbbac905651d529f0382fdbce46f116188437c1ff1)
-  awtool      : identical across 3 clean roots (13101345a628cb5dd5a06859da1fd02ff84843b10bcee87237ca5410b2767eb1)
-  oci layout  : identical across 3 clean roots (9d7156bd4acb82973e5de9f190924c75b599000735964bcef14d8b7def634cd8)
-  source tar  : identical across 3 clean roots (22d8ed9b6e72d7f60f01a4da756decffa926023f4a88d057a9433b9ea950ce8a)
-EP-06: byte-identical across three clean roots
+  binary      : identical across 3 clean roots (43bd21f11b8c13ae87cc052cd368011ec7d45a2ee055a8af399381ba9a7fda06)
+  awtool      : identical across 3 clean roots (3cbecc8c7b61aad72eeaa51961fef0e13451e5316c8b1eab7194f78ca1956b65)
+  oci layout  : identical across 3 clean roots (f54c9d2b9734c0348cddcc198e0c1e4697b42e94c1638626e984a84a1a08687e)
+  source tar  : identical across 3 clean roots (fa8304a42059466686db13882ad1063ed8ca8fb9541e6239adebccc9ad91aada)
+== distributed artifact comparison ==
+  distributed binary: 53d6f7bbc0c027b6429ba8d52c21346493bbd1deb3ac9023f80f7e01bb271efb
+  clean-room build:   43bd21f11b8c13ae87cc052cd368011ec7d45a2ee055a8af399381ba9a7fda06
+FAIL: the distributed binary is not what this source produces
+EP-06 FAILED: unexplained byte difference

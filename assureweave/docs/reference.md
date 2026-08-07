@@ -12,7 +12,7 @@ configuration fields, limits, and evidence states.
 | `assureweave compile --contract FILE [--out FILE]` | Builds the typed DAG, checks totality, writes the canonical lock. No execution. | The graph is valid and the lock is written |
 | `assureweave verify --lock FILE [--jobs 1..8] [--only IDS] [--fail-fast] [--events FILE]` | Executes source-stage obligations in the constrained runner. | Every selected obligation passed |
 | `assureweave pack --lock FILE [--artifact FILE] --out FILE` | Runs package-stage obligations against the exact packaged bytes and writes the capsule. | The capsule was written and release gates pass |
-| `assureweave check CAPSULE [--artifact FILE] [--explain]` | Fully offline re-verification. Never executes, loads plugins, or connects. | `release_pass=true` |
+| `assureweave check CAPSULE [--artifact FILE] [--explain]` | Fully offline re-verification. Never executes, loads plugins, or connects. Establishes internal consistency and binding to the bytes the capsule carries; **pass `--artifact` with independently obtained bytes to defeat artifact substitution** for a capsule from an untrusted source. It does not establish authenticity — see [limitations](limitations.md). | `release_pass=true` |
 | `assureweave diff OLD NEW` | Typed comparison of two capsules. | The comparison completed (differences do not fail) |
 | `assureweave ablate --validation-mode --corpus DIR [--out FILE]` | Validation-only weakened modes on a digest-frozen corpus. | The experiment completed |
 | `assureweave doctor [--runner-image REF]` | Diagnoses OS, CPU, workspace, engine, image, and isolation. | Every P0 capability is available |

@@ -45,6 +45,7 @@ help:
 	@echo "         race test-adversarial test-os-authorization audit-no-listener"
 	@echo "         vuln secrets licenses sbom-check reproducible test-install"
 	@echo "         test-lifecycle test-interrupt test-degraded test-corruption"
+	@echo "         test-forgery (G-16 regression suite)"
 	@echo "         benchmark-gate corpus-gate docs-check test-release-artifacts"
 
 # ---------------------------------------------------------------- bootstrap
@@ -153,6 +154,10 @@ mutation: build
 test-adversarial: build runner-image
 	$(call gate,G-06-adversarial,tools/run-e2e.sh ./tests/adversarial/...)
 
+.PHONY: test-forgery
+test-forgery: build runner-image
+	$(call gate,G-16-forgery-regression,tools/run-e2e.sh ./tests/forgery/...)
+
 .PHONY: test-os-authorization
 test-os-authorization:
 	$(call gate,G-07-os-authorization,$(GO) test -count=1 -run 'Permission|Private|Lock|Outside' ./internal/store/...)
@@ -186,8 +191,10 @@ sbom: build
 sbom-check: sbom
 	$(call gate,G-08-sbom,$(GO) run ./tools/gensbom --dist $(DIST) --version $(VERSION) --verify $(DIST)/sbom.spdx.json)
 
+# Depends on release: the gate compares the clean-room builds against the
+# distributed binary, which must be the one this source actually produced.
 .PHONY: reproducible
-reproducible:
+reproducible: release
 	$(call gate,G-12-reproducible,tools/reproducible.sh $(VERSION))
 
 .PHONY: test-install
@@ -256,7 +263,8 @@ test-release-artifacts: release
 
 .PHONY: checksums
 checksums:
-	@cd $(DIST) && sha256sum $$(ls -1 | grep -v '^SHA256SUMS$$' | sort) > SHA256SUMS
+	@cd $(DIST) && find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%P\n' \
+		| LC_ALL=C sort | xargs -r sha256sum > SHA256SUMS
 	@echo "checksums written to $(DIST)/SHA256SUMS"
 
 # ------------------------------------------------------- release verification
@@ -269,12 +277,17 @@ verify-release:
 	@$(MAKE) --no-print-directory trace format-check lint typecheck sast
 	@$(MAKE) --no-print-directory test-unit test-contract test-property test-metamorphic
 	@$(MAKE) --no-print-directory test-e2e test-adversarial test-lifecycle test-degraded
-	@$(MAKE) --no-print-directory test-interrupt test-corruption test-privacy
+	@$(MAKE) --no-print-directory test-interrupt test-corruption test-privacy test-forgery
 	@$(MAKE) --no-print-directory race fuzz mutation
 	@$(MAKE) --no-print-directory test-os-authorization audit-no-listener
 	@$(MAKE) --no-print-directory vuln secrets licenses sbom-check
-	@$(MAKE) --no-print-directory corpus-gate benchmark-gate reproducible
+	@$(MAKE) --no-print-directory corpus-gate benchmark-gate
 	@$(MAKE) --no-print-directory release test-install test-release-artifacts
+	# reproducible runs after release: it compares three clean-room builds
+	# against the binary that was actually just packaged, so it must not run
+	# against a distribution left over from a previous invocation (G-16
+	# DEFECT-4; the comparison is worthless if the target is stale).
+	@$(MAKE) --no-print-directory reproducible
 	@$(MAKE) --no-print-directory package-audit docs-check docs-test
 	@$(MAKE) --no-print-directory test-browser test-a11y test-visual
 	@$(GO) run ./tools/gatesummary --raw $(VAL) --out $(VAL)/gate-summary.json

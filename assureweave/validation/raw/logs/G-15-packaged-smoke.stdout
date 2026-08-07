@@ -12,12 +12,17 @@ version json ok: 1.0.0
 == OCI image layout ==
 blobs/
 blobs/sha256/
-blobs/sha256/0e8bfa786bd7458c099e39cb75431cb0dfdf6db482ae7548f5f315859b023c33
-blobs/sha256/4eb23a0dca49efabb875cfdb35e849ff962f9642e50d4cf16a441e3caf2032cc
-blobs/sha256/7e949371efef82fac077a9e197f559efeb609f38437b6b9770d49b48b2c09fbd
-oci index valid; manifest digest sha256:7e949371efef8
+blobs/sha256/599d5c158e422aa6cf4908b339afe0fee985b20eef19bf09b2e689ac381a3bc1
+blobs/sha256/9d291320ab4200859f2029b2d2de1c2dbcc4eaef3603feaab66707f0bfb01302
+blobs/sha256/e560b561f557204902a621e7f2a1a8f21f8e8ee0db34e3b3a28437ff903685cb
+oci index valid; manifest digest sha256:e560b561f5572
 == SBOM ==
 SPDX 3.0.1 valid; 5 file entries
 == example capsule (offline, from packaged bytes) ==
 check: RELEASE PASS (artifact 7a5b2a94c3223b2e)
+  established: this capsule is internally consistent and its evidence
+  binds to the artifact bytes it carries.
+  NOT established: that this capsule is the one its issuer produced. A
+  capsule is unsigned; for one obtained from an untrusted source, compare
+  against independently obtained bytes: check CAPSULE --artifact FILE
 packaged capsule verified offline from distributed bytes

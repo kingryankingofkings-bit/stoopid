@@ -14,6 +14,26 @@ bytes in the capsule.**
 
 ## What a passing capsule does not mean
 
+- **Not authenticated.** This is the first thing to know. A capsule is an
+  unsigned, self-describing document. Every digest inside it — manifest
+  entries, the two-phase self-digest, the checksums file — is unkeyed, so a
+  bearer who controls the file can replace the artifact, edit the evidence,
+  and recompute all of them. `check` cross-checks the packaged report against
+  its re-derived verdict, which catches incomplete forgeries, but no unsigned
+  document can resist a bearer who rewrites all of it consistently. **For a
+  capsule from a source you do not trust, verify with `check CAPSULE
+  --artifact <bytes you obtained independently>`**, which is out-of-band and
+  defeats substitution. Detached signing is future work and is deliberately
+  not claimed here. This limitation was found by the independent validation
+  pass; see `validation/g16/G-16-independent-pass.md`.
+- **`check` trusts each evidence record's declared state.** It re-derives the
+  *verdict* — recompiling the graph, recomputing every digest, re-applying
+  freshness, typing, contradiction, and binding rules — but it does not
+  re-run each obligation's oracle against the raw output the capsule
+  retains. Re-running the retained-input oracles is identified hardening that
+  is **not implemented**; it is described, with the reason, in the
+  independent-pass record. It would not change the point above: a bearer who
+  rewrites a capsule consistently can rewrite the raw blobs too.
 - **Not proof of correctness.** AssureWeave checks the claims you declared.
   A claim you did not write is not checked. A vacuous oracle — one that
   passes without testing anything real — passes as declared. Contract review
