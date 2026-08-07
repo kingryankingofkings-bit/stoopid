@@ -1,15 +1,15 @@
 {
   "command": "tools/reproducible.sh 1.0.0",
   "duration_seconds": 4,
-  "ended_at": "2026-08-07T23:44:41Z",
-  "exit_status": 0,
+  "ended_at": "2026-08-07T23:50:47Z",
+  "exit_status": 1,
   "gate": "G-12-reproducible",
-  "pass": true,
+  "pass": false,
   "schema_version": "1.0",
-  "started_at": "2026-08-07T23:44:37Z",
+  "started_at": "2026-08-07T23:50:43Z",
   "stderr_path": "validation/raw/logs/G-12-reproducible.stderr",
   "stderr_tail": "",
   "stdout_path": "validation/raw/logs/G-12-reproducible.stdout",
-  "stdout_tail": "== three-root reproducible build ==\n  source under test: committed HEAD (3fbd8b3)\n  binary      : identical across 3 clean roots (dc34e6694ccdf0d11cd2952aaf595cb46c1f868060a13f13c33f21ae769c1ee5)\n  awtool      : identical across 3 clean roots (47d2451d1f78c7f51643bb6823851c890fcda16c37972e434c50f5d2f7f08874)\n  oci layout  : identical across 3 clean roots (98d6682fc42ec14aaba1972a8c987ab9805dd8f82cbfaac30200d91f619a5164)\n  source tar  : identical across 3 clean roots (b0515d7f274320beb366cbaf7b466e709de0a73749fbae5a1e89a1b5718552c8)\n== distributed artifact comparison ==\n  distributed binary matches the clean-room build (dc34e6694ccdf0d11cd2952aaf595cb46c1f868060a13f13c33f21ae769c1ee5)\n== provenance of the candidate ==\n  candidate is built from committed source\nEP-06: byte-identical across three clean roots, equal to the distributed\nbinary, and built from committed source\n",
+  "stdout_tail": "== three-root reproducible build ==\n  source under test: WORKING TREE (uncommitted changes present)\n  binary      : identical across 3 clean roots (7be633caf809d27596393ddc079633a70553a8d5b8138579095c94f69d03e12d)\n  awtool      : identical across 3 clean roots (47d2451d1f78c7f51643bb6823851c890fcda16c37972e434c50f5d2f7f08874)\n  oci layout  : identical across 3 clean roots (98d6682fc42ec14aaba1972a8c987ab9805dd8f82cbfaac30200d91f619a5164)\n  source tar  : identical across 3 clean roots (b8de272d766d58477ea9a64e4062da08e03b1700b88b149244ca066ca1d9e881)\n== distributed artifact comparison ==\n  distributed binary matches the clean-room build (7be633caf809d27596393ddc079633a70553a8d5b8138579095c94f69d03e12d)\n== provenance of the candidate ==\n  candidate is built from an uncommitted working tree\nFAIL: a release candidate must be built from committed source;\n      commit the working tree and re-run this gate\nEP-06 FAILED: see the failing section above\n",
   "working_directory": "/home/user/stoopid/assureweave"
 }

@@ -19,6 +19,18 @@ func TestCanonicalPermutationInvariant(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+		// The actual metamorphic property (FR-003): a twin with identical
+		// entries but every object's keys inserted in a shuffled order must
+		// canonicalize to the same bytes. Without this the test only proved
+		// idempotence of a single ordering and never exercised permutation.
+		twin := permuteKeys(r, obj)
+		c, err := Canonicalize(twin)
+		if err != nil {
+			t.Fatalf("case %d: permuted twin rejected: %v", i, err)
+		}
+		if !bytes.Equal(a, c) {
+			t.Fatalf("case %d: key permutation changed canonical bytes:\n%s\n%s", i, a, c)
+		}
 		// Re-decode and re-canonicalize: must be stable.
 		v, err := DecodeStrict(a, ContractLimits())
 		if err != nil {
@@ -28,6 +40,31 @@ func TestCanonicalPermutationInvariant(t *testing.T) {
 		if !bytes.Equal(a, b) {
 			t.Fatalf("case %d: canonical not stable:\n%s\n%s", i, a, b)
 		}
+	}
+}
+
+// permuteKeys deep-copies v, re-inserting each object's keys in a shuffled
+// order. Arrays keep their order -- element order is semantic and must not be
+// permuted; only object key order is non-significant.
+func permuteKeys(r *rand.Rand, v Value) Value {
+	switch t := v.(type) {
+	case *Object:
+		keys := t.Keys()
+		r.Shuffle(len(keys), func(i, j int) { keys[i], keys[j] = keys[j], keys[i] })
+		n := NewObject()
+		for _, k := range keys {
+			val, _ := t.Get(k)
+			n.Set(k, permuteKeys(r, val))
+		}
+		return n
+	case []Value:
+		out := make([]Value, len(t))
+		for i, e := range t {
+			out[i] = permuteKeys(r, e)
+		}
+		return out
+	default:
+		return v
 	}
 }
 

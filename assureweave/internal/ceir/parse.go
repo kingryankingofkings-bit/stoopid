@@ -757,6 +757,7 @@ func parseOracle(oo *obj, e *errs) Oracle {
 			if rt.BudgetMS < 100 || rt.BudgetMS > 600000 {
 				e.add("LIMIT", ro.path+"/budget_ms", "budget_ms must be 100..600000")
 			}
+			seenFault := map[string]bool{}
 			for j, fv := range ro.arr("fault_points", true) {
 				fo, ok := fv.(*canon.Object)
 				if !ok {
@@ -767,6 +768,18 @@ func parseOracle(oo *obj, e *errs) Oracle {
 				fp := FaultPoint{ID: fr.str("id", true), Kind: fr.str("kind", true), Target: fr.str("target", false)}
 				if fp.ID != "" && !ValidEntityID(fp.ID) {
 					e.add("BAD_ID", fr.path+"/id", "invalid entity id grammar")
+				}
+				// Fault-point IDs key the schedule-result map the recovery oracle
+				// evaluates; a duplicate would silently mask another schedule's
+				// observation (last write wins), and "NORMAL" is reserved for the
+				// unfaulted schedule, so a collision there would shadow it.
+				if fp.ID != "" {
+					if fp.ID == "NORMAL" {
+						e.add("BAD_ID", fr.path+"/id", "fault point id %q is reserved for the normal schedule", fp.ID)
+					} else if seenFault[fp.ID] {
+						e.add("DUPLICATE_SET_ENTRY", fr.path+"/id", "duplicate fault point id %q", fp.ID)
+					}
+					seenFault[fp.ID] = true
 				}
 				if fp.Kind != "" && !faultKinds[fp.Kind] {
 					e.add("BAD_ENUM", fr.path+"/kind", "expected interrupt_action|corrupt_input")

@@ -1,9 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 // Package runner executes compiled obligations in the constrained local OCI
 // container (M-05): direct argv, no shell, network denied, nonroot, caps
-// dropped, read-only source, bounded writable mounts, resource and output
-// limits, timeout process-tree kill, and the narrow two-retry engine-start
-// policy (RL-007). There is no host execution fallback.
+// dropped, read-only source, resource and output limits, timeout
+// process-tree kill, and the narrow two-retry engine-start policy (RL-007).
+// There is no host execution fallback.
+//
+// Writable mounts: the /work tmpfs is size-bounded (Command.TmpfsBytes); the
+// /out and /state bind mounts are not disk-quota'd, so a pinned image can fill
+// the host filesystem there. A produced artifact is size-checked at collection
+// (MaxArtifactBytes), but the raw mount is not, which is a documented
+// limitation rather than an enforced bound.
 package runner
 
 import (
