@@ -22,48 +22,48 @@ gate result for the full enumeration.
 ## Gate results
 
 - Gates run **38**, passed **38**, failed **0**
-- Total wall time **231 s** against the declared 2,700 s budget
+- Total wall time **226 s** against the declared 2,700 s budget
 
 | Gate | Result | Seconds |
 |---|---|---:|
-| G-01-environment | PASS | 1 |
-| G-02-trace | PASS | 0 |
+| G-01-environment | PASS | 2 |
+| G-02-trace | PASS | 1 |
 | G-03-format | PASS | 0 |
-| G-03-lint | PASS | 1 |
+| G-03-lint | PASS | 6 |
 | G-03-sast | PASS | 1 |
-| G-03-typecheck | PASS | 0 |
+| G-03-typecheck | PASS | 1 |
 | G-04-contract | PASS | 1 |
-| G-04-e2e | PASS | 28 |
+| G-04-e2e | PASS | 25 |
 | G-04-metamorphic | PASS | 1 |
-| G-04-property | PASS | 1 |
-| G-04-unit | PASS | 3 |
+| G-04-property | PASS | 0 |
+| G-04-unit | PASS | 4 |
 | G-05-corpus | PASS | 1 |
-| G-06-adversarial | PASS | 23 |
+| G-06-adversarial | PASS | 17 |
 | G-06-fuzz | PASS | 95 |
-| G-06-mutation | PASS | 13 |
-| G-06-race | PASS | 2 |
+| G-06-mutation | PASS | 11 |
+| G-06-race | PASS | 9 |
 | G-07-no-listener | PASS | 0 |
 | G-07-os-authorization | PASS | 0 |
-| G-07-privacy | PASS | 3 |
-| G-08-licenses | PASS | 0 |
+| G-07-privacy | PASS | 2 |
+| G-08-licenses | PASS | 1 |
 | G-08-sbom | PASS | 0 |
-| G-08-secrets | PASS | 1 |
+| G-08-secrets | PASS | 0 |
 | G-08-vuln | PASS | 0 |
 | G-09-corruption | PASS | 3 |
-| G-09-degraded | PASS | 1 |
+| G-09-degraded | PASS | 0 |
 | G-09-interrupt | PASS | 16 |
-| G-09-lifecycle | PASS | 8 |
-| G-10-benchmark | PASS | 13 |
-| G-11-a11y | PASS | 1 |
-| G-11-browser | PASS | 2 |
-| G-11-visual | PASS | 2 |
-| G-12-reproducible | PASS | 5 |
-| G-13-install | PASS | 1 |
+| G-09-lifecycle | PASS | 7 |
+| G-10-benchmark | PASS | 9 |
+| G-11-a11y | PASS | 2 |
+| G-11-browser | PASS | 1 |
+| G-11-visual | PASS | 1 |
+| G-12-reproducible | PASS | 6 |
+| G-13-install | PASS | 0 |
 | G-14-docs | PASS | 0 |
 | G-14-docs-test | PASS | 1 |
 | G-15-package-audit | PASS | 0 |
 | G-15-packaged-smoke | PASS | 0 |
-| G-16-forgery-regression | PASS | 3 |
+| G-16-forgery-regression | PASS | 2 |
 
 ## Central mechanism (G-05)
 
@@ -82,7 +82,7 @@ Corpus digest `8d3e9f23f86704e5`, evaluated 2026-08-07T12:00:00Z.
   - P-03: full 100%, largest drop 88 points under `ci_only`
   - P-04: full 100%, largest drop 75 points under `provenance_only`
 - **EP-05** baseline lift: **2** families gain ≥20 points, 0 regressions — PASS
-  - P-01: full 100% vs strongest baseline `unbound_evidence` 83% = +18 points
+  - P-01: full 100% vs strongest baseline `unbound_evidence` 85% = +15 points
   - P-02: full 100% vs strongest baseline `link_only` 100% = +0 points
   - P-03: full 100% vs strongest baseline `provenance_only` 38% = +63 points
   - P-04: full 100% vs strongest baseline `unbound_evidence` 78% = +23 points
@@ -95,7 +95,7 @@ Per-mode detection by family (percent of invalid cases detected):
 | `ci_only` | 50 | 13 | 13 | 65 |
 | `link_only` | 25 | 100 | 25 | 53 |
 | `provenance_only` | 0 | 0 | 38 | 25 |
-| `unbound_evidence` | 83 | 100 | 38 | 78 |
+| `unbound_evidence` | 85 | 100 | 38 | 78 |
 
 The gap between the `full` row and every other row is the measured
 contribution of the shared primitive. Every mode reads the same recorded
@@ -115,9 +115,9 @@ detection, those rows would be equal.
 
 | Requirement | Measurement | Threshold | Result |
 |---|---|---|---|
-| PR-001 | p50 174 / p95 189 / max 192 ms | p95 < 500 | PASS |
-| PR-002 | live heap 38 MiB | < 256 MiB | PASS |
-| PR-003 | p50 774 / p95 824 / max 990 ms | p95 < 30000 | PASS |
+| PR-001 | p50 135 / p95 150 / max 155 ms | p95 < 500 | PASS |
+| PR-002 | live heap 46 MiB | < 256 MiB | PASS |
+| PR-003 | p50 581 / p95 653 / max 654 ms | p95 < 30000 | PASS |
 
 All samples are published in `validation/raw/benchmark-samples.json`.
 
@@ -128,21 +128,16 @@ layout, and source archive.
 
 ## Independent validation (G-16)
 
-An independent pass attacked candidate `frozen-3666a5aa8cf686bb` and
-returned **VERDICT: FALSIFIED** with
-**2 wrong passes**. That candidate is
-**rejected**.
-Retention: by reference: rebuilding commit 2bf6eb3 reproduces inventory digest 3666a5aa8cf686bb byte-for-byte (G-12). No directory copy is retained; dist/ is gitignored and was never distributable.
+An independent pass attacked candidate `working candidate after the six CI-found defect fixes` and
+returned **VERDICT: NO NEW WRONG PASS** with
+**0 wrong passes**. That candidate is
+**retained**.
+Retention: not applicable: no candidate was falsified in this pass
 Full record:
-[validation/g16/G-16-independent-pass-2.md](g16/G-16-independent-pass-2.md).
+[validation/g16/G-16-independent-pass-3.md](g16/G-16-independent-pass-3.md).
 
 | Defect | Severity | Disposition | Finding |
 |---|---|---|---|
-| DEFECT-6 | high | Fixed. Every declared value must be pinned by its dossier row; the declared id set must equal the set the dossier requires; every deviation must cite an ADR that exists. | G-01 re-derived its verdict from docs/declared-pins.json without authenticating it against the dossier, so the declaration could be edited to describe the environment rather than the requirement. |
-| W-1 | high | Fixed by dossier anchoring of the declared value itself. | Editing a declared pin value to the version this environment ships turned a deviation into a MATCH; the report's standfirst fell from 7 of 7 deviations to 5 of 7. |
-| W-2 | high | Fixed by requiring the declared id set to equal the dossier's stated required set. | Deleting the govulncheck entry erased the absent vulnerability scanner from the tally; the report then claimed conformance over a smaller universe without naming what was removed. |
-| DEFECT-7 | medium | Fixed. requires oci layout load is now declared in the capability floor and checked by G-01, which names the requirement and the daemon.json setting that satisfies it. The workflow enables the containerd image store before the gates run. | G-01's capability floor did not check that the engine can load an OCI layout. The runner image is built as an OCI layout and loaded with `docker load`, which only accepts one when the engine uses the containerd image store. A runner on the classic store satisfied every declared line of the floor -- docker reachable, isolation controls present -- and still could not build the product, failing deep inside the build with a bare tmp-path error. |
-| DEFECT-8 | medium | Fixed. The phantom path is removed from the M-11 mapping and the stray empty directory deleted. A clean checkout now reports 109 requirements mapped, 0 errors. | G-02 mapped module M-11 to a path `build` that nothing in the Makefile or tools/ ever writes or reads. The directory existed only as leftover state in a working tree that had run a build, and git cannot track an empty directory, so it was absent from every clean checkout. G-02 passed locally and failed in any fresh clone -- meaning the traceability gate had never actually passed in a clean checkout. |
 
 The critical finding is not a bug that was fixed; it is a boundary that
 was being overstated. A capsule is an unsigned self-describing document,

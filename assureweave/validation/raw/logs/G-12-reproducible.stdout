@@ -1,9 +1,9 @@
 == three-root reproducible build ==
-  source under test: committed HEAD (e3b4c75)
+  source under test: committed HEAD (f02a746)
   binary      : identical across 3 clean roots (5417139d3fd19daf13464f0c519119a7a06429a60b488befccd62bc7d47ebf1f)
   awtool      : identical across 3 clean roots (47d2451d1f78c7f51643bb6823851c890fcda16c37972e434c50f5d2f7f08874)
   oci layout  : identical across 3 clean roots (98d6682fc42ec14aaba1972a8c987ab9805dd8f82cbfaac30200d91f619a5164)
-  source tar  : identical across 3 clean roots (fcb052dae2fae1f641a9bbc07991e31c3b4503b33de76c443c1a74071919ff9b)
+  source tar  : identical across 3 clean roots (6dd4db1b8f52bb92135321d29e44d7d0c5e5d618779e0e4d70ef9051ac158a03)
 == distributed artifact comparison ==
   distributed binary matches the clean-room build (5417139d3fd19daf13464f0c519119a7a06429a60b488befccd62bc7d47ebf1f)
 == provenance of the candidate ==
