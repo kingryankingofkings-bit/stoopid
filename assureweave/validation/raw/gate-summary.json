@@ -18,21 +18,21 @@
     },
     {
       "command": "tools/lint.sh",
-      "duration_seconds": 1,
+      "duration_seconds": 5,
       "exit_status": 0,
       "gate": "G-03-lint",
       "pass": true
     },
     {
       "command": "tools/sast.sh",
-      "duration_seconds": 1,
+      "duration_seconds": 0,
       "exit_status": 0,
       "gate": "G-03-sast",
       "pass": true
     },
     {
       "command": "go build ./...",
-      "duration_seconds": 1,
+      "duration_seconds": 2,
       "exit_status": 0,
       "gate": "G-03-typecheck",
       "pass": true
@@ -46,14 +46,14 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/pop/...",
-      "duration_seconds": 27,
+      "duration_seconds": 37,
       "exit_status": 0,
       "gate": "G-04-e2e",
       "pass": true
     },
     {
       "command": "go test -count=1 -run Metamorphic|Determinis|Canonical|Locale ./internal/... ./tests/...",
-      "duration_seconds": 1,
+      "duration_seconds": 2,
       "exit_status": 0,
       "gate": "G-04-metamorphic",
       "pass": true
@@ -67,7 +67,7 @@
     },
     {
       "command": "go test -count=1 ./internal/...",
-      "duration_seconds": 4,
+      "duration_seconds": 6,
       "exit_status": 0,
       "gate": "G-04-unit",
       "pass": true
@@ -81,35 +81,35 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/adversarial/...",
-      "duration_seconds": 22,
+      "duration_seconds": 27,
       "exit_status": 0,
       "gate": "G-06-adversarial",
       "pass": true
     },
     {
       "command": "tools/fuzz.sh",
-      "duration_seconds": 94,
+      "duration_seconds": 96,
       "exit_status": 0,
       "gate": "G-06-fuzz",
       "pass": true
     },
     {
       "command": "go run ./tools/mutate --packages internal/canon",
-      "duration_seconds": 14,
+      "duration_seconds": 17,
       "exit_status": 0,
       "gate": "G-06-mutation",
       "pass": true
     },
     {
       "command": "env CGO_ENABLED=1 go test -count=1 -race ./internal/store/... ./internal/runner/... ./internal/canon/...",
-      "duration_seconds": 2,
+      "duration_seconds": 7,
       "exit_status": 0,
       "gate": "G-06-race",
       "pass": true
     },
     {
       "command": "tools/audit-no-listener.sh dist/assureweave",
-      "duration_seconds": 1,
+      "duration_seconds": 0,
       "exit_status": 0,
       "gate": "G-07-no-listener",
       "pass": true
@@ -144,7 +144,7 @@
     },
     {
       "command": "tools/secret-scan.sh",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-08-secrets",
       "pass": true
@@ -158,14 +158,14 @@
     },
     {
       "command": "go test -count=1 -run Corrupt|Tamper|Quarantine|Bomb|Traversal ./internal/...",
-      "duration_seconds": 3,
+      "duration_seconds": 8,
       "exit_status": 0,
       "gate": "G-09-corruption",
       "pass": true
     },
     {
       "command": "tools/run-e2e.sh ./tests/degraded/...",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-09-degraded",
       "pass": true
@@ -179,42 +179,42 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/lifecycle/...",
-      "duration_seconds": 9,
+      "duration_seconds": 13,
       "exit_status": 0,
       "gate": "G-09-lifecycle",
       "pass": true
     },
     {
       "command": "go run ./tools/bench --aw dist/assureweave --image sha256:3f8ec6d9ffd896ac118a26b0488598f3deea958b8e6a07b65b4106e4dc5b588a --out validation/raw/benchmark-samples.json",
-      "duration_seconds": 13,
+      "duration_seconds": 15,
       "exit_status": 0,
       "gate": "G-10-benchmark",
       "pass": true
     },
     {
       "command": "tools/browser-test.sh a11y",
-      "duration_seconds": 2,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-11-a11y",
       "pass": true
     },
     {
       "command": "tools/browser-test.sh browser",
-      "duration_seconds": 1,
+      "duration_seconds": 3,
       "exit_status": 0,
       "gate": "G-11-browser",
       "pass": true
     },
     {
       "command": "tools/browser-test.sh visual",
-      "duration_seconds": 1,
+      "duration_seconds": 2,
       "exit_status": 0,
       "gate": "G-11-visual",
       "pass": true
     },
     {
       "command": "tools/reproducible.sh 1.0.0",
-      "duration_seconds": 5,
+      "duration_seconds": 7,
       "exit_status": 0,
       "gate": "G-12-reproducible",
       "pass": true
