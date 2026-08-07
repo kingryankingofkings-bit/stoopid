@@ -17,6 +17,18 @@ AssureWeave is one stateless, static CLI plus local content-addressed run data. 
 | OCI runtime interface | Docker-compatible local CLI/API, exact implementation/version recorded by `doctor`; release tests pin the runner image by SHA-256 digest. | Isolate untrusted project obligation commands. OCI is an open container standard [S-073]. | Docker/Podman installation is environment-provided, not bundled. No floating image tag is accepted. |
 | Structured standards | SARIF 2.1.0, SLSA v1.2 provenance, in-toto TestResult current inspected form, SPDX 3.0.1 JSON. | Versioned adapter inputs/output [S-023, S-027, S-034, S-043]. | Specifications/examples copied only where their redistribution terms permit; otherwise generated minimal fixtures reference the specs. |
 
+The G-01 gate must probe every pin above. Because one table row can carry more
+than one distinct pin — the `@playwright/test` row pins a package version, an
+image digest, and an engine set — the required set is stated here explicitly so
+that a declaration cannot quietly drop one and report conformance over a
+smaller universe:
+
+    Required G-01 pin ids: go, golangci-lint, govulncheck, playwright-test,
+    axe-core, playwright-image, browser-engines
+
+`docs/declared-pins.json` must declare exactly this set. Changing it is a
+change to the architecture baseline and belongs in review, not in a data file.
+
 No other exact dependency version is asserted. Claude Code must verify any replacement/addition against its official release record and license before changing the lock. A build tool is not silently treated as a runtime dependency.
 
 ## System context and trust boundaries

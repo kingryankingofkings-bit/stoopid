@@ -11,7 +11,7 @@
     },
     {
       "command": "go run ./tools/traceaudit --manifest dossier/acceptance-manifest.yaml --out traceability.json",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-02-trace",
       "pass": true
@@ -25,7 +25,7 @@
     },
     {
       "command": "tools/lint.sh",
-      "duration_seconds": 1,
+      "duration_seconds": 5,
       "exit_status": 0,
       "gate": "G-03-lint",
       "pass": true
@@ -53,7 +53,7 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/pop/...",
-      "duration_seconds": 29,
+      "duration_seconds": 27,
       "exit_status": 0,
       "gate": "G-04-e2e",
       "pass": true
@@ -67,21 +67,21 @@
     },
     {
       "command": "go test -count=1 -run Property|Invariant|Permutation ./internal/...",
-      "duration_seconds": 2,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-04-property",
       "pass": true
     },
     {
       "command": "go test -count=1 ./internal/...",
-      "duration_seconds": 5,
+      "duration_seconds": 7,
       "exit_status": 0,
       "gate": "G-04-unit",
       "pass": true
     },
     {
       "command": "go run ./tools/corpusgate --corpus testdata/corpus --out validation/raw/corpus-endpoints.json",
-      "duration_seconds": 2,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-05-corpus",
       "pass": true
@@ -109,7 +109,7 @@
     },
     {
       "command": "env CGO_ENABLED=1 go test -count=1 -race ./internal/store/... ./internal/runner/... ./internal/canon/...",
-      "duration_seconds": 3,
+      "duration_seconds": 8,
       "exit_status": 0,
       "gate": "G-06-race",
       "pass": true
@@ -151,7 +151,7 @@
     },
     {
       "command": "tools/secret-scan.sh",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-08-secrets",
       "pass": true
@@ -165,14 +165,14 @@
     },
     {
       "command": "go test -count=1 -run Corrupt|Tamper|Quarantine|Bomb|Traversal ./internal/...",
-      "duration_seconds": 4,
+      "duration_seconds": 5,
       "exit_status": 0,
       "gate": "G-09-corruption",
       "pass": true
     },
     {
       "command": "tools/run-e2e.sh ./tests/degraded/...",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-09-degraded",
       "pass": true
@@ -186,14 +186,14 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/lifecycle/...",
-      "duration_seconds": 10,
+      "duration_seconds": 8,
       "exit_status": 0,
       "gate": "G-09-lifecycle",
       "pass": true
     },
     {
       "command": "go run ./tools/bench --aw dist/assureweave --image sha256:3f8ec6d9ffd896ac118a26b0488598f3deea958b8e6a07b65b4106e4dc5b588a --out validation/raw/benchmark-samples.json",
-      "duration_seconds": 14,
+      "duration_seconds": 13,
       "exit_status": 0,
       "gate": "G-10-benchmark",
       "pass": true
@@ -207,7 +207,7 @@
     },
     {
       "command": "tools/browser-test.sh browser",
-      "duration_seconds": 2,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-11-browser",
       "pass": true
@@ -221,7 +221,7 @@
     },
     {
       "command": "tools/reproducible.sh 1.0.0",
-      "duration_seconds": 6,
+      "duration_seconds": 7,
       "exit_status": 0,
       "gate": "G-12-reproducible",
       "pass": true
@@ -263,7 +263,7 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/forgery/...",
-      "duration_seconds": 3,
+      "duration_seconds": 2,
       "exit_status": 0,
       "gate": "G-16-forgery-regression",
       "pass": true

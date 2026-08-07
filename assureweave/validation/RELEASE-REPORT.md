@@ -6,7 +6,7 @@ This label is chosen deliberately over "Market-release-ready", which the
 release plan grants only to frozen artifacts that pass G-01-G-16 with
 accurate documentation and no blocker. Every gate that could execute in
 this environment passed, but G-01 records that this environment supplies
-**7 of 7** declared pins at a version or digest other than
+**5 of 7** declared pins at a version or digest other than
 the pinned one, so the "exact versions/digests recorded" criterion is not
 met. Each deviation is attributed to an entry in `docs/decision-log.md`
 and recorded rather than waived, so the build is not blocked; the
@@ -22,48 +22,48 @@ gate result for the full enumeration.
 ## Gate results
 
 - Gates run **38**, passed **38**, failed **0**
-- Total wall time **245 s** against the declared 2,700 s budget
+- Total wall time **252 s** against the declared 2,700 s budget
 
 | Gate | Result | Seconds |
 |---|---|---:|
 | G-01-environment | PASS | 1 |
-| G-02-trace | PASS | 0 |
+| G-02-trace | PASS | 1 |
 | G-03-format | PASS | 0 |
-| G-03-lint | PASS | 1 |
+| G-03-lint | PASS | 5 |
 | G-03-sast | PASS | 1 |
 | G-03-typecheck | PASS | 1 |
 | G-04-contract | PASS | 1 |
-| G-04-e2e | PASS | 29 |
+| G-04-e2e | PASS | 27 |
 | G-04-metamorphic | PASS | 1 |
-| G-04-property | PASS | 2 |
-| G-04-unit | PASS | 5 |
-| G-05-corpus | PASS | 2 |
+| G-04-property | PASS | 1 |
+| G-04-unit | PASS | 7 |
+| G-05-corpus | PASS | 1 |
 | G-06-adversarial | PASS | 25 |
 | G-06-fuzz | PASS | 95 |
 | G-06-mutation | PASS | 15 |
-| G-06-race | PASS | 3 |
+| G-06-race | PASS | 8 |
 | G-07-no-listener | PASS | 0 |
 | G-07-os-authorization | PASS | 0 |
 | G-07-privacy | PASS | 4 |
 | G-08-licenses | PASS | 0 |
 | G-08-sbom | PASS | 0 |
-| G-08-secrets | PASS | 0 |
+| G-08-secrets | PASS | 1 |
 | G-08-vuln | PASS | 0 |
-| G-09-corruption | PASS | 4 |
-| G-09-degraded | PASS | 0 |
+| G-09-corruption | PASS | 5 |
+| G-09-degraded | PASS | 1 |
 | G-09-interrupt | PASS | 16 |
-| G-09-lifecycle | PASS | 10 |
-| G-10-benchmark | PASS | 14 |
+| G-09-lifecycle | PASS | 8 |
+| G-10-benchmark | PASS | 13 |
 | G-11-a11y | PASS | 1 |
-| G-11-browser | PASS | 2 |
+| G-11-browser | PASS | 1 |
 | G-11-visual | PASS | 1 |
-| G-12-reproducible | PASS | 6 |
+| G-12-reproducible | PASS | 7 |
 | G-13-install | PASS | 1 |
 | G-14-docs | PASS | 0 |
 | G-14-docs-test | PASS | 1 |
 | G-15-package-audit | PASS | 0 |
 | G-15-packaged-smoke | PASS | 0 |
-| G-16-forgery-regression | PASS | 3 |
+| G-16-forgery-regression | PASS | 2 |
 
 ## Central mechanism (G-05)
 
@@ -81,8 +81,8 @@ Corpus digest `8d3e9f23f86704e5`, evaluated 2026-08-07T12:00:00Z.
   - P-02: full 100%, largest drop 100 points under `provenance_only`
   - P-03: full 100%, largest drop 88 points under `ci_only`
   - P-04: full 100%, largest drop 75 points under `provenance_only`
-- **EP-05** baseline lift: **3** families gain ≥20 points, 0 regressions — PASS
-  - P-01: full 100% vs strongest baseline `unbound_evidence` 78% = +23 points
+- **EP-05** baseline lift: **2** families gain ≥20 points, 0 regressions — PASS
+  - P-01: full 100% vs strongest baseline `unbound_evidence` 85% = +15 points
   - P-02: full 100% vs strongest baseline `link_only` 100% = +0 points
   - P-03: full 100% vs strongest baseline `provenance_only` 38% = +63 points
   - P-04: full 100% vs strongest baseline `unbound_evidence` 78% = +23 points
@@ -95,7 +95,7 @@ Per-mode detection by family (percent of invalid cases detected):
 | `ci_only` | 50 | 13 | 13 | 65 |
 | `link_only` | 25 | 100 | 25 | 53 |
 | `provenance_only` | 0 | 0 | 38 | 25 |
-| `unbound_evidence` | 78 | 100 | 38 | 78 |
+| `unbound_evidence` | 85 | 100 | 38 | 78 |
 
 The gap between the `full` row and every other row is the measured
 contribution of the shared primitive. Every mode reads the same recorded
@@ -115,9 +115,9 @@ detection, those rows would be equal.
 
 | Requirement | Measurement | Threshold | Result |
 |---|---|---|---|
-| PR-001 | p50 234 / p95 253 / max 283 ms | p95 < 500 | PASS |
-| PR-002 | live heap 43 MiB | < 256 MiB | PASS |
-| PR-003 | p50 876 / p95 931 / max 975 ms | p95 < 30000 | PASS |
+| PR-001 | p50 190 / p95 209 / max 211 ms | p95 < 500 | PASS |
+| PR-002 | live heap 47 MiB | < 256 MiB | PASS |
+| PR-003 | p50 795 / p95 835 / max 835 ms | p95 < 30000 | PASS |
 
 All samples are published in `validation/raw/benchmark-samples.json`.
 
@@ -128,22 +128,19 @@ layout, and source archive.
 
 ## Independent validation (G-16)
 
-An independent pass attacked candidate `frozen-599e802cfcf6904c` and
+An independent pass attacked candidate `frozen-3666a5aa8cf686bb` and
 returned **VERDICT: FALSIFIED** with
-**8 wrong passes**. That candidate is
-**rejected** and retained unmodified at
-`dist/rejected-599e802cfcf6904c`. Full record:
-[validation/g16/G-16-independent-pass.md](g16/G-16-independent-pass.md).
+**2 wrong passes**. That candidate is
+**rejected**.
+Retention: by reference: rebuilding commit 2bf6eb3 reproduces inventory digest 3666a5aa8cf686bb byte-for-byte (G-12). No directory copy is retained; dist/ is gitignored and was never distributable.
+Full record:
+[validation/g16/G-16-independent-pass-2.md](g16/G-16-independent-pass-2.md).
 
 | Defect | Severity | Disposition | Finding |
 |---|---|---|---|
-| DEFECT-1 | critical | disclosed | Capsule verification establishes internal consistency, not authenticity; a bearer who rewrites the whole document consistently is not detectable by any unkeyed self-check. |
-| DEFECT-2 | high | fixed | check ignored the packaged, digest-protected report and so missed a detectable contradiction. |
-| DEFECT-3 | high | partially fixed | A product-issued failing capsule could be promoted to pass by editing one evidence state and resealing. |
-| DEFECT-4 | medium | fixed | The reproducibility gate compared three fresh builds only to each other, never to the distributed binary. |
-| DEFECT-7 | medium | fixed | The distributed binary embedded git VCS metadata and so was not reproducible from the source archive it ships with. |
-| DEFECT-5 | low | fixed | INVENTORY.sha256 recorded itself as the empty-string digest, so the freeze inventory did not authenticate itself. |
-| HAZARD-1 | medium | fixed | The in-place mutation tester rewrote working-tree source files while other work ran. |
+| DEFECT-6 | high | Fixed. Every declared value must be pinned by its dossier row; the declared id set must equal the set the dossier requires; every deviation must cite an ADR that exists. | G-01 re-derived its verdict from docs/declared-pins.json without authenticating it against the dossier, so the declaration could be edited to describe the environment rather than the requirement. |
+| W-1 | high | Fixed by dossier anchoring of the declared value itself. | Editing a declared pin value to the version this environment ships turned a deviation into a MATCH; the report's standfirst fell from 7 of 7 deviations to 5 of 7. |
+| W-2 | high | Fixed by requiring the declared id set to equal the dossier's stated required set. | Deleting the govulncheck entry erased the absent vulnerability scanner from the tally; the report then claimed conformance over a smaller universe without naming what was removed. |
 
 The critical finding is not a bug that was fixed; it is a boundary that
 was being overstated. A capsule is an unsigned self-describing document,

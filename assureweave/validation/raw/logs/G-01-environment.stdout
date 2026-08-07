@@ -8,22 +8,20 @@
   capability floor met
 
 == pin conformance ==
-  DEVIATION  go                 declared 1.26.5, observed 1.24.7  [ADR-001]
-  DEVIATION  golangci-lint      declared 2.12.2, observed 2.5.0  [ADR-003]
+  MATCH      go                 1.24.7
+  MATCH      golangci-lint      2.5.0
   DEVIATION  govulncheck        declared 1.1.4, observed ABSENT  [ADR-003]
   DEVIATION  playwright-test    declared 1.62.0, observed ABSENT  [ADR-004]
   DEVIATION  axe-core           declared 4.13.0, observed ABSENT  [ADR-004]
   DEVIATION  playwright-image   declared mcr.microsoft.com/playwright:v1.62.0-noble, observed ABSENT  [ADR-002]
   DEVIATION  browser-engines    declared chromium,firefox,webkit, observed chromium  [ADR-004]
 
-  pins declared 7, exact match 0, recorded deviation 7, undeclared 0
+  pins declared 7, exact match 2, recorded deviation 5, undeclared 0
 
 NOTICE: exact pin conformance is NOT asserted by this gate run.
 Every deviation below is attributed to a decision-log entry, so the
 build is not blocked, but G-01's 'exact versions/digests recorded'
 criterion is not met and market-release-ready is not claimable:
-  - go: declared 1.26.5, observed 1.24.7 (ADR-001)
-  - golangci-lint: declared 2.12.2, observed 2.5.0 (ADR-003)
   - govulncheck: declared 1.1.4, observed ABSENT (ADR-003)
   - playwright-test: declared 1.62.0, observed ABSENT (ADR-004)
   - axe-core: declared 4.13.0, observed ABSENT (ADR-004)

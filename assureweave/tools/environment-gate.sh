@@ -20,9 +20,113 @@ set -uo pipefail
 PINS="${PINS:-docs/declared-pins.json}"
 LOG="${LOG:-docs/decision-log.md}"
 ENVJSON="${ENVJSON:-validation/raw/environment.json}"
+DOSSIER="${DOSSIER:-dossier/12-technical-architecture.md}"
 
 [ -r "$PINS" ] || { echo "FAIL: cannot read $PINS"; exit 1; }
 [ -r "$LOG" ]  || { echo "FAIL: cannot read $LOG"; exit 1; }
+
+# The declaration is checked against the dossier before anything is compared
+# against it. Found by the G-16 independent pass: without this, editing
+# declared-pins.json to name the version this environment happens to have
+# turns a deviation into a MATCH and the release report claims conformance
+# the dossier contradicts. The gate must not trust its own input.
+echo "== declaration provenance =="
+python3 - "$PINS" "$DOSSIER" <<'PY'
+import json, sys
+
+pins = json.load(open(sys.argv[1]))
+try:
+    dossier = open(sys.argv[2]).read()
+except OSError:
+    print(f"FAIL: cannot read {sys.argv[2]}; the declaration cannot be checked")
+    sys.exit(1)
+
+rows = [ln for ln in dossier.splitlines() if ln.lstrip().startswith("|")]
+bad = []
+
+
+def anchored(declared, row):
+    """Is this exact declared value pinned by this dossier row?
+
+    Checks `declared` itself, never a parallel 'expected' field. An earlier
+    version of this check validated a separate dossier_expect string, which
+    left the bypass wide open: edit `declared` alone, leave the hint alone,
+    and provenance passed while the comparison used the weakened value.
+    """
+    import re
+    row_l = row.lower()
+    want = {t for t in re.split(r"[^a-z0-9.]+", declared.lower()) if t}
+
+    # Whether a pin is list-valued is decided by the DOSSIER, never by the
+    # declared string. Keying off a comma in `declared` left the obvious
+    # bypass: weaken "chromium,firefox,webkit" to "chromium", and with no
+    # comma left the list rule never ran while plain containment passed it.
+    # So: if the row enumerates a set that strictly contains what is declared,
+    # the declaration has dropped members and is not an anchor.
+    for run in re.findall(r"[a-z][a-z0-9.]*(?:[/,][a-z][a-z0-9.]*)+", row_l):
+        have = {t for t in re.split(r"[/,]", run) if t}
+        if want and want <= have and want != have:
+            return False
+
+    if declared.lower() in row_l:
+        return True
+    return bool(want) and all(t in row_l for t in want)
+
+
+for e in pins["pins"]:
+    row_key = e.get("dossier_row")
+    declared = e["declared"]
+    if not row_key:
+        bad.append(f"{e['id']}: no dossier_row, so the declaration is unanchored")
+        continue
+    matching = [r for r in rows if row_key in r]
+    if not matching:
+        bad.append(f"{e['id']}: no dossier row containing {row_key!r}")
+        continue
+    if not any(anchored(declared, r) for r in matching):
+        bad.append(f"{e['id']}: dossier row {row_key!r} does not pin {declared!r}")
+    else:
+        print(f"  anchored   {e['id']:<18} {declared}")
+
+# Correctness is not enough: the declaration must also be COMPLETE. Deleting
+# an entry outright was the most damaging attack of the set -- dropping the
+# govulncheck pin made the missing vulnerability scanner disappear from the
+# tally, and the report claimed conformance over a smaller universe without
+# ever naming what had gone.
+#
+# Row coverage cannot catch this, because one row carries several pins: the
+# @playwright/test row pins a package version, an image digest, and an engine
+# set, so deleting one still leaves the row "covered". The dossier therefore
+# states the required id set outright, and it must match exactly. Widening or
+# narrowing G-01's universe is an architecture change that has to be made in
+# the dossier, where it is reviewable.
+import re as _re
+
+m = _re.search(r"Required G-01 pin ids:\s*([a-z0-9,\s-]+?)\n\s*\n", dossier, _re.S)
+if not m:
+    bad.append("the dossier does not state the required G-01 pin ids")
+else:
+    required = {t.strip() for t in m.group(1).replace("\n", " ").split(",") if t.strip()}
+    declared_ids = {e["id"] for e in pins["pins"]}
+    for missing in sorted(required - declared_ids):
+        bad.append(f"dossier requires pin {missing!r} but the declaration omits it")
+    for extra in sorted(declared_ids - required):
+        bad.append(f"declaration adds pin {extra!r} that the dossier does not require")
+    if required == declared_ids:
+        print(f"  complete   all {len(required)} dossier-required pin ids declared")
+
+if bad:
+    print("\nFAIL: the pin declaration disagrees with the dossier:")
+    for b in bad:
+        print(f"  - {b}")
+    print("declared-pins.json must restate the dossier's pinned baseline, not")
+    print("replace it. Update the dossier first if the pin genuinely changed.")
+    sys.exit(1)
+print(f"  all {len(pins['pins'])} declarations match the dossier's pinned baseline")
+PY
+PROV=$?
+[ "$PROV" -eq 0 ] || exit "$PROV"
+echo
 
 echo "== capability floor =="
 python3 - "$PINS" "$ENVJSON" <<'PY'

@@ -14,57 +14,90 @@
       "id": "go",
       "component": "Go toolchain",
       "declared": "1.26.5",
-      "probe": ["go", "version"],
+      "probe": [
+        "go",
+        "version"
+      ],
       "extract": "go([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)",
-      "adr": "ADR-001"
+      "adr": "ADR-001",
+      "dossier_row": "Go toolchain"
     },
     {
       "id": "golangci-lint",
       "component": "golangci-lint",
       "declared": "2.12.2",
-      "probe": ["golangci-lint", "--version"],
+      "probe": [
+        "golangci-lint",
+        "--version"
+      ],
       "extract": "version v?([0-9]+\\.[0-9]+\\.[0-9]+)",
-      "adr": "ADR-003"
+      "adr": "ADR-003",
+      "dossier_row": "`golangci-lint`"
     },
     {
       "id": "govulncheck",
       "component": "govulncheck",
       "declared": "1.1.4",
-      "probe": ["govulncheck", "-version"],
+      "probe": [
+        "govulncheck",
+        "-version"
+      ],
       "extract": "govulncheck@v([0-9]+\\.[0-9]+\\.[0-9]+)",
-      "adr": "ADR-003"
+      "adr": "ADR-003",
+      "dossier_row": "`govulncheck`"
     },
     {
       "id": "playwright-test",
       "component": "@playwright/test",
       "declared": "1.62.0",
-      "probe": ["node", "-e", "console.log(require('@playwright/test/package.json').version)"],
+      "probe": [
+        "node",
+        "-e",
+        "console.log(require('@playwright/test/package.json').version)"
+      ],
       "extract": "([0-9]+\\.[0-9]+\\.[0-9]+)",
-      "adr": "ADR-004"
+      "adr": "ADR-004",
+      "dossier_row": "`@playwright/test`"
     },
     {
       "id": "axe-core",
       "component": "axe-core",
       "declared": "4.13.0",
-      "probe": ["node", "-e", "console.log(require('axe-core/package.json').version)"],
+      "probe": [
+        "node",
+        "-e",
+        "console.log(require('axe-core/package.json').version)"
+      ],
       "extract": "([0-9]+\\.[0-9]+\\.[0-9]+)",
-      "adr": "ADR-004"
+      "adr": "ADR-004",
+      "dossier_row": "`axe-core`"
     },
     {
       "id": "playwright-image",
       "component": "official Playwright browser image, pinned by resolved digest",
       "declared": "mcr.microsoft.com/playwright:v1.62.0-noble",
-      "probe": ["docker", "image", "inspect", "--format", "{{index .RepoDigests 0}}", "mcr.microsoft.com/playwright:v1.62.0-noble"],
+      "probe": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{{index .RepoDigests 0}}",
+        "mcr.microsoft.com/playwright:v1.62.0-noble"
+      ],
       "extract": "(mcr\\.microsoft\\.com/playwright@sha256:[0-9a-f]{64})",
-      "adr": "ADR-002"
+      "adr": "ADR-002",
+      "dossier_row": "`@playwright/test`"
     },
     {
       "id": "browser-engines",
       "component": "browser engine coverage",
       "declared": "chromium,firefox,webkit",
-      "probe": ["tools/probe-engines.sh"],
+      "probe": [
+        "tools/probe-engines.sh"
+      ],
       "extract": "engines=([a-z,]+)",
-      "adr": "ADR-004"
+      "adr": "ADR-004",
+      "dossier_row": "`@playwright/test`"
     }
   ]
 }
