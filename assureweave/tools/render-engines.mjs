@@ -45,16 +45,25 @@ for (const [name, type] of engines) {
     continue;
   }
   try {
-    // offline: the report must render with no network at all. Any request that
-    // escapes the static check is aborted and recorded as a failure.
-    const context = await browser.newContext({ offline: true });
+    // The report must render with no network at all. Enforced by aborting any
+    // remote request rather than by context offline emulation, and by matching
+    // on a predicate so the file:// navigation is never intercepted at all.
+    //
+    // Both details are load-bearing for WebKit: `offline: true` plus a '**'
+    // route made page.goto fail with "WebKit encountered an internal error"
+    // on CI, where Chromium and Firefox were fine. Intercepting the main
+    // document was never needed -- only subresources can reach the network.
+    const context = await browser.newContext();
     const escaped = [];
-    await context.route('**', (route) => {
-      const url = route.request().url();
-      if (url.startsWith('file://') || url.startsWith('data:')) return route.continue();
-      escaped.push(url);
-      return route.abort();
-    });
+    await context.route(
+      (url) => {
+        const s = url.toString();
+        return !s.startsWith('file:') && !s.startsWith('data:');
+      },
+      (route) => {
+        escaped.push(route.request().url());
+        return route.abort();
+      });
 
     const page = await context.newPage();
     await page.goto('file://' + report, { waitUntil: 'load' });
