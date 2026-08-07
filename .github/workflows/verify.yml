@@ -98,6 +98,26 @@ jobs:
       - name: Full release verification
         run: make verify-release
 
+      # A gate records its real output under validation/raw/logs and prints
+      # only PASS/FAIL to the console, so a CI failure otherwise shows the
+      # gate's name and nothing else -- the cause is sealed in the evidence
+      # artifact. Surface it in the log where it can actually be read.
+      - name: Show output of any gate that failed
+        if: failure()
+        run: |
+          shopt -s nullglob
+          found=0
+          for f in validation/raw/G-*.json; do
+            python3 -c "import json,sys;sys.exit(0 if json.load(open('$f')).get('pass') is False else 1)" || continue
+            gate=$(basename "$f" .json)
+            found=1
+            echo "::group::$gate"
+            echo "--- stdout ---"; tail -120 "validation/raw/logs/$gate.stdout" 2>/dev/null || echo "(none)"
+            echo "--- stderr ---"; tail -120 "validation/raw/logs/$gate.stderr" 2>/dev/null || echo "(none)"
+            echo "::endgroup::"
+          done
+          [ "$found" = 1 ] || echo "No gate recorded a failure; the run died outside a gate."
+
       - name: Freeze the candidate
         if: success()
         run: make freeze-release
