@@ -35,8 +35,14 @@ for i in 1 2 3; do
   if [ "$DIRTY" -eq 0 ]; then
     git -C "$SRC" archive --format=tar HEAD | tar -x -C "$ROOT"
   else
-    rsync -a --exclude dist --exclude .assureweave --exclude validation/raw/logs \
-          --exclude .git "$SRC/" "$ROOT/"
+    # tar, not rsync: rsync is not a declared build input and is absent from
+    # the verified environment, so this branch failed with exit 127 the first
+    # time a dirty tree actually selected it. tar is already required by the
+    # clean path below and by the source-archive step, so using it here adds
+    # no dependency the gate did not already have.
+    ( cd "$SRC" && tar -c \
+        --exclude=./dist --exclude=./.assureweave \
+        --exclude=./validation/raw/logs --exclude=./.git . ) | tar -x -C "$ROOT"
   fi
   cd "$ROOT"
   mkdir -p out

@@ -46,10 +46,15 @@ bytes in the capsule.**
 - **Not regulatory or legal compliance.** No certification, audit standard,
   or regulatory conclusion is asserted or implied.
 - **Not complete WCAG conformance.** The static HTML report receives
-  automated semantic, keyboard, viewport, and axe-core checks. W3C states
-  that tools cannot evaluate every success criterion, so no conformance
-  claim is made. The command-line interface is the complete primary
-  interface and is fully keyboard-operable.
+  automated semantic, keyboard, and viewport checks, and a JavaScript-enabled
+  render under Chromium. **No axe-core scan runs** in the verified build
+  environment: the pinned `axe-core` and `@playwright/test` packages are not
+  installed and no machine-detectable accessibility scanner executes at all
+  (ADR-004). Firefox and WebKit are likewise not exercised. W3C states that
+  tools cannot evaluate every success criterion, and here even the tool-checkable
+  subset is only partly covered, so no conformance claim is made. The
+  command-line interface is the complete primary interface and is fully
+  keyboard-operable.
 - **Not a patent, freedom-to-operate, or non-infringement position.** None is
   asserted. The bounded novelty statement in the research dossier is a search
   result within a stated scope, not a legal conclusion.
@@ -71,12 +76,21 @@ These are recorded honestly rather than waived. Both are described in full in
    Playwright container image providing Firefox and WebKit cannot be pulled
    because registry egress is blocked here. Three-engine coverage is
    therefore *not* established.
-2. **Pinned lint and vulnerability tooling may be unavailable (ADR-003).**
-   When `golangci-lint` or `govulncheck` cannot be fetched, those gates run
-   `go vet` plus the in-repo static audits and dependency inventory, and they
-   record exactly what they ran. They do not claim to have run the pinned
-   configuration, and "no vulnerabilities found" is never inferred from a
-   scan that did not execute.
+2. **Pinned lint and vulnerability tooling did not fully resolve (ADR-003).**
+   The two tools resolved differently, and each gate records exactly what it
+   ran:
+   - `golangci-lint` **ran**, at version 2.5.0 rather than the pinned v2.12.2.
+     G-03-lint is a genuine aggregate lint run reporting `0 issues`.
+   - `govulncheck` **did not run at all**, and nothing substitutes for it.
+     G-08-vuln verifies the dependency inventory it can observe — standard
+     library only, zero third-party runtime modules — which bounds the
+     exposure but is **not** a vulnerability scan. "No vulnerabilities found"
+     is never inferred from a scan that did not execute.
+
+Every declared pin is machine-checked by the G-01 gate against what this
+environment actually supplies; see `docs/declared-pins.json` and the
+`G-01-environment` gate result for the full enumeration. Seven of seven
+declared pins deviate here, each attributed to a decision-log entry.
 
 ## Scope boundaries by design
 

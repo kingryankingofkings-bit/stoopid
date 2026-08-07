@@ -1,12 +1,13 @@
 == three-root reproducible build ==
-  source under test: committed HEAD (9165924)
+  source under test: WORKING TREE (uncommitted changes present)
   binary      : identical across 3 clean roots (4ed21c6e1dd4c411003edda05ceb961f58fba87660aec96e1bca13f01240921f)
   awtool      : identical across 3 clean roots (3cbecc8c7b61aad72eeaa51961fef0e13451e5316c8b1eab7194f78ca1956b65)
   oci layout  : identical across 3 clean roots (f54c9d2b9734c0348cddcc198e0c1e4697b42e94c1638626e984a84a1a08687e)
-  source tar  : identical across 3 clean roots (776c54b50ba9a9e5a929709c5daa319de7227eb0fe6c6be2503d614143abc8b8)
+  source tar  : identical across 3 clean roots (6827e06ea24c544a2c126da911220d3199affd7cc11f89472c4aacbe7db09b27)
 == distributed artifact comparison ==
   distributed binary matches the clean-room build (4ed21c6e1dd4c411003edda05ceb961f58fba87660aec96e1bca13f01240921f)
 == provenance of the candidate ==
-  candidate is built from committed source
-EP-06: byte-identical across three clean roots, equal to the distributed
-binary, and built from committed source
+  candidate is built from an uncommitted working tree
+FAIL: a release candidate must be built from committed source;
+      commit the working tree and re-run this gate
+EP-06 FAILED: see the failing section above

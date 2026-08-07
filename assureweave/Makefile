@@ -3,7 +3,7 @@
 #
 # One-command flow:
 #   make bootstrap        # network allowed; verify toolchain and build the runner image
-#   make verify-release   # network denied for product gates; runs G-01..G-15
+#   make verify-release   # network denied for product gates; runs G-01..G-16
 #   make freeze-release   # copy the candidate to a read-only digest-named directory
 #
 # Every gate writes a structured result under validation/raw/ with the exact
@@ -44,7 +44,8 @@ endef
 .PHONY: help
 help:
 	@echo "targets: bootstrap dev release verify-release freeze-release clean"
-	@echo "gates:   format-check lint typecheck sast test-unit test-integration"
+	@echo "gates:   environment-gate format-check lint typecheck sast test-unit"
+	@echo "         test-integration"
 	@echo "         test-contract test-e2e test-property test-metamorphic fuzz"
 	@echo "         race test-adversarial test-os-authorization audit-no-listener"
 	@echo "         vuln secrets licenses sbom-check reproducible test-install"
@@ -57,6 +58,13 @@ help:
 .PHONY: bootstrap
 bootstrap: $(VAL)/environment.json runner-image
 	@echo "bootstrap complete: toolchain verified, runner image built and loaded"
+
+# G-01 asserts the capability floor and compares every declared pin against
+# what this environment actually supplies. Deviations attributed to an ADR are
+# recorded, not waived; drift with no ADR fails the gate.
+.PHONY: environment-gate
+environment-gate: $(VAL)/environment.json
+	$(call gate,G-01-environment,tools/environment-gate.sh)
 
 $(VAL)/environment.json:
 	@mkdir -p $(VAL)
@@ -278,6 +286,7 @@ verify-release:
 	@rm -rf $(VAL)/logs
 	@mkdir -p $(VAL)/logs
 	@$(MAKE) --no-print-directory bootstrap
+	@$(MAKE) --no-print-directory environment-gate
 	@$(MAKE) --no-print-directory trace format-check lint typecheck sast
 	@$(MAKE) --no-print-directory test-unit test-contract test-property test-metamorphic
 	@$(MAKE) --no-print-directory test-e2e test-adversarial test-lifecycle test-degraded

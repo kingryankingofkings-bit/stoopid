@@ -40,12 +40,25 @@ only after updating architecture, manifest, notices, tests and decision log").
 
 - Dossier pin: golangci-lint v2.12.2 and govulncheck v1.1.4, tool-only.
 - Observed: module-proxy reachability from this environment is probed at bootstrap and the
-  result recorded in `validation/raw/network-probes.txt`. Where a pinned tool cannot be
-  fetched and checksum-verified, it is not silently substituted; the lint/vuln gates then
-  run with `gofmt`, `go vet`, and the in-repo static analysis audits, and the gap is
-  recorded as an explicit deviation in the gate result rather than a pass.
-- Threshold impact: recorded per-gate. A gate that cannot run its pinned tool reports its
-  own status honestly; it is never reported as passed.
+  result recorded in `validation/raw/network-probes.txt`. The two tools resolved
+  differently, and the earlier text in this entry described both as unavailable, which
+  understated lint and was corrected once the G-01 gate compared declared pins against
+  observed versions:
+  - `golangci-lint` **is present and runs**, at version **2.5.0**, not the pinned v2.12.2.
+    G-03-lint is a real aggregate lint run (`0 issues`), not a `gofmt`/`go vet` fallback.
+    The deviation is the version, not the absence of the tool.
+  - `govulncheck` **is absent** and no substitute is used. G-08-vuln verifies the runtime
+    dependency inventory it can actually observe — standard library only, zero third-party
+    runtime modules — and states in its own output that it does not assert a vulnerability
+    scan that did not run.
+- Decision: where a pinned tool cannot be fetched and checksum-verified, it is not silently
+  substituted. A gate runs what is genuinely available, names the gap in its own output, and
+  never reports a check it did not perform.
+- Threshold impact: recorded per-gate and enumerated by G-01. A gate that cannot run its
+  pinned tool reports its own status honestly; it is never reported as passed. Both
+  deviations block the exact-pin criterion of G-01 and therefore the market-release-ready
+  label. The absent vulnerability scan is the more material of the two: a zero-third-party
+  inventory bounds the exposure but is not equivalent to having scanned it.
 
 ## ADR-004 — Browser test scope (Chromium available; Firefox/WebKit unavailable)
 
@@ -53,12 +66,24 @@ only after updating architecture, manifest, notices, tests and decision log").
   three engines.
 - Observed: the pinned Playwright container image cannot be pulled (registry egress blocked,
   ADR-002). The environment provides a preinstalled Playwright-managed Chromium at
-  `/opt/pw-browsers` and npm registry access for `@playwright/test` and `axe-core`.
-- Decision: run the static-report browser, viewport, JS-off, and axe-core accessibility
-  tests on the available pinned Chromium build; record Firefox/WebKit as not executed.
-  G-11 therefore reports partial engine coverage and the release label is capped
-  accordingly until three-engine evidence exists.
-- Threshold impact: honestly recorded as incomplete G-11 coverage; not waived.
+  `/opt/pw-browsers`. An earlier version of this entry also assumed npm registry access for
+  `@playwright/test` and `axe-core` and described the gate as running "axe-core accessibility
+  tests"; the G-01 pin gate showed that assumption was wrong, and it is corrected here:
+  - `@playwright/test` **is not installed**. `tools/browser-test.sh` drives the Chromium
+    binary directly and does not use Playwright.
+  - `axe-core` **is not installed and never runs**. No machine-detectable accessibility
+    scanner executes in this environment.
+  - Only **Chromium** is present. Firefox and WebKit have no binaries under
+    `/opt/pw-browsers` (see `tools/probe-engines.sh`).
+- Decision: run the engine-independent static report checks plus a JS-enabled,
+  network-denied Chromium render on the available build, and record what did not run.
+  G-11-a11y therefore verifies the report's static accessibility properties only; it is
+  not an axe-core result and its output does not claim to be one. G-11 reports partial
+  engine coverage and the release label is capped accordingly.
+- Threshold impact: honestly recorded as incomplete G-11 coverage; not waived. Three
+  distinct gaps block the exact-pin criterion of G-01 — two missing engines, the absent
+  Playwright harness, and the absent accessibility scanner. Closing them requires an
+  environment that can reach the npm registry and the Playwright image.
 
 ## ADR-005 — Product tree location inside host repository
 
