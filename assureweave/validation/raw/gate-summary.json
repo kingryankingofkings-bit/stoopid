@@ -32,7 +32,7 @@
     },
     {
       "command": "tools/sast.sh",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-03-sast",
       "pass": true
@@ -67,7 +67,7 @@
     },
     {
       "command": "go test -count=1 -run Property|Invariant|Permutation ./internal/...",
-      "duration_seconds": 1,
+      "duration_seconds": 2,
       "exit_status": 0,
       "gate": "G-04-property",
       "pass": true
@@ -81,7 +81,7 @@
     },
     {
       "command": "go run ./tools/corpusgate --corpus testdata/corpus --out validation/raw/corpus-endpoints.json",
-      "duration_seconds": 1,
+      "duration_seconds": 2,
       "exit_status": 0,
       "gate": "G-05-corpus",
       "pass": true
@@ -102,14 +102,14 @@
     },
     {
       "command": "go run ./tools/mutate --packages internal/canon",
-      "duration_seconds": 28,
+      "duration_seconds": 15,
       "exit_status": 0,
       "gate": "G-06-mutation",
       "pass": true
     },
     {
       "command": "env CGO_ENABLED=1 go test -count=1 -race ./internal/store/... ./internal/runner/... ./internal/canon/...",
-      "duration_seconds": 2,
+      "duration_seconds": 3,
       "exit_status": 0,
       "gate": "G-06-race",
       "pass": true
@@ -123,7 +123,7 @@
     },
     {
       "command": "go test -count=1 -run Permission|Private|Lock|Outside ./internal/store/...",
-      "duration_seconds": 1,
+      "duration_seconds": 0,
       "exit_status": 0,
       "gate": "G-07-os-authorization",
       "pass": true
@@ -158,7 +158,7 @@
     },
     {
       "command": "tools/vuln.sh",
-      "duration_seconds": 1,
+      "duration_seconds": 0,
       "exit_status": 0,
       "gate": "G-08-vuln",
       "pass": true
@@ -193,14 +193,14 @@
     },
     {
       "command": "go run ./tools/bench --aw dist/assureweave --image sha256:3f8ec6d9ffd896ac118a26b0488598f3deea958b8e6a07b65b4106e4dc5b588a --out validation/raw/benchmark-samples.json",
-      "duration_seconds": 16,
+      "duration_seconds": 14,
       "exit_status": 0,
       "gate": "G-10-benchmark",
       "pass": true
     },
     {
       "command": "tools/browser-test.sh a11y",
-      "duration_seconds": 2,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-11-a11y",
       "pass": true
@@ -214,14 +214,14 @@
     },
     {
       "command": "tools/browser-test.sh visual",
-      "duration_seconds": 2,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-11-visual",
       "pass": true
     },
     {
       "command": "tools/reproducible.sh 1.0.0",
-      "duration_seconds": 8,
+      "duration_seconds": 6,
       "exit_status": 0,
       "gate": "G-12-reproducible",
       "pass": true

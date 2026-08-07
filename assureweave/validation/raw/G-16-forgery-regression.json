@@ -1,15 +1,15 @@
 {
   "command": "tools/run-e2e.sh ./tests/forgery/...",
   "duration_seconds": 3,
-  "ended_at": "2026-08-07T16:38:09Z",
+  "ended_at": "2026-08-07T16:44:01Z",
   "exit_status": 0,
   "gate": "G-16-forgery-regression",
   "pass": true,
   "schema_version": "1.0",
-  "started_at": "2026-08-07T16:38:06Z",
+  "started_at": "2026-08-07T16:43:58Z",
   "stderr_path": "validation/raw/logs/G-16-forgery-regression.stderr",
   "stderr_tail": "",
   "stdout_path": "validation/raw/logs/G-16-forgery-regression.stdout",
-  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/tests/forgery\t3.052s\n",
+  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/tests/forgery\t3.057s\n",
   "working_directory": "/home/user/stoopid/assureweave"
 }
