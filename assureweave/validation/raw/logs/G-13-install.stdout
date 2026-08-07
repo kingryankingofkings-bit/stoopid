@@ -1,4 +1,4 @@
-installed to /tmp/tmp.ks5STuR2FT/opt/assureweave/bin/assureweave (no root privileges used)
+installed to /tmp/tmp.eCaS1iMsSn/opt/assureweave/bin/assureweave (no root privileges used)
 assureweave 1.0.0 (contract schema 1.0, capsule schema 1.0, go1.24.7)
 installed binary completed the example and produced a passing capsule
 uninstall removed only documented roots; exported capsule and outside data untouched

@@ -53,7 +53,7 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/pop/...",
-      "duration_seconds": 28,
+      "duration_seconds": 27,
       "exit_status": 0,
       "gate": "G-04-e2e",
       "pass": true
@@ -74,7 +74,7 @@
     },
     {
       "command": "go test -count=1 ./internal/...",
-      "duration_seconds": 6,
+      "duration_seconds": 5,
       "exit_status": 0,
       "gate": "G-04-unit",
       "pass": true
@@ -88,14 +88,14 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/adversarial/...",
-      "duration_seconds": 23,
+      "duration_seconds": 21,
       "exit_status": 0,
       "gate": "G-06-adversarial",
       "pass": true
     },
     {
       "command": "tools/fuzz.sh",
-      "duration_seconds": 94,
+      "duration_seconds": 95,
       "exit_status": 0,
       "gate": "G-06-fuzz",
       "pass": true
@@ -109,7 +109,7 @@
     },
     {
       "command": "env CGO_ENABLED=1 go test -count=1 -race ./internal/store/... ./internal/runner/... ./internal/canon/...",
-      "duration_seconds": 3,
+      "duration_seconds": 2,
       "exit_status": 0,
       "gate": "G-06-race",
       "pass": true
@@ -130,7 +130,7 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/privacy/...",
-      "duration_seconds": 3,
+      "duration_seconds": 4,
       "exit_status": 0,
       "gate": "G-07-privacy",
       "pass": true
@@ -165,14 +165,14 @@
     },
     {
       "command": "go test -count=1 -run Corrupt|Tamper|Quarantine|Bomb|Traversal ./internal/...",
-      "duration_seconds": 5,
+      "duration_seconds": 3,
       "exit_status": 0,
       "gate": "G-09-corruption",
       "pass": true
     },
     {
       "command": "tools/run-e2e.sh ./tests/degraded/...",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-09-degraded",
       "pass": true
@@ -186,21 +186,21 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/lifecycle/...",
-      "duration_seconds": 8,
+      "duration_seconds": 9,
       "exit_status": 0,
       "gate": "G-09-lifecycle",
       "pass": true
     },
     {
       "command": "go run ./tools/bench --aw dist/assureweave --image sha256:3f8ec6d9ffd896ac118a26b0488598f3deea958b8e6a07b65b4106e4dc5b588a --out validation/raw/benchmark-samples.json",
-      "duration_seconds": 11,
+      "duration_seconds": 12,
       "exit_status": 0,
       "gate": "G-10-benchmark",
       "pass": true
     },
     {
       "command": "tools/browser-test.sh a11y",
-      "duration_seconds": 2,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-11-a11y",
       "pass": true
@@ -214,7 +214,7 @@
     },
     {
       "command": "tools/browser-test.sh visual",
-      "duration_seconds": 1,
+      "duration_seconds": 2,
       "exit_status": 0,
       "gate": "G-11-visual",
       "pass": true

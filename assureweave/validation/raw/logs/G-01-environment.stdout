@@ -16,6 +16,7 @@
   memory                15.7 GiB (require >=2)
   docker daemon         reachable
   isolation controls    mem/cpu/pids = true true true
+  OCI layout load       supported (image store: containerd)
   capability floor met
 
 == pin conformance ==
