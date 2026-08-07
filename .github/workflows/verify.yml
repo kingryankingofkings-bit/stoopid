@@ -98,6 +98,17 @@ jobs:
       - name: Full release verification
         run: make verify-release
 
+      # The pin tally is the headline result of a run on a network-unrestricted
+      # host: it is the only place the "exact versions/digests recorded"
+      # criterion can actually be met. It lives in the gate's recorded output,
+      # which is otherwise printed only on failure, so a green run hid the very
+      # number the run exists to produce.
+      - name: Pin conformance result
+        if: always()
+        run: |
+          sed -n '/pin conformance/,$p' validation/raw/logs/G-01-environment.stdout \
+            2>/dev/null || echo "G-01 output not present"
+
       # A gate records its real output under validation/raw/logs and prints
       # only PASS/FAIL to the console, so a CI failure otherwise shows the
       # gate's name and nothing else -- the cause is sealed in the evidence
