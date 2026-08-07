@@ -41,6 +41,14 @@
       "summary": "G-01's capability floor did not check that the engine can load an OCI layout. The runner image is built as an OCI layout and loaded with `docker load`, which only accepts one when the engine uses the containerd image store. A runner on the classic store satisfied every declared line of the floor -- docker reachable, isolation controls present -- and still could not build the product, failing deep inside the build with a bare tmp-path error.",
       "disposition": "Fixed. requires_oci_layout_load is now declared in the capability floor and checked by G-01, which names the requirement and the daemon.json setting that satisfies it. The workflow enables the containerd image store before the gates run.",
       "lesson": "A capability floor that verifies a dependency is present but not that it is usable will pass an environment the product cannot run in."
+    },
+    {
+      "id": "DEFECT-8",
+      "severity": "medium",
+      "found_by": "first CI execution that reached G-02, on a fresh checkout",
+      "summary": "G-02 mapped module M-11 to a path `build` that nothing in the Makefile or tools/ ever writes or reads. The directory existed only as leftover state in a working tree that had run a build, and git cannot track an empty directory, so it was absent from every clean checkout. G-02 passed locally and failed in any fresh clone -- meaning the traceability gate had never actually passed in a clean checkout.",
+      "disposition": "Fixed. The phantom path is removed from the M-11 mapping and the stray empty directory deleted. A clean checkout now reports 109 requirements mapped, 0 errors.",
+      "lesson": "A gate that reads the filesystem can pass on leftover state that no clean checkout has. Running the suite on a fresh checkout is what exposes this class; the development environment structurally cannot."
     }
   ],
   "remediation_iterations": [

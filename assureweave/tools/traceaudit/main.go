@@ -74,7 +74,13 @@ var moduleImpl = map[string][]string{
 	"M-08": {"internal/report", "internal/diff", "internal/ablate"},
 	"M-09": {"internal/adapter"},
 	"M-10": {"internal/fixture", "testdata/corpus", "tools/gencorpus", "tools/corpusgate"},
-	"M-11": {"Makefile", "tools", "build"},
+	// No "build": nothing in the Makefile or tools/ writes or reads such a
+	// directory, and git cannot track an empty one, so it existed only as
+	// leftover state in a working tree that had run a build. G-02 therefore
+	// passed locally and failed in every clean checkout -- CI caught it on the
+	// first run that got far enough to reach the gate. M-11 is build/release
+	// tooling, and Makefile plus tools/ is genuinely all of it.
+	"M-11": {"Makefile", "tools"},
 }
 
 func main() {
