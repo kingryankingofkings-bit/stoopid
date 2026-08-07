@@ -1,0 +1,16 @@
+== tutorial: pass flow ==
+example created in . (3 files)
+next: assureweave lint --contract assureweave.json
+lint ok: example-app (15 entities)
+compiled: graph 90ef7da7deb542e3 source 55e0ba5d44eda2fd -> assureweave.lock.json
+verify run 468a01a8bfe7726d: pass=3 
+capsule written: example.awc (artifact 7a5b2a94c3223b2e, release_pass=true)
+check: RELEASE PASS (artifact 7a5b2a94c3223b2e)
+  established: this capsule is internally consistent and its evidence
+  binds to the artifact bytes it carries.
+  NOT established: that this capsule is the one its issuer produced. A
+  capsule is unsigned; for one obtained from an untrusted source, compare
+  against independently obtained bytes: check CAPSULE --artifact FILE
+tutorial pass flow completed exactly as documented
+== tutorial: seeded-failure flow ==
+seeded defect fails closed with exit 2 and an exact diagnostic, as documented

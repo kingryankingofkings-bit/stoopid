@@ -4,20 +4,20 @@ ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter	0.0
 ?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter/sarif	[no test files]
 ?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter/slsa	[no test files]
 ?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter/spdx	[no test files]
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/canon	0.140s
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/capsule	4.104s
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/ceir	0.018s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/canon	0.138s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/capsule	2.717s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/ceir	0.017s
 ?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/check	[no test files]
 ?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/cli	[no test files]
 ?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/diff	[no test files]
 ?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/fixture	[no test files]
 ?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/fstree	[no test files]
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/graph	0.066s
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/oci	0.020s
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/oracle	0.009s
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/policy	0.036s
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/redact	0.004s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/graph	0.065s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/oci	0.040s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/oracle	0.010s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/policy	0.019s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/redact	0.006s
 ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/report	0.003s
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/runner	0.008s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/runner	0.013s
 ?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/schemas	[no test files]
-ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/store	0.061s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/store	0.076s
