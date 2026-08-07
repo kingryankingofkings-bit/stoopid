@@ -1,0 +1,7 @@
+{
+  "config_digest": "sha256:3631955af3375d06d7c1dbcff4db0e4b90a2036bc2f1b9e47884cf1b32a5a921",
+  "engine_image_id": "sha256:3f8ec6d9ffd896ac118a26b0488598f3deea958b8e6a07b65b4106e4dc5b588a",
+  "layout_sha256": "f54c9d2b9734c0348cddcc198e0c1e4697b42e94c1638626e984a84a1a08687e",
+  "manifest_digest": "sha256:3f8ec6d9ffd896ac118a26b0488598f3deea958b8e6a07b65b4106e4dc5b588a",
+  "ref_name": "assureweave-runner:1.0.0"
+}

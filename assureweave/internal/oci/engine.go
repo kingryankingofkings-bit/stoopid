@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"time"
 )
@@ -88,7 +89,18 @@ func (d *DockerEngine) Run(ctx context.Context, a RunArgs) (RunOutcome, error) {
 	for _, m := range a.Mounts {
 		switch m.Type {
 		case "bind":
-			spec := fmt.Sprintf("type=bind,src=%s,dst=%s", m.Source, m.Target)
+			// Resolve to an absolute path here, at the boundary to the engine.
+			// A relative src is accepted by some engine versions and rejected
+			// by others: it ran locally on Docker 29.3.1 and failed on CI with
+			// Docker 28.0.4 ("invalid mount path"), so whether the product
+			// worked depended on the reviewer's Docker build. The daemon also
+			// resolves paths in its own namespace, not the client's, so a
+			// relative src is ambiguous even where it is accepted.
+			src, err := filepath.Abs(m.Source)
+			if err != nil {
+				return RunOutcome{}, fmt.Errorf("resolve bind source %q: %w", m.Source, err)
+			}
+			spec := fmt.Sprintf("type=bind,src=%s,dst=%s", src, m.Target)
 			if m.ReadOnly {
 				spec += ",readonly"
 			}
