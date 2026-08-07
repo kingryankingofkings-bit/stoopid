@@ -16,6 +16,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/kingryankingofkings-bit/stoopid/assureweave/internal/fstree"
@@ -245,6 +246,11 @@ type Run struct {
 	ID    string
 	Dir   string
 	store *Store
+	// mu serializes Append. Obligations run on up to MaxWorkers goroutines that
+	// share one *Run, and Append derives Seq from the current journal length;
+	// without this, two concurrent appends read the same length and write the
+	// same Seq, breaking the journal's commit-order numbering.
+	mu sync.Mutex
 }
 
 // CreateRun creates (or reopens) a run workspace.
@@ -279,6 +285,8 @@ type JournalEntry struct {
 // Append writes one journal entry with fsync before returning (RL-001):
 // an interruption can never make a later phase visible without its entry.
 func (r *Run) Append(e JournalEntry) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
 	e.At = time.Now().UTC().Format(time.RFC3339)
 	entries, err := r.Journal()
 	if err != nil {

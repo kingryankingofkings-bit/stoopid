@@ -1,6 +1,0 @@
-== static analysis of the report (engine-independent) ==
-static report checks passed: a11y
-== browser engine coverage ==
-using engine: /opt/pw-browsers/chromium-1194/chrome-linux/chrome
-rendered successfully with JavaScript enabled and no network access
-Engines covered: Chromium. Engines NOT covered: Firefox, WebKit (ADR-004).

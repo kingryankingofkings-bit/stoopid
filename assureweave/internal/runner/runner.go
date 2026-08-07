@@ -8,6 +8,8 @@ package runner
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"os"
@@ -213,7 +215,13 @@ func SanitizeName(s string) string {
 	}
 	out := b.String()
 	if len(out) > 60 {
-		out = out[:60]
+		// Plain truncation collides: entity IDs may be up to 64 bytes
+		// (MaxEntityIDBytes), so two ids sharing a 60-char prefix would map to
+		// the same container --name, and the second concurrent run would fail
+		// with a docker name conflict (exit 125). Keep a prefix and append a
+		// short digest of the full input so distinct ids stay distinct.
+		sum := sha256.Sum256([]byte(s))
+		out = out[:51] + "-" + hex.EncodeToString(sum[:])[:8]
 	}
 	return out
 }

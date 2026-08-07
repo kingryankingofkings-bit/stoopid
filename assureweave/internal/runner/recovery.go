@@ -104,6 +104,16 @@ func runSchedule(ctx context.Context, eng oci.Engine, spec Spec, rt *ceir.Recove
 	if err != nil {
 		return nil, err
 	}
+	// A genuine engine start failure (daemon unreachable, retries exhausted)
+	// returns StartErr with Executed=false and ExitCode 0. Recording that as a
+	// completed action would digest the untouched fixture, match LastGoodTree,
+	// and pass the schedule though no container ever ran -- a false recovery
+	// pass. An interrupt fault also arrives via StartErr but sets Executed, so
+	// guard on Executed to let interrupts through while failing real start
+	// errors closed. The caller maps this error to an invalid observation.
+	if actionObs.StartErr && !actionObs.Executed {
+		return nil, fmt.Errorf("action container did not start: %s", actionObs.InfraMsg)
+	}
 	res.ActionExit = actionObs.ExitCode
 	res.ActionTimedOut = actionObs.TimedOut
 	res.DurationMS = time.Since(start).Milliseconds()
@@ -130,6 +140,11 @@ func runSchedule(ctx context.Context, eng oci.Engine, spec Spec, rt *ceir.Recove
 		compCancel()
 		if err != nil {
 			return nil, err
+		}
+		// Same fail-closed guard as the action run: a compensation container
+		// that never started must not be recorded as CompensationRan with exit 0.
+		if compObs.StartErr && !compObs.Executed {
+			return nil, fmt.Errorf("compensation container did not start: %s", compObs.InfraMsg)
 		}
 		res.CompensationRan = true
 		res.CompensationExit = compObs.ExitCode
