@@ -1,0 +1,23 @@
+?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/ablate	[no test files]
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter	0.003s
+?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter/intoto	[no test files]
+?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter/sarif	[no test files]
+?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter/slsa	[no test files]
+?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/adapter/spdx	[no test files]
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/canon	0.003s [no tests to run]
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/capsule	0.002s [no tests to run]
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/ceir	0.008s
+?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/check	[no test files]
+?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/cli	[no test files]
+?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/diff	[no test files]
+?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/fixture	[no test files]
+?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/fstree	[no test files]
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/graph	0.009s [no tests to run]
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/oci	0.003s [no tests to run]
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/oracle	0.005s [no tests to run]
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/policy	0.005s [no tests to run]
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/redact	0.007s
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/report	0.004s [no tests to run]
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/runner	0.003s [no tests to run]
+?   	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/schemas	[no test files]
+ok  	github.com/kingryankingofkings-bit/stoopid/assureweave/internal/store	0.003s [no tests to run]

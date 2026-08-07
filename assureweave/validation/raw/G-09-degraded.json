@@ -1,15 +1,15 @@
 {
   "command": "tools/run-e2e.sh ./tests/degraded/...",
-  "duration_seconds": 1,
-  "ended_at": "2026-08-07T17:22:24Z",
+  "duration_seconds": 0,
+  "ended_at": "2026-08-07T17:42:14Z",
   "exit_status": 0,
   "gate": "G-09-degraded",
   "pass": true,
   "schema_version": "1.0",
-  "started_at": "2026-08-07T17:22:23Z",
+  "started_at": "2026-08-07T17:42:14Z",
   "stderr_path": "validation/raw/logs/G-09-degraded.stderr",
   "stderr_tail": "",
   "stdout_path": "validation/raw/logs/G-09-degraded.stdout",
-  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/tests/degraded\t0.226s\n",
+  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/tests/degraded\t0.197s\n",
   "working_directory": "/home/user/stoopid/assureweave"
 }

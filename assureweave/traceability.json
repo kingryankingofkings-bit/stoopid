@@ -1094,7 +1094,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-F",
@@ -1587,7 +1586,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-G",
@@ -1614,7 +1612,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-G",
@@ -1642,7 +1639,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "internal/adapter",
         "tools"
       ],
@@ -2142,7 +2138,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "internal/adapter",
         "tools"
       ],
@@ -2526,7 +2521,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-J",
@@ -2553,7 +2547,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-J",
@@ -2590,7 +2583,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-J",
@@ -2616,7 +2608,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-J",
@@ -2732,7 +2723,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "cmd/assureweave",
         "internal/cli",
         "tools"
@@ -2762,7 +2752,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "internal/capsule",
         "internal/check",
         "tools"
@@ -2794,7 +2783,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-J",
@@ -2916,7 +2904,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-K",
@@ -2947,7 +2934,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-K",
@@ -2973,7 +2959,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "internal/adapter",
         "tools"
       ],
@@ -3003,7 +2988,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-J",
@@ -3029,7 +3013,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-J",
@@ -3056,7 +3039,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-K",
@@ -3082,7 +3064,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "internal/ablate",
         "internal/diff",
         "internal/report",
@@ -3115,7 +3096,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "internal/fixture",
         "testdata/corpus",
         "tools",
@@ -3150,7 +3130,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-J",
@@ -3176,7 +3155,6 @@
       ],
       "implementation": [
         "Makefile",
-        "build",
         "tools"
       ],
       "implementation_profile": "CP-K",
