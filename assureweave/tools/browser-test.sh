@@ -77,6 +77,24 @@ print("static report checks passed:", mode)
 PY
 
 echo "== browser engine coverage =="
+
+# Preferred path: Playwright drives every engine it can launch, and in a11y
+# mode runs a real axe-core scan. Firefox and WebKit have no equivalent of
+# Chromium's --dump-dom, so they are only reachable through this path; without
+# it the gate is Chromium-only by construction (ADR-004).
+if [ -f tools/render-engines.mjs ] && command -v node >/dev/null 2>&1 \
+   && node -e "import('@playwright/test')" >/dev/null 2>&1; then
+  ENGINE_OUT="$WORK/engines.txt"
+  if node tools/render-engines.mjs "$REPORT" "$MODE" | tee "$ENGINE_OUT"; then
+    COVERED=$(sed -n 's/^covered=//p' "$ENGINE_OUT")
+    UNCOVERED=$(sed -n 's/^uncovered=//p' "$ENGINE_OUT")
+    echo "Engines covered: $COVERED. Engines NOT covered: $UNCOVERED."
+    exit 0
+  fi
+  echo "FAIL: Playwright engine pass failed; see the failures above"
+  exit 1
+fi
+
 CHROMIUM=""
 for c in /opt/pw-browsers/chromium-*/chrome-linux/chrome \
          /opt/pw-browsers/chromium_headless_shell-*/chrome-linux/headless_shell \

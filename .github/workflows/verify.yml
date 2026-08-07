@@ -1,0 +1,100 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Runs the AssureWeave release verification program on a runner with open
+# network egress.
+#
+# This exists because the verified build environment used during development
+# cannot reach go.dev, the npm registry, or a container registry, so five
+# declared pins could only ever be recorded as deviations there (ADR-001..004).
+# A GitHub runner can fetch them, so this workflow is the only place the
+# G-01 pin-conformance criterion can actually be satisfied.
+#
+# The gates decide the outcome. Nothing here weakens a threshold, and no step
+# is allowed to fail silently: if a pinned tool cannot be installed, the
+# install step fails loudly rather than letting the suite run degraded and
+# report a pass it did not earn.
+name: verify-release
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: assureweave
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pinned in dossier/12-technical-architecture.md. check-latest ensures the
+      # exact patch is fetched rather than a near approximation cached in the
+      # runner image.
+      - name: Install pinned Go toolchain
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.5'
+          check-latest: true
+
+      - name: Install pinned govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+
+      - name: Install pinned golangci-lint
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/main/install.sh \
+            | sh -s -- -b "$(go env GOPATH)/bin" v2.12.2
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Installed into the product tree so Node resolves @playwright/test and
+      # axe-core normally from tools/render-engines.mjs. Gitignored, so the
+      # tree stays clean for G-12's committed-source check.
+      - name: Install pinned browser test harness
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save @playwright/test@1.62.0 axe-core@4.13.0
+          npx --yes playwright@1.62.0 install --with-deps chromium firefox webkit
+
+      - name: Record the toolchain this run actually used
+        run: |
+          go version
+          govulncheck -version || true
+          golangci-lint --version
+          node -e "console.log('playwright', require('@playwright/test/package.json').version)"
+          node -e "console.log('axe-core', require('axe-core/package.json').version)"
+          docker version --format '{{.Server.Version}}'
+
+      # G-01 first and on its own, so the pin-conformance tally is visible in
+      # the log even if a later gate fails.
+      - name: G-01 environment and pin conformance
+        run: make environment-gate
+
+      - name: Full release verification
+        run: make verify-release
+
+      - name: Freeze the candidate
+        if: success()
+        run: make freeze-release
+
+      # Uploaded on failure too: a failing run's raw evidence is the point.
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-evidence
+          path: |
+            assureweave/validation/
+            assureweave/dist/frozen-*/INVENTORY*
+          retention-days: 30
+          if-no-files-found: warn
