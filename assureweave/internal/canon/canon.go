@@ -341,7 +341,7 @@ func writeCanonical(b *bytes.Buffer, v Value) error {
 }
 
 // writeCanonicalString escapes deterministically: `"` and `\` with short
-// escapes, all control bytes as \u00XX lowercase-free hex, everything else
+// escapes, all control bytes as \u00xx lowercase hex, everything else
 // as raw UTF-8 bytes.
 func writeCanonicalString(b *bytes.Buffer, s string) {
 	b.WriteByte('"')

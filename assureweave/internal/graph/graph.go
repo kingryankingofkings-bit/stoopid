@@ -16,7 +16,7 @@ import (
 
 // Edge is one typed graph edge.
 type Edge struct {
-	Type string `json:"type"` // covers|satisfies|evidences|depends_on|governs|implemented_in|built_by|smoked_by|imports_for|produces
+	Type string `json:"type"` // covers|satisfies|evidences|depends_on|inputs_from|governs|implemented_in|built_by|smoked_by|imports_for|produces
 	From string `json:"from"`
 	To   string `json:"to"`
 }
@@ -624,23 +624,10 @@ func sortedBy[T any](items []T, key func(T) string) []T {
 	return out
 }
 
-// Lock is the canonical compile output (assureweave.lock.json).
-type Lock struct {
-	SchemaVersion  string
-	ContractID     string
-	ChangeID       string
-	CreatedAt      string
-	GraphDigest    string
-	SourceDigest   string
-	RunnerImage    string
-	TopoSource     []string
-	TopoPackage    []string
-	CriticalClaims []string
-	Edges          []Edge
-	CanonicalDoc   map[string]any // full canonical contract with timestamp
-}
+// BuildLock assembles the lock document value tree. The lock is emitted as a
+// canonical map[string]any (see below), not a typed struct; an earlier Lock
+// struct here was never constructed and has been removed.
 
-// BuildLock assembles the lock document value tree.
 func BuildLock(p *Plan, sourceDigest, productVersion string) map[string]any {
 	edges := make([]any, 0, len(p.Edges))
 	for _, e := range p.Edges {

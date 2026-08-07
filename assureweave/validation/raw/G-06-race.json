@@ -1,15 +1,15 @@
 {
   "command": "env CGO_ENABLED=1 go test -count=1 -race ./internal/store/... ./internal/runner/... ./internal/canon/...",
-  "duration_seconds": 2,
-  "ended_at": "2026-08-07T19:51:22Z",
+  "duration_seconds": 7,
+  "ended_at": "2026-08-07T23:27:32Z",
   "exit_status": 0,
   "gate": "G-06-race",
   "pass": true,
   "schema_version": "1.0",
-  "started_at": "2026-08-07T19:51:20Z",
+  "started_at": "2026-08-07T23:27:25Z",
   "stderr_path": "validation/raw/logs/G-06-race.stderr",
   "stderr_tail": "",
   "stdout_path": "validation/raw/logs/G-06-race.stdout",
-  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/store\t1.131s\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/runner\t1.030s\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/canon\t1.728s\n",
+  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/store\t1.108s\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/runner\t1.016s\nok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/canon\t1.555s\n",
   "working_directory": "/home/user/stoopid/assureweave"
 }

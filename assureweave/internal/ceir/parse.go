@@ -97,6 +97,14 @@ func (r *obj) str(key string, required bool) string {
 		r.e.add("WRONG_TYPE", r.path+"/"+key, "expected string")
 		return ""
 	}
+	// A present-but-empty required string is not a valid value: it slipped past
+	// every grammar/enum/pattern check because those guard on `!= ""`, so an
+	// empty id, version, timestamp or criticality was silently accepted and then
+	// compiled into the graph (empty topo entries, fail-open criticality). Flag
+	// it here, once, for every required string field.
+	if required && s == "" {
+		r.e.add("EMPTY_FIELD", r.path+"/"+key, "required field %q must not be empty", key)
+	}
 	return s
 }
 
@@ -227,7 +235,12 @@ func ParseContract(data []byte) (*Contract, error) {
 
 	c := &Contract{}
 	c.SchemaVersion = r.str("schema_version", true)
-	if c.SchemaVersion != ContractSchemaCurrent && c.SchemaVersion != ContractSchemaPrevious {
+	// Only a present, non-empty, unrecognized version is a version-skew error
+	// (the exit-6 class). A missing or empty schema_version is an ordinary
+	// missing/empty-field ParseError -- str() has already recorded it -- so fall
+	// through and let it surface with the other issues rather than being
+	// misreported as an unsupported version of "".
+	if c.SchemaVersion != "" && c.SchemaVersion != ContractSchemaCurrent && c.SchemaVersion != ContractSchemaPrevious {
 		return nil, &UnsupportedVersionError{Version: c.SchemaVersion}
 	}
 	c.ContractID = r.str("contract_id", true)
@@ -344,6 +357,9 @@ func ParseContract(data []byte) (*Contract, error) {
 		}
 		if fo := cr.obj("freshness", false); fo != nil {
 			cl.Freshness.MaxAgeSeconds = fo.i64("max_age_seconds", false, 0)
+			if cl.Freshness.MaxAgeSeconds < 0 {
+				fo.e.add("LIMIT", fo.path+"/max_age_seconds", "max_age_seconds must be >= 0")
+			}
 			fo.finish()
 		}
 		checkEntity(e, cr.path, cl.ID, cl.Statement)
@@ -525,6 +541,9 @@ func parseObligation(or *obj, e *errs) Obligation {
 	}
 	if fo := or.obj("freshness", false); fo != nil {
 		ob.Freshness.MaxAgeSeconds = fo.i64("max_age_seconds", false, 0)
+		if ob.Freshness.MaxAgeSeconds < 0 {
+			fo.e.add("LIMIT", fo.path+"/max_age_seconds", "max_age_seconds must be >= 0")
+		}
 		fo.finish()
 	}
 

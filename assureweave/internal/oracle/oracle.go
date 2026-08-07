@@ -324,6 +324,15 @@ func boundedJoin(root, rel string) (string, error) {
 	if p != rootResolved && !strings.HasPrefix(p, rootResolved+string(filepath.Separator)) {
 		return "", fmt.Errorf("path escapes declared root")
 	}
+	// Resolving only the parent above leaves the final component unresolved, so
+	// a symlink AT the declared path -- e.g. /out/report.json -> /etc/passwd,
+	// planted by the untrusted container into its own writable output mount --
+	// passes the prefix check and is then followed by os.Stat/ReadFile/HashFile,
+	// reading a host file into evidence. A declared output is always a regular
+	// file or directory; a symlink there is never legitimate, so refuse it.
+	if fi, lerr := os.Lstat(p); lerr == nil && fi.Mode()&os.ModeSymlink != 0 {
+		return "", fmt.Errorf("path is a symlink, refused")
+	}
 	return p, nil
 }
 

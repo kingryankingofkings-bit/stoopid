@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
+	"time"
 )
 
 // Schema versions supported by this binary. The reader supports the current
@@ -318,7 +319,19 @@ func ValidHexDigest(s string) bool { return hexRe.MatchString(s) }
 func ValidImageDigest(s string) bool { return imgDigRe.MatchString(s) }
 
 // ValidTimestamp validates RFC 3339 UTC seconds ("Z").
-func ValidTimestamp(s string) bool { return rfc3339Re.MatchString(s) }
+// ValidTimestamp reports whether s is an RFC 3339 UTC timestamp at seconds
+// precision (YYYY-MM-DDTHH:MM:SSZ). The shape regex fixes the exact form --
+// UTC "Z", no fractional seconds, no numeric offset -- and time.Parse then
+// rejects calendar-impossible values the shape alone would admit, such as
+// month 99 or hour 99, which otherwise flowed unparsed into lock and capsule
+// documents.
+func ValidTimestamp(s string) bool {
+	if !rfc3339Re.MatchString(s) {
+		return false
+	}
+	_, err := time.Parse(time.RFC3339, s)
+	return err == nil
+}
 
 // ValidEnvKey validates an environment allowlist key.
 func ValidEnvKey(s string) bool { return len(s) <= 128 && envKeyRe.MatchString(s) }
