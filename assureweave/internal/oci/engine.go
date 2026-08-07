@@ -209,7 +209,18 @@ func (d *DockerEngine) Info(ctx context.Context) (string, error) {
 	if err != nil {
 		return "", &StartError{Msg: "engine unreachable"}
 	}
-	return strings.TrimSpace(string(out)), nil
+	// An exit status of 0 is not evidence that the daemon answered. Docker
+	// 28.0.4 with an unreachable daemon prints its diagnostics to stderr,
+	// emits an empty ServerVersion, and still exits 0; 29.3.1 exits non-zero
+	// for the same condition. Trusting the exit status alone made `doctor`
+	// report DOC-ENGINE as reachable with an empty version string against a
+	// socket that does not exist -- a false pass in the one command whose
+	// entire job is to tell the user what is missing.
+	v := strings.TrimSpace(string(out))
+	if v == "" {
+		return "", &StartError{Msg: "engine unreachable: no server version reported"}
+	}
+	return v, nil
 }
 
 type limitedBuffer struct {
