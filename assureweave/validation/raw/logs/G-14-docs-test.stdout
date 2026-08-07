@@ -2,8 +2,8 @@
 example created in . (3 files)
 next: assureweave lint --contract assureweave.json
 lint ok: example-app (15 entities)
-compiled: graph a720ccffed3bb069 source 55e0ba5d44eda2fd -> assureweave.lock.json
-verify run b49ef9e5f73bac39: pass=3 
+compiled: graph 90ef7da7deb542e3 source 55e0ba5d44eda2fd -> assureweave.lock.json
+verify run 468a01a8bfe7726d: pass=3 
 capsule written: example.awc (artifact 7a5b2a94c3223b2e, release_pass=true)
 check: RELEASE PASS (artifact 7a5b2a94c3223b2e)
   established: this capsule is internally consistent and its evidence

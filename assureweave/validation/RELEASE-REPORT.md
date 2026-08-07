@@ -22,7 +22,7 @@ gate result for the full enumeration.
 ## Gate results
 
 - Gates run **38**, passed **38**, failed **0**
-- Total wall time **229 s** against the declared 2,700 s budget
+- Total wall time **233 s** against the declared 2,700 s budget
 
 | Gate | Result | Seconds |
 |---|---|---:|
@@ -33,36 +33,36 @@ gate result for the full enumeration.
 | G-03-sast | PASS | 1 |
 | G-03-typecheck | PASS | 1 |
 | G-04-contract | PASS | 1 |
-| G-04-e2e | PASS | 27 |
+| G-04-e2e | PASS | 28 |
 | G-04-metamorphic | PASS | 1 |
-| G-04-property | PASS | 1 |
-| G-04-unit | PASS | 5 |
+| G-04-property | PASS | 0 |
+| G-04-unit | PASS | 6 |
 | G-05-corpus | PASS | 1 |
-| G-06-adversarial | PASS | 21 |
-| G-06-fuzz | PASS | 94 |
+| G-06-adversarial | PASS | 23 |
+| G-06-fuzz | PASS | 95 |
 | G-06-mutation | PASS | 12 |
-| G-06-race | PASS | 3 |
+| G-06-race | PASS | 2 |
 | G-07-no-listener | PASS | 0 |
-| G-07-os-authorization | PASS | 0 |
+| G-07-os-authorization | PASS | 1 |
 | G-07-privacy | PASS | 3 |
 | G-08-licenses | PASS | 0 |
 | G-08-sbom | PASS | 0 |
 | G-08-secrets | PASS | 0 |
-| G-08-vuln | PASS | 1 |
-| G-09-corruption | PASS | 4 |
-| G-09-degraded | PASS | 1 |
+| G-08-vuln | PASS | 0 |
+| G-09-corruption | PASS | 5 |
+| G-09-degraded | PASS | 0 |
 | G-09-interrupt | PASS | 16 |
-| G-09-lifecycle | PASS | 8 |
-| G-10-benchmark | PASS | 12 |
-| G-11-a11y | PASS | 2 |
+| G-09-lifecycle | PASS | 9 |
+| G-10-benchmark | PASS | 13 |
+| G-11-a11y | PASS | 1 |
 | G-11-browser | PASS | 2 |
-| G-11-visual | PASS | 1 |
+| G-11-visual | PASS | 2 |
 | G-12-reproducible | PASS | 5 |
-| G-13-install | PASS | 1 |
+| G-13-install | PASS | 0 |
 | G-14-docs | PASS | 0 |
-| G-14-docs-test | PASS | 1 |
+| G-14-docs-test | PASS | 0 |
 | G-15-package-audit | PASS | 0 |
-| G-15-packaged-smoke | PASS | 0 |
+| G-15-packaged-smoke | PASS | 1 |
 | G-16-forgery-regression | PASS | 2 |
 
 ## Central mechanism (G-05)
@@ -115,9 +115,9 @@ detection, those rows would be equal.
 
 | Requirement | Measurement | Threshold | Result |
 |---|---|---|---|
-| PR-001 | p50 171 / p95 193 / max 194 ms | p95 < 500 | PASS |
+| PR-001 | p50 180 / p95 197 / max 198 ms | p95 < 500 | PASS |
 | PR-002 | live heap 48 MiB | < 256 MiB | PASS |
-| PR-003 | p50 744 / p95 760 / max 781 ms | p95 < 30000 | PASS |
+| PR-003 | p50 785 / p95 819 / max 848 ms | p95 < 30000 | PASS |
 
 All samples are published in `validation/raw/benchmark-samples.json`.
 
