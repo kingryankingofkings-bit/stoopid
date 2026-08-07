@@ -22,48 +22,48 @@ gate result for the full enumeration.
 ## Gate results
 
 - Gates run **38**, passed **38**, failed **0**
-- Total wall time **216 s** against the declared 2,700 s budget
+- Total wall time **218 s** against the declared 2,700 s budget
 
 | Gate | Result | Seconds |
 |---|---|---:|
-| G-01-environment | PASS | 0 |
+| G-01-environment | PASS | 1 |
 | G-02-trace | PASS | 0 |
 | G-03-format | PASS | 0 |
 | G-03-lint | PASS | 1 |
-| G-03-sast | PASS | 0 |
-| G-03-typecheck | PASS | 1 |
+| G-03-sast | PASS | 1 |
+| G-03-typecheck | PASS | 0 |
 | G-04-contract | PASS | 1 |
-| G-04-e2e | PASS | 26 |
+| G-04-e2e | PASS | 27 |
 | G-04-metamorphic | PASS | 1 |
 | G-04-property | PASS | 1 |
-| G-04-unit | PASS | 3 |
+| G-04-unit | PASS | 2 |
 | G-05-corpus | PASS | 1 |
-| G-06-adversarial | PASS | 19 |
+| G-06-adversarial | PASS | 17 |
 | G-06-fuzz | PASS | 94 |
-| G-06-mutation | PASS | 11 |
+| G-06-mutation | PASS | 12 |
 | G-06-race | PASS | 2 |
 | G-07-no-listener | PASS | 0 |
 | G-07-os-authorization | PASS | 0 |
-| G-07-privacy | PASS | 3 |
+| G-07-privacy | PASS | 2 |
 | G-08-licenses | PASS | 0 |
 | G-08-sbom | PASS | 0 |
 | G-08-secrets | PASS | 1 |
 | G-08-vuln | PASS | 0 |
-| G-09-corruption | PASS | 2 |
-| G-09-degraded | PASS | 1 |
+| G-09-corruption | PASS | 4 |
+| G-09-degraded | PASS | 0 |
 | G-09-interrupt | PASS | 16 |
-| G-09-lifecycle | PASS | 7 |
-| G-10-benchmark | PASS | 11 |
-| G-11-a11y | PASS | 2 |
+| G-09-lifecycle | PASS | 8 |
+| G-10-benchmark | PASS | 12 |
+| G-11-a11y | PASS | 1 |
 | G-11-browser | PASS | 2 |
-| G-11-visual | PASS | 1 |
-| G-12-reproducible | PASS | 4 |
+| G-11-visual | PASS | 2 |
+| G-12-reproducible | PASS | 5 |
 | G-13-install | PASS | 1 |
-| G-14-docs | PASS | 1 |
-| G-14-docs-test | PASS | 0 |
+| G-14-docs | PASS | 0 |
+| G-14-docs-test | PASS | 1 |
 | G-15-package-audit | PASS | 0 |
 | G-15-packaged-smoke | PASS | 0 |
-| G-16-forgery-regression | PASS | 3 |
+| G-16-forgery-regression | PASS | 2 |
 
 ## Central mechanism (G-05)
 
@@ -81,8 +81,8 @@ Corpus digest `8d3e9f23f86704e5`, evaluated 2026-08-07T12:00:00Z.
   - P-02: full 100%, largest drop 100 points under `provenance_only`
   - P-03: full 100%, largest drop 88 points under `ci_only`
   - P-04: full 100%, largest drop 75 points under `provenance_only`
-- **EP-05** baseline lift: **3** families gain ≥20 points, 0 regressions — PASS
-  - P-01: full 100% vs strongest baseline `unbound_evidence` 80% = +20 points
+- **EP-05** baseline lift: **2** families gain ≥20 points, 0 regressions — PASS
+  - P-01: full 100% vs strongest baseline `unbound_evidence` 85% = +15 points
   - P-02: full 100% vs strongest baseline `link_only` 100% = +0 points
   - P-03: full 100% vs strongest baseline `provenance_only` 38% = +63 points
   - P-04: full 100% vs strongest baseline `unbound_evidence` 78% = +23 points
@@ -95,7 +95,7 @@ Per-mode detection by family (percent of invalid cases detected):
 | `ci_only` | 50 | 13 | 13 | 65 |
 | `link_only` | 25 | 100 | 25 | 53 |
 | `provenance_only` | 0 | 0 | 38 | 25 |
-| `unbound_evidence` | 80 | 100 | 38 | 78 |
+| `unbound_evidence` | 85 | 100 | 38 | 78 |
 
 The gap between the `full` row and every other row is the measured
 contribution of the shared primitive. Every mode reads the same recorded
@@ -115,9 +115,9 @@ detection, those rows would be equal.
 
 | Requirement | Measurement | Threshold | Result |
 |---|---|---|---|
-| PR-001 | p50 159 / p95 172 / max 174 ms | p95 < 500 | PASS |
-| PR-002 | live heap 47 MiB | < 256 MiB | PASS |
-| PR-003 | p50 705 / p95 750 / max 762 ms | p95 < 30000 | PASS |
+| PR-001 | p50 170 / p95 189 / max 208 ms | p95 < 500 | PASS |
+| PR-002 | live heap 48 MiB | < 256 MiB | PASS |
+| PR-003 | p50 741 / p95 770 / max 932 ms | p95 < 30000 | PASS |
 
 All samples are published in `validation/raw/benchmark-samples.json`.
 
