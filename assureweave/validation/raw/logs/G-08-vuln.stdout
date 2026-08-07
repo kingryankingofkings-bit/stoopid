@@ -1,6 +1,0 @@
-== runtime dependency inventory ==
-no third-party runtime modules (standard library only)
-NOTICE: pinned govulncheck is unavailable in this environment (ADR-003).
-This gate reports the dependency inventory it actually verified; it does
-not assert a vulnerability scan that did not run.
-go toolchain: go version go1.24.7 linux/amd64

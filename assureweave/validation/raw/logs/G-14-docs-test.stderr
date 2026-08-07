@@ -1,8 +1,0 @@
-start   OB-TRANSFORM (behavior)
-start   OB-NETDENY (security)
-pass    OB-TRANSFORM (file "app.json" digest matches)
-pass    OB-NETDENY (exit code 12 in allowed set)
-start   OB-PACKAGE (build)
-pass    OB-PACKAGE (exit code 0 in allowed set)
-start   OB-SMOKE (smoke)
-pass    OB-SMOKE (all text rules satisfied)
