@@ -1,15 +1,15 @@
 {
   "command": "tools/run-e2e.sh ./tests/pop/...",
-  "duration_seconds": 27,
-  "ended_at": "2026-08-07T23:26:30Z",
+  "duration_seconds": 26,
+  "ended_at": "2026-08-07T23:30:49Z",
   "exit_status": 0,
   "gate": "G-04-e2e",
   "pass": true,
   "schema_version": "1.0",
-  "started_at": "2026-08-07T23:26:03Z",
+  "started_at": "2026-08-07T23:30:23Z",
   "stderr_path": "validation/raw/logs/G-04-e2e.stderr",
   "stderr_tail": "",
   "stdout_path": "validation/raw/logs/G-04-e2e.stdout",
-  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/tests/pop\t26.825s\n",
+  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/tests/pop\t26.356s\n",
   "working_directory": "/home/user/stoopid/assureweave"
 }

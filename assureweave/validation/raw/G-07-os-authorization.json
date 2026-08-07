@@ -1,15 +1,15 @@
 {
   "command": "go test -count=1 -run Permission|Private|Lock|Outside ./internal/store/...",
   "duration_seconds": 0,
-  "ended_at": "2026-08-07T23:29:22Z",
+  "ended_at": "2026-08-07T23:33:27Z",
   "exit_status": 0,
   "gate": "G-07-os-authorization",
   "pass": true,
   "schema_version": "1.0",
-  "started_at": "2026-08-07T23:29:22Z",
+  "started_at": "2026-08-07T23:33:27Z",
   "stderr_path": "validation/raw/logs/G-07-os-authorization.stderr",
   "stderr_tail": "",
   "stdout_path": "validation/raw/logs/G-07-os-authorization.stdout",
-  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/store\t0.018s\n",
+  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/internal/store\t0.006s\n",
   "working_directory": "/home/user/stoopid/assureweave"
 }
