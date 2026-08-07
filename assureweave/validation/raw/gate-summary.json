@@ -39,7 +39,7 @@
     },
     {
       "command": "go build ./...",
-      "duration_seconds": 1,
+      "duration_seconds": 0,
       "exit_status": 0,
       "gate": "G-03-typecheck",
       "pass": true
@@ -67,14 +67,14 @@
     },
     {
       "command": "go test -count=1 -run Property|Invariant|Permutation ./internal/...",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-04-property",
       "pass": true
     },
     {
       "command": "go test -count=1 ./internal/...",
-      "duration_seconds": 6,
+      "duration_seconds": 3,
       "exit_status": 0,
       "gate": "G-04-unit",
       "pass": true
@@ -102,7 +102,7 @@
     },
     {
       "command": "go run ./tools/mutate --packages internal/canon",
-      "duration_seconds": 12,
+      "duration_seconds": 13,
       "exit_status": 0,
       "gate": "G-06-mutation",
       "pass": true
@@ -123,7 +123,7 @@
     },
     {
       "command": "go test -count=1 -run Permission|Private|Lock|Outside ./internal/store/...",
-      "duration_seconds": 1,
+      "duration_seconds": 0,
       "exit_status": 0,
       "gate": "G-07-os-authorization",
       "pass": true
@@ -151,7 +151,7 @@
     },
     {
       "command": "tools/secret-scan.sh",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-08-secrets",
       "pass": true
@@ -165,14 +165,14 @@
     },
     {
       "command": "go test -count=1 -run Corrupt|Tamper|Quarantine|Bomb|Traversal ./internal/...",
-      "duration_seconds": 5,
+      "duration_seconds": 3,
       "exit_status": 0,
       "gate": "G-09-corruption",
       "pass": true
     },
     {
       "command": "tools/run-e2e.sh ./tests/degraded/...",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-09-degraded",
       "pass": true
@@ -186,7 +186,7 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/lifecycle/...",
-      "duration_seconds": 9,
+      "duration_seconds": 8,
       "exit_status": 0,
       "gate": "G-09-lifecycle",
       "pass": true
@@ -228,7 +228,7 @@
     },
     {
       "command": "tools/test-install.sh 1.0.0",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-13-install",
       "pass": true
@@ -242,7 +242,7 @@
     },
     {
       "command": "tools/docs-test.sh",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-14-docs-test",
       "pass": true
@@ -256,14 +256,14 @@
     },
     {
       "command": "tools/test-release-artifacts.sh 1.0.0",
-      "duration_seconds": 1,
+      "duration_seconds": 0,
       "exit_status": 0,
       "gate": "G-15-packaged-smoke",
       "pass": true
     },
     {
       "command": "tools/run-e2e.sh ./tests/forgery/...",
-      "duration_seconds": 2,
+      "duration_seconds": 3,
       "exit_status": 0,
       "gate": "G-16-forgery-regression",
       "pass": true
