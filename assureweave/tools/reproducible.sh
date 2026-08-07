@@ -22,9 +22,16 @@ declare -a BIN_DIGESTS TOOL_DIGESTS IMG_DIGESTS SRC_DIGESTS
 # program writes its own raw evidence under validation/ while it runs, so an
 # unscoped check would call every candidate dirty, including one whose
 # source is fully committed.
+# traceability.json is excluded for the same reason as validation/: it is
+# generated evidence, not build source. G-02 rewrites it during the very run
+# that G-12 then judges, so any change to the traceability mapping made the
+# gate report "built from an uncommitted working tree" about a file that has
+# no effect on the built bytes at all. It stays tracked -- it is evidence a
+# reader may want -- but it cannot make a candidate look unreproducible.
 DIRTY_FILES=$(git -C "$SRC" status --porcelain -- . 2>/dev/null \
   | cut -c4- \
-  | grep -vE '(^|/)(dist|validation|\.assureweave)/' || true)
+  | grep -vE '(^|/)(dist|validation|\.assureweave)/' \
+  | grep -vE '(^|/)traceability\.json$' || true)
 DIRTY=0
 [ -n "$DIRTY_FILES" ] && DIRTY=1
 
