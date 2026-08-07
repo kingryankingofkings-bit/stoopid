@@ -1,15 +1,15 @@
 {
   "command": "tools/run-e2e.sh ./tests/adversarial/...",
-  "duration_seconds": 22,
-  "ended_at": "2026-08-07T15:06:50Z",
+  "duration_seconds": 24,
+  "ended_at": "2026-08-07T15:12:18Z",
   "exit_status": 0,
   "gate": "G-06-adversarial",
   "pass": true,
   "schema_version": "1.0",
-  "started_at": "2026-08-07T15:06:28Z",
+  "started_at": "2026-08-07T15:11:54Z",
   "stderr_path": "validation/raw/logs/G-06-adversarial.stderr",
   "stderr_tail": "",
   "stdout_path": "validation/raw/logs/G-06-adversarial.stdout",
-  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/tests/adversarial\t21.275s\n",
+  "stdout_tail": "ok  \tgithub.com/kingryankingofkings-bit/stoopid/assureweave/tests/adversarial\t23.972s\n",
   "working_directory": "/home/user/stoopid/assureweave"
 }

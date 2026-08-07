@@ -11,7 +11,7 @@
     },
     {
       "command": "tools/check-format.sh",
-      "duration_seconds": 1,
+      "duration_seconds": 0,
       "exit_status": 0,
       "gate": "G-03-format",
       "pass": true
@@ -25,7 +25,7 @@
     },
     {
       "command": "tools/sast.sh",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-03-sast",
       "pass": true
@@ -46,7 +46,7 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/pop/...",
-      "duration_seconds": 27,
+      "duration_seconds": 28,
       "exit_status": 0,
       "gate": "G-04-e2e",
       "pass": true
@@ -60,14 +60,14 @@
     },
     {
       "command": "go test -count=1 -run Property|Invariant|Permutation ./internal/...",
-      "duration_seconds": 1,
+      "duration_seconds": 2,
       "exit_status": 0,
       "gate": "G-04-property",
       "pass": true
     },
     {
       "command": "go test -count=1 ./internal/...",
-      "duration_seconds": 4,
+      "duration_seconds": 5,
       "exit_status": 0,
       "gate": "G-04-unit",
       "pass": true
@@ -81,21 +81,21 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/adversarial/...",
-      "duration_seconds": 22,
+      "duration_seconds": 24,
       "exit_status": 0,
       "gate": "G-06-adversarial",
       "pass": true
     },
     {
       "command": "tools/fuzz.sh",
-      "duration_seconds": 94,
+      "duration_seconds": 95,
       "exit_status": 0,
       "gate": "G-06-fuzz",
       "pass": true
     },
     {
       "command": "go run ./tools/mutate --packages internal/canon",
-      "duration_seconds": 13,
+      "duration_seconds": 14,
       "exit_status": 0,
       "gate": "G-06-mutation",
       "pass": true
@@ -109,7 +109,7 @@
     },
     {
       "command": "tools/audit-no-listener.sh dist/assureweave",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-07-no-listener",
       "pass": true
@@ -123,7 +123,7 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/privacy/...",
-      "duration_seconds": 4,
+      "duration_seconds": 3,
       "exit_status": 0,
       "gate": "G-07-privacy",
       "pass": true
@@ -137,7 +137,7 @@
     },
     {
       "command": "go run ./tools/gensbom --dist dist --version 1.0.0 --verify dist/sbom.spdx.json",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-08-sbom",
       "pass": true
@@ -151,14 +151,14 @@
     },
     {
       "command": "tools/vuln.sh",
-      "duration_seconds": 1,
+      "duration_seconds": 0,
       "exit_status": 0,
       "gate": "G-08-vuln",
       "pass": true
     },
     {
       "command": "go test -count=1 -run Corrupt|Tamper|Quarantine|Bomb|Traversal ./internal/...",
-      "duration_seconds": 3,
+      "duration_seconds": 5,
       "exit_status": 0,
       "gate": "G-09-corruption",
       "pass": true
@@ -193,28 +193,28 @@
     },
     {
       "command": "tools/browser-test.sh a11y",
-      "duration_seconds": 1,
+      "duration_seconds": 2,
       "exit_status": 0,
       "gate": "G-11-a11y",
       "pass": true
     },
     {
       "command": "tools/browser-test.sh browser",
-      "duration_seconds": 2,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-11-browser",
       "pass": true
     },
     {
       "command": "tools/browser-test.sh visual",
-      "duration_seconds": 2,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-11-visual",
       "pass": true
     },
     {
       "command": "tools/reproducible.sh 1.0.0",
-      "duration_seconds": 5,
+      "duration_seconds": 6,
       "exit_status": 0,
       "gate": "G-12-reproducible",
       "pass": true
@@ -256,7 +256,7 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/forgery/...",
-      "duration_seconds": 2,
+      "duration_seconds": 3,
       "exit_status": 0,
       "gate": "G-16-forgery-regression",
       "pass": true
