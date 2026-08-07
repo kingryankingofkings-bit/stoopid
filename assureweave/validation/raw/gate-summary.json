@@ -95,21 +95,21 @@
     },
     {
       "command": "tools/fuzz.sh",
-      "duration_seconds": 95,
+      "duration_seconds": 94,
       "exit_status": 0,
       "gate": "G-06-fuzz",
       "pass": true
     },
     {
       "command": "go run ./tools/mutate --packages internal/canon",
-      "duration_seconds": 13,
+      "duration_seconds": 12,
       "exit_status": 0,
       "gate": "G-06-mutation",
       "pass": true
     },
     {
       "command": "env CGO_ENABLED=1 go test -count=1 -race ./internal/store/... ./internal/runner/... ./internal/canon/...",
-      "duration_seconds": 2,
+      "duration_seconds": 3,
       "exit_status": 0,
       "gate": "G-06-race",
       "pass": true
@@ -130,7 +130,7 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/privacy/...",
-      "duration_seconds": 4,
+      "duration_seconds": 3,
       "exit_status": 0,
       "gate": "G-07-privacy",
       "pass": true
@@ -158,14 +158,14 @@
     },
     {
       "command": "tools/vuln.sh",
-      "duration_seconds": 0,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-08-vuln",
       "pass": true
     },
     {
       "command": "go test -count=1 -run Corrupt|Tamper|Quarantine|Bomb|Traversal ./internal/...",
-      "duration_seconds": 3,
+      "duration_seconds": 4,
       "exit_status": 0,
       "gate": "G-09-corruption",
       "pass": true
@@ -186,7 +186,7 @@
     },
     {
       "command": "tools/run-e2e.sh ./tests/lifecycle/...",
-      "duration_seconds": 9,
+      "duration_seconds": 8,
       "exit_status": 0,
       "gate": "G-09-lifecycle",
       "pass": true
@@ -200,7 +200,7 @@
     },
     {
       "command": "tools/browser-test.sh a11y",
-      "duration_seconds": 1,
+      "duration_seconds": 2,
       "exit_status": 0,
       "gate": "G-11-a11y",
       "pass": true
@@ -214,7 +214,7 @@
     },
     {
       "command": "tools/browser-test.sh visual",
-      "duration_seconds": 2,
+      "duration_seconds": 1,
       "exit_status": 0,
       "gate": "G-11-visual",
       "pass": true
