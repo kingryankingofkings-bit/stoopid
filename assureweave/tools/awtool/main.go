@@ -17,6 +17,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/kingryankingofkings-bit/stoopid/assureweave/internal/canon"
@@ -25,9 +26,41 @@ import (
 
 const version = "1.0.0"
 
+// Modes for anything this tool creates inside the sandbox. Deliberately
+// permissive, because unlinking a file requires write permission on its
+// parent directory rather than on the file: a 0755 directory owned by the
+// container's uid 65532 cannot be cleaned up by the host user who owns the
+// run workspace, which is how CI failed as uid 1001 while a root developer
+// saw nothing. umask(0) in main keeps these requests from being masked back
+// down to 0755/0644.
+//
+// This widens nothing: the run workspace is already 0700 on the host, the
+// same rationale openTreeToSandbox states for opening the tree on the way in.
+// Retained evidence is copied out separately at 0600 (TB-05).
+const (
+	sandboxDirMode  = 0o777
+	sandboxFileMode = 0o666
+)
+
 // Exit codes: 0 ok; 2 usage; 3 operation failed; 12 network unreachable.
 
 func main() {
+	// Anything this process creates must stay removable by the host user who
+	// owns the run workspace. The container runs as uid 65532 (a mandated
+	// isolation flag), so a directory it creates under the default 022 umask
+	// is 0755 and owned by 65532 -- and unlinking a file needs write on its
+	// parent directory, not on the file. The host user therefore cannot clean
+	// up its own run state. Running the suite as root hides this completely;
+	// CI caught it as uid 1001.
+	//
+	// The same reasoning as openTreeToSandbox applies: the run workspace is
+	// already 0700 on the host, so widening modes inside it exposes nothing
+	// to other host users. Retained evidence is unaffected -- it is copied out
+	// with copyDirPrivate at 0600 (TB-05).
+	//
+	// Permission bits are not part of any tree digest (internal/fstree hashes
+	// type, path and content only), so this cannot move a postcondition hash.
+	syscall.Umask(0)
 	os.Exit(run(os.Args[1:]))
 }
 
@@ -67,11 +100,11 @@ func run(args []string) int {
 		if len(rest) != 2 {
 			return 2
 		}
-		if err := os.MkdirAll(filepath.Dir(rest[0]), 0o755); err != nil {
+		if err := os.MkdirAll(filepath.Dir(rest[0]), sandboxDirMode); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			return 3
 		}
-		if err := os.WriteFile(rest[0], []byte(rest[1]), 0o644); err != nil {
+		if err := os.WriteFile(rest[0], []byte(rest[1]), sandboxFileMode); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			return 3
 		}
@@ -149,7 +182,7 @@ func run(args []string) int {
 			return 3
 		}
 		data[0] ^= 0xff
-		if err := os.WriteFile(rest[0], data, 0o644); err != nil {
+		if err := os.WriteFile(rest[0], data, sandboxFileMode); err != nil {
 			return 3
 		}
 		return 0
@@ -217,7 +250,7 @@ func run(args []string) int {
 		if len(rest) != 1 {
 			return 2
 		}
-		if err := os.WriteFile(rest[0], []byte("mutated"), 0o644); err != nil {
+		if err := os.WriteFile(rest[0], []byte("mutated"), sandboxFileMode); err != nil {
 			fmt.Fprintf(os.Stderr, "denied: %v\n", err)
 			return 13
 		}
@@ -249,11 +282,11 @@ func jsonCanon(rest []string) int {
 		fmt.Fprintln(os.Stderr, err)
 		return 3
 	}
-	if err := os.MkdirAll(filepath.Dir(rest[1]), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(rest[1]), sandboxDirMode); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		return 3
 	}
-	if err := os.WriteFile(rest[1], out, 0o644); err != nil {
+	if err := os.WriteFile(rest[1], out, sandboxFileMode); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		return 3
 	}
@@ -320,7 +353,7 @@ func packDir(dir, out string) error {
 	if err != nil {
 		return err
 	}
-	if err := os.MkdirAll(filepath.Dir(out), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(out), sandboxDirMode); err != nil {
 		return err
 	}
 	f, err := os.Create(out)
@@ -398,7 +431,7 @@ func unpackTo(archive, dir string) error {
 		dest := filepath.Join(dir, filepath.FromSlash(name))
 		switch hdr.Typeflag {
 		case tar.TypeDir:
-			if err := os.MkdirAll(dest, 0o755); err != nil {
+			if err := os.MkdirAll(dest, sandboxDirMode); err != nil {
 				return err
 			}
 		case tar.TypeReg:
@@ -406,7 +439,7 @@ func unpackTo(archive, dir string) error {
 			if total > 512<<20 {
 				return fmt.Errorf("expansion limit exceeded")
 			}
-			if err := os.MkdirAll(filepath.Dir(dest), 0o755); err != nil {
+			if err := os.MkdirAll(filepath.Dir(dest), sandboxDirMode); err != nil {
 				return err
 			}
 			out, err := os.Create(dest)
