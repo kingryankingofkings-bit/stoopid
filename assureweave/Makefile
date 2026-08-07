@@ -147,7 +147,7 @@ race:
 
 .PHONY: mutation
 mutation: build
-	$(call gate,G-06-mutation,$(GO) run ./tools/mutate --packages internal/canon,internal/ceir,internal/graph,internal/policy,internal/capsule --out $(VAL)/G-06-mutation.json)
+	$(call gate,G-06-mutation,$(GO) run ./tools/mutate --packages internal/canon,internal/ceir,internal/graph,internal/policy,internal/capsule --out $(VAL)/mutation-detail.json)
 
 .PHONY: test-adversarial
 test-adversarial: build runner-image
@@ -212,7 +212,7 @@ test-corruption:
 
 .PHONY: benchmark-gate
 benchmark-gate: build runner-image
-	$(call gate,G-10-benchmark,$(GO) run ./tools/bench --aw $(AW) --image $(RUNNER_IMAGE_ID) --out $(VAL)/G-10-benchmark.json)
+	$(call gate,G-10-benchmark,$(GO) run ./tools/bench --aw $(AW) --image $(RUNNER_IMAGE_ID) --out $(VAL)/benchmark-samples.json)
 
 .PHONY: corpus
 corpus: build runner-image
@@ -220,7 +220,7 @@ corpus: build runner-image
 
 .PHONY: corpus-gate
 corpus-gate:
-	$(call gate,G-05-corpus,$(GO) run ./tools/corpusgate --corpus testdata/corpus --out $(VAL)/G-05-corpus.json)
+	$(call gate,G-05-corpus,$(GO) run ./tools/corpusgate --corpus testdata/corpus --out $(VAL)/corpus-endpoints.json)
 
 .PHONY: docs-check
 docs-check:
@@ -278,6 +278,7 @@ verify-release:
 	@$(MAKE) --no-print-directory package-audit docs-check docs-test
 	@$(MAKE) --no-print-directory test-browser test-a11y test-visual
 	@$(GO) run ./tools/gatesummary --raw $(VAL) --out $(VAL)/gate-summary.json
+	@python3 tools/genreport/main.py
 
 .PHONY: freeze-release
 freeze-release:
