@@ -17,10 +17,11 @@ declare -a BIN_DIGESTS TOOL_DIGESTS IMG_DIGESTS SRC_DIGESTS
 # only meaningful when the two are the same thing. Decide explicitly and say
 # so, rather than reporting "unexplained byte difference" for a tree that
 # simply has uncommitted edits.
-# Scoped to source that affects the build. The verification program writes
-# its own raw evidence under validation/ while it runs, so an unscoped check
-# would call every candidate dirty, including one whose source is fully
-# committed.
+#
+# The check is scoped to source that affects the build: the verification
+# program writes its own raw evidence under validation/ while it runs, so an
+# unscoped check would call every candidate dirty, including one whose
+# source is fully committed.
 DIRTY_FILES=$(git -C "$SRC" status --porcelain -- . 2>/dev/null \
   | cut -c4- \
   | grep -vE '(^|/)(dist|validation|\.assureweave)/' || true)
@@ -39,8 +40,8 @@ for i in 1 2 3; do
   fi
   cd "$ROOT"
   mkdir -p out
-  go build -trimpath -ldflags="$LDFLAGS" -o out/assureweave ./cmd/assureweave
-  go build -trimpath -ldflags="$LDFLAGS" -o out/awtool ./tools/awtool
+  go build -trimpath -buildvcs=false -ldflags="$LDFLAGS" -o out/assureweave ./cmd/assureweave
+  go build -trimpath -buildvcs=false -ldflags="$LDFLAGS" -o out/awtool ./tools/awtool
   go run ./tools/buildimg out/awtool out/runner-image.oci.tar "assureweave-runner:$VERSION" > out/image.json
   tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='@0' \
       -cf out/source.tar --exclude=./out --exclude=./dist --exclude=./.git . 2>/dev/null || true

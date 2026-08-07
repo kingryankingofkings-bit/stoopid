@@ -28,7 +28,11 @@ AWTOOL    := $(DIST)/awtool
 IMAGE_TAR := $(DIST)/runner-image.oci.tar
 IMAGE_REF := assureweave-runner:$(VERSION)
 LDFLAGS   := -s -w -buildid= -X github.com/kingryankingofkings-bit/stoopid/assureweave/internal/cli.Version=$(VERSION)
-BUILDFLAGS := -trimpath -ldflags="$(LDFLAGS)"
+# -buildvcs=false: without it the toolchain stamps the git revision, time, and
+# dirty flag into the binary, so the shipped bytes depend on repository state
+# and cannot be reproduced from a source archive. Found by the G-12 gate once
+# it started comparing the distribution against the clean-room build.
+BUILDFLAGS := -trimpath -buildvcs=false -ldflags="$(LDFLAGS)"
 
 # gate runs a command, capturing raw stdout/stderr and a structured result.
 # usage: $(call gate,G-03-lint,make lint)
