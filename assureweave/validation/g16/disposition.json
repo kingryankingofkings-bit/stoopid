@@ -33,6 +33,14 @@
       "severity": "high",
       "summary": "Deleting the govulncheck entry erased the absent vulnerability scanner from the tally; the report then claimed conformance over a smaller universe without naming what was removed.",
       "disposition": "Fixed by requiring the declared id set to equal the dossier's stated required set."
+    },
+    {
+      "id": "DEFECT-7",
+      "severity": "medium",
+      "found_by": "first CI execution on a hosted runner, Docker 28.0.4",
+      "summary": "G-01's capability floor did not check that the engine can load an OCI layout. The runner image is built as an OCI layout and loaded with `docker load`, which only accepts one when the engine uses the containerd image store. A runner on the classic store satisfied every declared line of the floor -- docker reachable, isolation controls present -- and still could not build the product, failing deep inside the build with a bare tmp-path error.",
+      "disposition": "Fixed. requires_oci_layout_load is now declared in the capability floor and checked by G-01, which names the requirement and the daemon.json setting that satisfies it. The workflow enables the containerd image store before the gates run.",
+      "lesson": "A capability floor that verifies a dependency is present but not that it is usable will pass an environment the product cannot run in."
     }
   ],
   "remediation_iterations": [

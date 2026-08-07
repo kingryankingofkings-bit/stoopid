@@ -181,6 +181,26 @@ if floor.get("requires_docker"):
         if not controls:
             fail.append(f"container isolation controls not all present: {got}")
 
+    # The runner image is built as an OCI layout and loaded with `docker load`,
+    # which only accepts an OCI layout when the engine uses the containerd
+    # image store. An engine on the classic store satisfies every other line of
+    # this floor and still cannot build the product: CI hit exactly that on
+    # Docker 28.0.4 and died deep inside the build with a bare tmp-path error.
+    # Declared and checked here so the requirement fails loudly and by name.
+    if ok and floor.get("requires_oci_layout_load"):
+        r = subprocess.run(
+            ["docker", "info", "--format", "{{json .DriverStatus}}"],
+            capture_output=True, text=True)
+        containerd = "io.containerd.snapshotter" in (r.stdout or "")
+        print(f"  OCI layout load       {'supported' if containerd else 'UNSUPPORTED'}"
+              f" (image store: {'containerd' if containerd else 'classic'})")
+        if not containerd:
+            fail.append(
+                "engine cannot load an OCI layout: the containerd image store is "
+                "off, so `docker load` will reject the runner image. Enable it "
+                'with {"features":{"containerd-snapshotter":true}} in '
+                "/etc/docker/daemon.json and restart the engine")
+
 if fail:
     print("\nFAIL: capability floor not met:")
     for f in fail:

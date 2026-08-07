@@ -7,7 +7,8 @@
     "min_cpus": 2,
     "min_memory_gib": 2,
     "requires_docker": true,
-    "requires_container_isolation_controls": true
+    "requires_container_isolation_controls": true,
+    "requires_oci_layout_load": true
   },
   "pins": [
     {

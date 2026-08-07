@@ -53,6 +53,21 @@ jobs:
             | sh -s -- -b "$(go env GOPATH)/bin" v2.12.2
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
+      # The runner image is an OCI layout, and `docker load` only accepts one
+      # when the engine uses the containerd image store. The hosted runner
+      # ships Docker on the classic store, which satisfies every other line of
+      # G-01's capability floor and still cannot load the image -- the first
+      # run died mid-build on Docker 28.0.4 with a bare tmp-path error. G-01
+      # now declares and checks this requirement; this step satisfies it.
+      - name: Enable the containerd image store
+        run: |
+          sudo mkdir -p /etc/docker
+          echo '{"features":{"containerd-snapshotter":true}}' \
+            | sudo tee /etc/docker/daemon.json
+          sudo systemctl restart docker
+          for i in $(seq 1 30); do docker info >/dev/null 2>&1 && break; sleep 1; done
+          docker info --format 'image store: {{json .DriverStatus}}'
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
