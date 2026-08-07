@@ -6,7 +6,7 @@ This label is chosen deliberately over "Market-release-ready", which the
 release plan grants only to frozen artifacts that pass G-01-G-16 with
 accurate documentation and no blocker. Every gate that could execute in
 this environment passed, but G-01 records that this environment supplies
-**5 of 7** declared pins at a version or digest other than
+**7 of 7** declared pins at a version or digest other than
 the pinned one, so the "exact versions/digests recorded" criterion is not
 met. Each deviation is attributed to an entry in `docs/decision-log.md`
 and recorded rather than waived, so the build is not blocked; the
@@ -22,42 +22,42 @@ gate result for the full enumeration.
 ## Gate results
 
 - Gates run **38**, passed **38**, failed **0**
-- Total wall time **252 s** against the declared 2,700 s budget
+- Total wall time **232 s** against the declared 2,700 s budget
 
 | Gate | Result | Seconds |
 |---|---|---:|
 | G-01-environment | PASS | 1 |
-| G-02-trace | PASS | 1 |
+| G-02-trace | PASS | 0 |
 | G-03-format | PASS | 0 |
-| G-03-lint | PASS | 5 |
+| G-03-lint | PASS | 1 |
 | G-03-sast | PASS | 1 |
 | G-03-typecheck | PASS | 1 |
 | G-04-contract | PASS | 1 |
-| G-04-e2e | PASS | 27 |
+| G-04-e2e | PASS | 28 |
 | G-04-metamorphic | PASS | 1 |
 | G-04-property | PASS | 1 |
-| G-04-unit | PASS | 7 |
+| G-04-unit | PASS | 6 |
 | G-05-corpus | PASS | 1 |
-| G-06-adversarial | PASS | 25 |
-| G-06-fuzz | PASS | 95 |
-| G-06-mutation | PASS | 15 |
-| G-06-race | PASS | 8 |
+| G-06-adversarial | PASS | 23 |
+| G-06-fuzz | PASS | 94 |
+| G-06-mutation | PASS | 13 |
+| G-06-race | PASS | 3 |
 | G-07-no-listener | PASS | 0 |
 | G-07-os-authorization | PASS | 0 |
-| G-07-privacy | PASS | 4 |
+| G-07-privacy | PASS | 3 |
 | G-08-licenses | PASS | 0 |
 | G-08-sbom | PASS | 0 |
-| G-08-secrets | PASS | 1 |
+| G-08-secrets | PASS | 0 |
 | G-08-vuln | PASS | 0 |
 | G-09-corruption | PASS | 5 |
-| G-09-degraded | PASS | 1 |
+| G-09-degraded | PASS | 0 |
 | G-09-interrupt | PASS | 16 |
 | G-09-lifecycle | PASS | 8 |
-| G-10-benchmark | PASS | 13 |
-| G-11-a11y | PASS | 1 |
-| G-11-browser | PASS | 1 |
+| G-10-benchmark | PASS | 11 |
+| G-11-a11y | PASS | 2 |
+| G-11-browser | PASS | 2 |
 | G-11-visual | PASS | 1 |
-| G-12-reproducible | PASS | 7 |
+| G-12-reproducible | PASS | 5 |
 | G-13-install | PASS | 1 |
 | G-14-docs | PASS | 0 |
 | G-14-docs-test | PASS | 1 |
@@ -82,7 +82,7 @@ Corpus digest `8d3e9f23f86704e5`, evaluated 2026-08-07T12:00:00Z.
   - P-03: full 100%, largest drop 88 points under `ci_only`
   - P-04: full 100%, largest drop 75 points under `provenance_only`
 - **EP-05** baseline lift: **2** families gain ≥20 points, 0 regressions — PASS
-  - P-01: full 100% vs strongest baseline `unbound_evidence` 85% = +15 points
+  - P-01: full 100% vs strongest baseline `unbound_evidence` 83% = +18 points
   - P-02: full 100% vs strongest baseline `link_only` 100% = +0 points
   - P-03: full 100% vs strongest baseline `provenance_only` 38% = +63 points
   - P-04: full 100% vs strongest baseline `unbound_evidence` 78% = +23 points
@@ -95,7 +95,7 @@ Per-mode detection by family (percent of invalid cases detected):
 | `ci_only` | 50 | 13 | 13 | 65 |
 | `link_only` | 25 | 100 | 25 | 53 |
 | `provenance_only` | 0 | 0 | 38 | 25 |
-| `unbound_evidence` | 85 | 100 | 38 | 78 |
+| `unbound_evidence` | 83 | 100 | 38 | 78 |
 
 The gap between the `full` row and every other row is the measured
 contribution of the shared primitive. Every mode reads the same recorded
@@ -115,9 +115,9 @@ detection, those rows would be equal.
 
 | Requirement | Measurement | Threshold | Result |
 |---|---|---|---|
-| PR-001 | p50 190 / p95 209 / max 211 ms | p95 < 500 | PASS |
-| PR-002 | live heap 47 MiB | < 256 MiB | PASS |
-| PR-003 | p50 795 / p95 835 / max 835 ms | p95 < 30000 | PASS |
+| PR-001 | p50 174 / p95 193 / max 214 ms | p95 < 500 | PASS |
+| PR-002 | live heap 51 MiB | < 256 MiB | PASS |
+| PR-003 | p50 740 / p95 784 / max 823 ms | p95 < 30000 | PASS |
 
 All samples are published in `validation/raw/benchmark-samples.json`.
 
