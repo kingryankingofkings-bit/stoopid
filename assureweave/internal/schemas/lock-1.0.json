@@ -1,0 +1,118 @@
+{
+  "$id": "https://assureweave.invalid/schemas/lock-1.0.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "change_id": {
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "type": "string"
+    },
+    "compiled_by": {
+      "additionalProperties": false,
+      "properties": {
+        "product": {
+          "const": "assureweave"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "contract": {
+      "$ref": "contract-1.0.json"
+    },
+    "contract_id": {
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "type": "string"
+    },
+    "created_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "critical_claims": {
+      "items": {
+        "maxLength": 64,
+        "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "edges": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "maxLength": 64,
+            "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*$",
+            "type": "string"
+          },
+          "to": {
+            "maxLength": 64,
+            "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*$",
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "graph_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "runner_image": {
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "source_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "topo_package": {
+      "items": {
+        "maxLength": 64,
+        "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "topo_source": {
+      "items": {
+        "maxLength": 64,
+        "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*$",
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract_id",
+    "change_id",
+    "graph_digest",
+    "source_digest",
+    "runner_image",
+    "topo_source",
+    "topo_package",
+    "critical_claims",
+    "edges",
+    "contract",
+    "compiled_by"
+  ],
+  "title": "AssureWeave canonical lock 1.0",
+  "type": "object"
+}

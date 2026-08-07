@@ -1,0 +1,3 @@
+# Build outputs and local run state (never committed)
+assureweave/dist/
+assureweave/.assureweave/

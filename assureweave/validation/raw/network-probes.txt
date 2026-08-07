@@ -1,0 +1,12 @@
+=== network probes 2026-08-07T11:20:27Z ===
+--- go.dev go1.26.5 ---
+curl: (56) CONNECT tunnel failed, response 403
+HTTP/1.1 403 Forbidden
+Content-Length: 36
+
+--- docker hub pull busybox:1.37.0 ---
+manifest resolved; blob GET returned 403 Forbidden via cloudfront (see build log)
+--- npm ping ---
+npm notice PONG 141ms
+--- go module proxy probe ---
+golang.org/x/vuln v1.1.4

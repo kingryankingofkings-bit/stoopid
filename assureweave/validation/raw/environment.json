@@ -1,0 +1,92 @@
+{
+  "captured_at": "2026-08-07T11:20:27Z",
+  "checks": {
+    "arch": {
+      "command": "uname -m",
+      "exit_status": 0,
+      "output": "x86_64"
+    },
+    "disk_repo": {
+      "command": "df -Pk .",
+      "exit_status": 0,
+      "output": "Filesystem     1024-blocks    Used Available Capacity Mounted on\n/dev/vda         264212084 7402596  31445928      20% /"
+    },
+    "disk_tmp": {
+      "command": "df -Pk /tmp",
+      "exit_status": 0,
+      "output": "Filesystem     1024-blocks    Used Available Capacity Mounted on\n/dev/vda         264212084 7402596  31445928      20% /"
+    },
+    "docker_client": {
+      "command": "docker --version",
+      "exit_status": 0,
+      "output": "Docker version 29.3.1, build c2be9cc"
+    },
+    "docker_isolation_probe": {
+      "command": "docker info --format {{.MemoryLimit}} {{.CPUCfsQuota}} {{.PidsLimit}}",
+      "exit_status": 0,
+      "output": "true true true"
+    },
+    "docker_server": {
+      "command": "docker info --format {{.ServerVersion}} rootless={{.SecurityOptions}} cgroup={{.CgroupDriver}}/{{.CgroupVersion}}",
+      "exit_status": 0,
+      "output": "29.3.1 rootless=[name=seccomp,profile=builtin] cgroup=cgroupfs/1"
+    },
+    "env_secrets": {
+      "command": "bash -c env | grep -iE \"token|secret|password|api_key|credential\" | grep -v \"^AWS_REGION\" | wc -l",
+      "exit_status": 0,
+      "output": "9"
+    },
+    "git_version": {
+      "command": "git --version",
+      "exit_status": 0,
+      "output": "git version 2.43.0"
+    },
+    "go_version": {
+      "command": "go version",
+      "exit_status": 0,
+      "output": "go version go1.24.7 linux/amd64"
+    },
+    "id": {
+      "command": "id",
+      "exit_status": 0,
+      "output": "uid=0(root) gid=0(root) groups=0(root)"
+    },
+    "kernel": {
+      "command": "uname -a",
+      "exit_status": 0,
+      "output": "Linux vm 6.18.5-fc-v18 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux"
+    },
+    "meminfo": {
+      "command": "grep MemTotal /proc/meminfo",
+      "exit_status": 0,
+      "output": "MemTotal:       16460996 kB"
+    },
+    "node_version": {
+      "command": "node --version",
+      "exit_status": 0,
+      "output": "v22.22.2"
+    },
+    "npm_version": {
+      "command": "npm --version",
+      "exit_status": 0,
+      "output": "10.9.7"
+    },
+    "nproc": {
+      "command": "nproc",
+      "exit_status": 0,
+      "output": "4"
+    },
+    "os_release": {
+      "command": "cat /etc/os-release",
+      "exit_status": 0,
+      "output": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo"
+    },
+    "umask_val": {
+      "command": "bash -c umask",
+      "exit_status": 0,
+      "output": "0022"
+    }
+  },
+  "purpose": "G-01 environment inventory for AssureWeave build",
+  "schema_version": "1.0"
+}
